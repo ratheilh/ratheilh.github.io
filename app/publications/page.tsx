@@ -17,6 +17,10 @@ const publications: { year: string; items: Publication[] }[] = [
     year: "2026",
     items: [
       {
+        title: "Artificial intelligence in higher education pedagogy: a bibliometric review with an assessment of African representation",
+        details: "L. M. J. Tikpon, V. R. Houndji. Pan-African/Caribbean Artificial Intelligence and Smart Systems Conference (PA-AI&SS 2026), article 40. Article accepté.",
+      },
+      {
         title: "Spectral prototype-based spatial reweighting for robust crop classification via Sentinel-1 and Sentinel-2 data fusion",
         details: "E. Adje, A. Lakoussa, V. R. Houndji, S. A. R. M. Ahouandjinou. CARI 2026. Article accepté.",
       },
@@ -24,6 +28,11 @@ const publications: { year: string; items: Publication[] }[] = [
         title: "Spatiotemporal modeling and uncertainty quantification of reference evapotranspiration using machine learning and Bayesian model averaging in Benin",
         details: "B. C. F. Mizele, M. Meliho, V. R. Houndji, S. A. R. M. Ahouandjinou, C. A. Orlando. Geomatics, vol. 6, no 4, article 73.",
         href: "https://doi.org/10.3390/geomatics6040073",
+      },
+      {
+        title: "Towards a fully-fletched African register of implanted pacemakers",
+        details: "S. O. F. Kouzonde, G. Kpadjouda, V. R. Houndji, S. A. R. M. Ahouandjinou, J. Degila, M. L. Ba. InterSol 2025, Springer, LNICST, vol. 671, 2026, p. 204–216.",
+        href: "https://doi.org/10.1007/978-3-032-15154-4_16",
       },
 
     ],
@@ -40,11 +49,6 @@ const publications: { year: string; items: Publication[] }[] = [
         title: "Machine learning-based path loss models: towards a unified methodology",
         details: "M. A. O. Balogoun, M. Dossou, V. R. Houndji, A.-C. Honfoga. IEEE ICETCI 2025, pp. 1–9.",
         href: "https://doi.org/10.1109/ICETCI67340.2025.11258025",
-      },
-      {
-        title: "Towards a fully-fletched African register of implanted pacemakers",
-        details: "S. O. F. Kouzonde, G. Kpadjouda, V. R. Houndji, S. A. R. M. Ahouandjinou, J. Degila, M. L. Ba. InterSol 2025, LNICST, pp. 204–216.",
-        href: "https://doi.org/10.1007/978-3-032-15154-4_16",
       },
       {
         title: "Cotton jassid pests severity discrimination using single image super resolution, data fusion and machine learning based on SAR, multispectral and thermal infrared open satellite sensors data",
