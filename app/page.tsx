@@ -192,8 +192,7 @@ const education: EducationItem[] = [
   { dateTime: "2005", period: { fr: "2004–2005", en: "2004–2005" }, title: { fr: "Baccalauréat scientifique, série C", en: "Scientific baccalaureate, series C" }, details: { fr: "Collège La Flèche, Cotonou · mention bien", en: "Collège La Flèche, Cotonou" } },
 ];
 
-const positionLinks: ({ label: string; href: string } | null)[] = [
-  null,
+const positionLinks = [
   { label: "IFRI-UAC", href: "https://uac-ifri.bj/" },
   { label: "FRIARE", href: "https://friare.org" },
   { label: "Benin Workshop on Artificial Intelligence (BWAI)", href: "https://bwai-ifri-uac.bj" },
@@ -278,14 +277,16 @@ function SupervisorLinks({ supervisors, language }: { supervisors: NonNullable<E
   })}</>;
 }
 
-function PositionLine({ text, index }: { text: string; index: number }) {
-  const link = positionLinks[index];
+function PositionLine({ text }: { text: string }) {
+  const link = positionLinks.find(({ label }) => text.includes(label));
 
   if (!link) {
     return text;
   }
 
-  const [before, after] = text.split(link.label);
+  const start = text.indexOf(link.label);
+  const before = text.slice(0, start);
+  const after = text.slice(start + link.label.length);
   return <>{before}<ExternalLink href={link.href}>{link.label}</ExternalLink>{after}</>;
 }
 
@@ -333,7 +334,7 @@ function HomeContent({ language }: { language: Language }) {
           <header className="identity">
             <p className="eyebrow">{localize(homeContent.eyebrow, language)}</p>
             <h1>Vinasétan Ratheil Houndji</h1>
-            <p className="position">{positions.map((position, index) => <span key={position}><PositionLine text={position} index={index} />{index < positions.length - 1 ? <br /> : null}</span>)}</p>
+            <p className="position">{positions.map((position, index) => <span key={position}><PositionLine text={position} />{index < positions.length - 1 ? <br /> : null}</span>)}</p>
           </header>
 
           <CollapsibleHomeSection id={isEnglish ? "about" : "a-propos"} title={localize(homeContent.aboutTitle, language)} className="biography biography-collapsible">
