@@ -96,12 +96,14 @@ const homeContent = {
   positions: {
     fr: [
       "Maître de conférences des universités du CAMES en intelligence artificielle",
+      "Conseiller technique à l’intelligence artificielle au cabinet du ministre en charge des Finances et de la Microfinance (Bénin).",
       "Chef du département de génie logiciel et Coordonnateur des formations de licence et de master / IFRI-UAC",
       "Président de l'association FRIARE pour une intelligence artificielle responsable et efficiente",
       "General chairman du Benin Workshop on Artificial Intelligence (BWAI)",
     ],
     en: [
       "Associate professor (CAMES) in Artificial Intelligence",
+      "Technical Adviser on Artificial Intelligence, Office of the Minister responsible for Finance and Microfinance (Benin).",
       "Head of the software engineering department and Coordinator of bachelor's and master's programs / IFRI-UAC",
       "President of the FRIARE association for a responsible and efficient AI",
       "General chairman of Benin Workshop on Artificial Intelligence (BWAI)",
