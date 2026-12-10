@@ -50,6 +50,11 @@ const resources: TeachingResource[] = [
     href: "/teaching-resources/reussir-son-memoire-en-informatique.pdf",
   },
   {
+    name: { fr: "Checklist de forme du mémoire en informatique", en: "Computer science thesis formatting checklist" },
+    description: { fr: "une liste de vérification pour relire la forme du mémoire avant le dépôt.", en: "a French-language checklist for reviewing the presentation and formatting of your thesis before submission." },
+    href: "/teaching-resources/checklist-forme-memoire-informatique.pdf",
+  },
+  {
     name: { fr: "Travailler en équipe", en: "Working as a team" },
     description: { fr: "un support pédagogique consacré au travail en équipe.", en: "a French-language teaching resource about teamwork." },
     href: "/teaching-resources/travailler-en-equipe.pdf",
