@@ -104,7 +104,7 @@ const homeContent = {
     en: [
       "Associate professor (CAMES) in Artificial Intelligence.",
       "Technical Adviser on Artificial Intelligence, Office of the Minister responsible for Finance and Microfinance (Benin).",
-      "Head of the software engineering department and Coordinator of bachelor's and master's programs / IFRI-UAC.",
+      "Head of the software engineering department, Coordinator of bachelor's and master's programs, and Scientific Lead for the Master's Program in Artificial Intelligence / IFRI-UAC.",
       "President of the FRIARE association for a responsible and efficient AI.",
       "General chairman of Benin Workshop on Artificial Intelligence (BWAI).",
     ],
