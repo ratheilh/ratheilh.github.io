@@ -42,6 +42,7 @@ export function SiteNavigation() {
   const isEnglish = currentPath === "/" || currentPath === "/en" || currentPath.startsWith("/en/");
   const language = isEnglish ? "en" : "fr";
   const navigation = navigationItems.map((item) => [item.href[language], item.label[language]]);
+  navigation.push(["/optimise-ta-vie", isEnglish ? "Optimise ta vie (FR)" : "Optimise ta vie"]);
   const frenchHref = isEnglish ? (englishToFrench[currentPath] ?? "/fr") : currentPath;
   const englishHref = isEnglish ? currentPath : (frenchToEnglish[currentPath] ?? "/");
 

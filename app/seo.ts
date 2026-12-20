@@ -21,6 +21,7 @@ export const routes = {
   services: { fr: "/services/", en: "/en/services/" },
   contact: { fr: "/contact/", en: "/en/contact/" },
   engagements: "/engagements/",
+  optimiseTaVie: "/optimise-ta-vie/",
 } as const;
 
 export const publicPaths: SitePath[] = [
@@ -33,6 +34,7 @@ export const publicPaths: SitePath[] = [
   routes.erasmus.fr,
   routes.services.fr,
   routes.contact.fr,
+  routes.optimiseTaVie,
   routes.research.en,
   routes.publications.en,
   routes.teaching.en,
