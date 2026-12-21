@@ -64,7 +64,7 @@ export default function OptimiseTaVie() {
             referrerPolicy="no-referrer"
           />
           <details className={styles.after}>
-            <summary>Après le questionnaire · La brochure</summary>
+            <summary>Après le questionnaire, découvre la brochure</summary>
             <p>La brochure présente la méthode et les liens entre la personne que tu es, ce que tu fais et ce qui motive tes choix.</p>
             <a className={styles.action} href="/optimise-ta-vie/brochure.pdf" download="Optimise_ta_vie.pdf">
               Télécharger la brochure <span>(PDF, 4,5 Mo)</span>
