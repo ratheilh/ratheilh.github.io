@@ -52,6 +52,10 @@ export default function OptimiseTaVie() {
               Ouvrir dans Google Forms <span aria-hidden="true">↗</span>
             </a>
           </div>
+          <p className={styles.invitation}>
+            Si tu souhaites participer au programme, indique ton adresse e-mail à la fin du questionnaire.
+            Les personnes retenues recevront par e-mail la brochure et les instructions pour créer leur compte et suivre leurs progrès.
+          </p>
           <p id="partage" className={styles.note}>
             Tu peux passer les questions de ton choix. Google Forms enregistre les réponses que tu envoies.
             Vinasetan Ratheil Houndji pourra les lire.
@@ -63,13 +67,6 @@ export default function OptimiseTaVie() {
             src={`${formUrl}?embedded=true&hl=fr`}
             referrerPolicy="no-referrer"
           />
-          <details className={styles.after}>
-            <summary>Après le questionnaire, découvre la brochure</summary>
-            <p>La brochure présente la méthode et les liens entre la personne que tu es, ce que tu fais et ce qui motive tes choix.</p>
-            <a className={styles.action} href="/optimise-ta-vie/brochure.pdf" download="Optimise_ta_vie.pdf">
-              Télécharger la brochure <span>(PDF, 4,5 Mo)</span>
-            </a>
-          </details>
         </section>
       </article>
     </AcademicPage>
