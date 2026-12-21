@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-AQrW8+HvQ8LJogdg7fKfN7o6BY3SE6qECLOxdlMzEf4=' 'sha256-YHrJnpHXpeFFTGYh8ty0OdcFIUFLvo9eBTSVpckmTQg='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-AQrW8+HvQ8LJogdg7fKfN7o6BY3SE6qECLOxdlMzEf4=' 'sha256-bawZT6daVPshtNE9k7ByPvL6llBjmRrs6WzJRoTytd4='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -125,7 +125,8 @@ dialog .line{margin-top:26px}
 <main id="office" hidden>
 <header><span class="wordmark">Optimise ta vie <span class="signature">| VRH</span></span><button class="exit plain">Déconnexion</button></header>
 <p class="label">Administration</p><h1>Les candidatures</h1>
-<p>Consulte les réponses dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>. Sélectionne ici les personnes à inviter. Chaque invitation comprend la brochure en PDF et la procédure de création du compte.</p>
+<p>Consulte les réponses complètes dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>, puis choisis ici qui inviter. Seules les personnes que tu invites reçoivent la brochure et les instructions pour créer leur compte.</p>
+<p id="syncState" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
 <details id="brochurePanel" style="margin:12px 0;padding:16px 20px;border-radius:14px;border:1px solid #dce5df;background:white">
 <summary style="color:#004d46;font-weight:700;cursor:pointer" id="docStatus">Brochure à ajouter</summary>
 <p class="note">Choisis un PDF de 5 Mo maximum. Après vérification, il sera conservé dans le dossier privé du programme et joint aux prochaines invitations. Tu pourras le remplacer ici.</p>
@@ -144,7 +145,7 @@ dialog .line{margin-top:26px}
 #addPeople output:not(:empty){display:block;color:#004d46;margin-top:14px}
 </style>
 <details id="addPeople">
-<summary>Ajouter des candidatures</summary>
+<summary>Ajouter des candidatures manuellement</summary>
 <p class="note">L’import ne déclenche aucune invitation. Dans le fichier CSV de Google Forms, seuls les noms, les adresses e-mail et les dates de réponse sont conservés.</p>
 <form id="csvPeople"><label>Réponses Google Forms (.csv)<input type="file" accept=".csv,.tsv,text/csv" required></label><button>Vérifier le fichier</button></form>
 <form id="singlePerson" autocomplete="off"><label>Nom complet (facultatif)<input maxlength="120"></label><label>Adresse e-mail<input type="email" maxlength="254" required></label><button class="plain">Ajouter une candidature</button></form>
@@ -632,6 +633,7 @@ function auth(page){
   message();
 }
 function reset(){
+  clearTimeout(syncTimer);syncJob=null;$('syncState').textContent='';
   if($('booking').open)$('booking').close();
   clearBooking();
   clearProgress();
@@ -862,7 +864,11 @@ function wake(){
     return;
   }
   if(Date.now()>=deadline)checkTime();
-  else if(Date.now()-lastCheck>30000)rpc('status').catch(()=>{});
+  else if(canSync()&&Date.now()-lastList>=60000)pollList();
+  else{
+    if(!syncJob)planSync(Math.max(1000,60000-(Date.now()-lastList)));
+    if(Date.now()-lastCheck>30000)rpc('status').catch(()=>{});
+  }
 }
 window.addEventListener('pageshow',e=>{if(e.persisted){reset();restore()}});
 document.addEventListener('visibilitychange',wake);
@@ -1191,9 +1197,51 @@ $('pdfForm').onsubmit=e=>{
   },'');
 };
 
+let syncTimer,syncJob=null,lastList=0;
+function syncState(failed=false){
+  const state=$('syncState'),info=adminData.formSync;
+  let text='';
+  if(failed||info?.error)text='Synchronisation indisponible. La liste peut être incomplète. Réessaie avec « Actualiser ».';
+  else if(info){
+    const n=info.count;
+    text='Google Forms · '+n+' candidature'+(n===1?' synchronisée':'s synchronisées');
+    if(info.updated)text+=' · '+new Date(info.updated).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Porto-Novo'});
+  }else text='Synchronisation Google Forms non activée. Tu peux ajouter les candidatures manuellement.';
+  state.classList.toggle('failure',!!(failed||info?.error));
+  if(state.textContent!==text)state.textContent=text;
+}
+function canSync(){
+  return role==='admin'&&token&&adminData?.formSync&&!$('office').hidden&&!document.hidden&&
+    !pending&&!progress&&!renewal&&Date.now()<deadline&&!$('pdf').disabled&&
+    !document.querySelector('dialog[open], #addPeople input:disabled, #addPeople form:focus-within, #pdfForm:focus-within, #candidates button:focus-visible, #candidates button:active');
+}
+function planSync(delay=60000){
+  clearTimeout(syncTimer);
+  if(role==='admin'&&adminData?.formSync&&!document.hidden)syncTimer=setTimeout(pollList,delay);
+}
+async function pollList(){
+  if(syncJob)return;
+  if(!canSync()){planSync(5000);return}
+  const before=adminData,job=syncJob={},snapshot=JSON.stringify(before);
+  const current=()=>syncJob===job&&adminData===before&&canSync()&&JSON.stringify(before)===snapshot;
+  try{
+    const next=await rpc('list');
+    if(!current())return;
+    lastList=Date.now();
+    if(next.formSync?.error){syncState(true);return}
+    adminData=next;syncState();
+    if(snapshot!==JSON.stringify(next)){
+      $('docStatus').textContent=next.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';
+      list();
+    }
+  }catch(_){if(current())syncState(true)}
+  finally{if(syncJob===job){syncJob=null;planSync()}}
+}
 async function refresh(){
+  syncJob=null;planSync();
   clearProgress();
   adminData=await rpc('list');$('formResponses').href=adminData.form;$('progressToggle').hidden=adminData.progressAvailable!==true;$('docStatus').textContent=adminData.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';if(!adminData.ready)$('brochurePanel').open=true;$('auth').hidden=true;$('office').hidden=false;message();list();
+  lastList=Date.now();syncState();planSync();
 }
 $('filter').oninput=()=>{if(adminData)list()};
 $('reload').onclick=()=>busy(refresh,'Actualisation…');
