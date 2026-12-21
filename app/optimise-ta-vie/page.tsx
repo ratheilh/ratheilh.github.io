@@ -25,9 +25,9 @@ export default function OptimiseTaVie() {
     <AcademicPage>
       <article className={styles.page}>
         <header className={styles.intro}>
-          <div className={styles.copy}>
+          <div className={styles.copy} style={{ containerType: "inline-size" }}>
             <p className={styles.kicker}>Qui ? Quoi ? Pourquoi ?</p>
-            <h1>Optimise ta vie</h1>
+            <h1 style={{ fontSize: "clamp(1.25rem, 9.5cqi, 55px)" }}>Optimise ta vie | VRH</h1>
             <p className={styles.lead}>Une vie peut être bien remplie, mais laisser peu de place à ce qui compte.</p>
             <p>On peut penser à un proche tous les jours et laisser passer des semaines sans lui parler.</p>
             <p className={styles.method}>
