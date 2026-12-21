@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-rDJYpbQ9cfRX78IN+ooCMjEYqWWKUlhIhw2sXxrW+CY=' 'sha256-5zymNsOWfs6h7e1lj3pWfYRRrWBAIYguIOOETR8DQXo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-+lIHih6Ripj3ONM7cnLBOsF8/boN4GKsARqOZjvERyo=' 'sha256-5zymNsOWfs6h7e1lj3pWfYRRrWBAIYguIOOETR8DQXo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -355,10 +355,10 @@ dialog .line{margin-top:26px}
       <form data-task="start" class="panel stack">
         <h2>Mon engagement pour sept jours</h2>
         <p class="quiet">Seul le geste est obligatoire.</p>
-        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Une personne plus présente pour ses proches')}
-        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Appeler un proche pendant dix minutes',240,true)}
-        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Garder le contact malgré des journées chargées')}
-        ${field('when','À quel moment vais-je le faire ?',prior.when,'Après le dîner')}
+        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex : Une personne plus présente pour ses proches')}
+        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex : Appeler un proche pendant dix minutes',240,true)}
+        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex : Garder le contact malgré des journées chargées')}
+        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}
         <div class="row"><button type="submit" class="main">Commencer ma semaine</button>${last?btn('back','Retour au bilan','link'):''}</div>
         ${notice}
       </form></div>`;
