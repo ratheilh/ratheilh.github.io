@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-k1M5JcdpepuKkR/E9mgAbc6HzVUaD0kykwFYnebjmds=' 'sha256-Aairt4XZERCiUsThvf39PORuN4dsDXGlzWgmT/4gAH8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-AQrW8+HvQ8LJogdg7fKfN7o6BY3SE6qECLOxdlMzEf4=' 'sha256-YHrJnpHXpeFFTGYh8ty0OdcFIUFLvo9eBTSVpckmTQg='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -308,6 +308,45 @@ dialog .line{margin-top:26px}
 #suivi .sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}
 #suivi .sub [aria-pressed=true]{background:var(--pin);border-color:var(--pin);color:#fff}
 #suivi .sub [aria-pressed=true]:hover{background:#003c36}
+#suivi .head .appointment{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e7f3ed;border-color:#c3ded4}
+#suivi .head .appointment:hover{background:#d7ebe2;border-color:#004d46}
+#booking{width:min(96%,580px);max-width:none;max-height:92svh;overscroll-behavior:contain;padding:clamp(15px,4vw,28px)}
+#booking .line{margin:0 0 12px;flex-wrap:nowrap;gap:8px}
+#booking h2{font-size:clamp(1.2rem,4.9vw,1.6rem);margin:0}
+#booking .line button{padding:7px 11px;min-width:44px;min-height:44px}
+#bookingWeek{text-align:center;font-weight:700}
+#booking p{margin:0 0 12px}
+#booking p:empty{display:none}
+#booking .help{font-size:.91rem;color:#49645f}
+#booking .summary{padding:12px 14px;background:#e7f3ed;color:#004d46;border-radius:10px;white-space:pre-line;font-weight:700}
+#bookingStatus{white-space:pre-line}
+#booking .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#booking fieldset{border:0;min-width:0;padding:0;margin:0}
+#booking legend{font-weight:700;padding:0 0 6px}
+#booking h3{margin:0 0 7px;text-align:center;font-size:.97rem;color:#004d46}
+#booking h3::first-letter{text-transform:uppercase}
+#booking .slot{display:block;width:100%;padding:7px 3px;min-height:44px;font-size:.95rem;font-variant-numeric:tabular-nums}
+#booking .slot+.slot{margin-top:6px}
+#booking .slot[aria-pressed=true]{background:#004d46;color:white;border-color:#004d46}
+#booking button:disabled{cursor:not-allowed;opacity:1;color:#626866;background:#ecedec;border-color:#dcdfdd}
+#booking .slot:disabled{text-decoration:line-through}
+#booking label{display:flex;gap:7px;align-items:flex-start;padding:10px;border:1px solid #bacdc6;border-radius:10px;cursor:pointer;line-height:1.4}
+#booking label:has(:checked){background:#e7f3ed;border-color:#004d46}
+#booking label input{flex:none;margin:3px 0 0;height:16px;width:16px;accent-color:#004d46}
+#booking small{display:block;color:#49645f;margin-top:2px}
+#bookingConfirm{width:100%}
+#bookingMeet{color:#004d46;text-underline-offset:4px;font-weight:700}
+@media(max-width:780px){
+ #suivi .head{display:grid;grid-template-columns:1fr auto;gap:10px}
+ #suivi .head .row{display:contents}
+ #suivi .head .appointment{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:400px){
+ #booking .modes{grid-template-columns:1fr;gap:6px}
+ #booking .slot{font-size:.88rem}
+ #suivi .head{display:flex}
+ #suivi .head .appointment{order:1;width:100%}
+}
 @media(max-width:780px){
  #suivi .split{grid-template-columns:minmax(0,1fr);gap:16px}
  #suivi .scene svg{max-height:92px;object-fit:cover;object-position:50% 57%}
@@ -330,6 +369,30 @@ dialog .line{margin-top:26px}
 }
 </style>
 <div id="suivi" hidden></div>
+<dialog id="booking" aria-labelledby="bookingTitle">
+<div class="line"><h2 id="bookingTitle">Prendre rendez-vous</h2><button type="button" id="bookingClose" class="plain" autofocus>Fermer</button></div>
+<p class="help">45 minutes · Heure de Cotonou (UTC+1)</p>
+<p id="bookingStatus" role="status"></p>
+<button type="button" id="bookingRetry" class="plain" hidden>Actualiser les disponibilités</button>
+<div id="bookingPicker" hidden>
+<div class="line">
+<button type="button" id="bookingPrev" class="plain" aria-label="Semaine précédente">←</button>
+<span id="bookingWeek" aria-live="polite"></span>
+<button type="button" id="bookingNext" class="plain" aria-label="Semaine suivante">→</button>
+</div>
+<div class="grid" id="bookingDays" role="group" aria-label="Choisir un créneau"></div>
+<p class="help">Les créneaux grisés sont indisponibles.</p>
+<fieldset><legend>Comment souhaites-tu échanger ?</legend>
+<div class="grid modes">
+<label><input type="radio" id="bookingOnline" name="bookingMode" value="online" required><span>En ligne<small>Google Meet</small></span></label>
+<label><input type="radio" id="bookingOnsite" name="bookingMode" value="onsite" required><span>En présentiel<small id="bookingPlace"></small></span></label>
+</div></fieldset>
+<p id="bookingSummary" class="summary" aria-live="polite"></p>
+<p class="help">Tu recevras une invitation Google Agenda par e-mail après confirmation.</p>
+<button type="button" id="bookingConfirm" disabled>Confirmer le rendez-vous</button>
+</div>
+<a id="bookingMeet" target="_blank" rel="noopener noreferrer" hidden>Rejoindre la réunion Google Meet</a>
+</dialog>
 <script>
 (function(){
   'use strict';
@@ -455,7 +518,9 @@ dialog .line{margin-top:26px}
   function render(message=''){
     changed=false;
     host.hidden=false;
-    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie <span class="signature">| VRH</span></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>${btn('logout','Déconnexion')}</div></div>
+    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie <span class="signature">| VRH</span></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>
+      <button type="button" class="appointment" data-go="booking" aria-haspopup="dialog" aria-controls="booking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>Prendre rendez-vous</button>
+      ${btn('logout','Déconnexion')}</div></div>
       ${mode==='start'?startView():weekView()}`;
     if(message) say(message);
   }
@@ -514,6 +579,7 @@ dialog .line{margin-top:26px}
     const b=e.target.closest('[data-go],[data-day]');
     if(!b||b.disabled||saving)return;
     const go=b.dataset.go, w=data.weeks[weekIndex];
+    if(go==='booking'){window.openBooking();return}
     if(go==='erase'){
       if(window.confirm('Effacer le statut et la note de cette journée ?'))save('day',{start:w.start,index:dayIndex,status:'',note:''});
       return;
@@ -566,6 +632,8 @@ function auth(page){
   message();
 }
 function reset(){
+  if($('booking').open)$('booking').close();
+  clearBooking();
   clearProgress();
   generation++;device=null;renewal=null;deadline=0;$('deviceAlert').hidden=true;
   $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
@@ -829,6 +897,126 @@ window.saveTracking=async(action,data)=>{
 document.querySelectorAll('.exit').forEach(b=>b.onclick=window.signOut);
 const status={pending:'À examiner',invited:'Invitation envoyée',active:'Compte créé',uncertain:'Envoi à vérifier',paused:'Accès suspendu'};
 function elem(tag,cls,txt){const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
+let bookingSession=0,bookingWeeks=[],bookingIndex=0,chosenSlot='',bookingBusy=false;
+function clearBooking(){
+  bookingSession++;bookingBusy=false;bookingWeeks=[];bookingIndex=0;chosenSlot='';
+  $('bookingOnline').checked=$('bookingOnsite').checked=false;
+  $('bookingPicker').hidden=$('bookingRetry').hidden=$('bookingMeet').hidden=true;
+  $('bookingMeet').removeAttribute('href');
+  $('bookingDays').replaceChildren();
+  $('bookingConfirm').disabled=true;
+  for(const id of ['bookingPlace','bookingSummary','bookingWeek','bookingStatus'])$(id).textContent='';
+  $('bookingTitle').textContent='Prendre rendez-vous';
+  $('bookingStatus').className='';
+}
+const bookingDate=(start,opts)=>new Date(start).toLocaleDateString('fr-FR',{...opts,timeZone:'Africa/Porto-Novo'});
+const bookingTime=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Porto-Novo'});
+const bookingRange=start=>bookingTime(start)+' – '+bookingTime(Date.parse(start)+45*60000);
+const bookingMode=()=>$('bookingOnline').checked?'online':$('bookingOnsite').checked?'onsite':'';
+function bookingText(start,mode){
+  const day=bookingDate(start,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const where=mode==='online'?'En ligne · Google Meet':mode==='onsite'?'En présentiel · '+$('bookingPlace').textContent:'';
+  return day.charAt(0).toUpperCase()+day.slice(1)+' · '+bookingRange(start)+(where?'\n'+where:'');
+}
+function reviewBooking(){
+  const mode=bookingMode();
+  $('bookingConfirm').disabled=bookingBusy||!chosenSlot||!mode;
+  $('bookingSummary').textContent=chosenSlot?bookingText(chosenSlot,mode):'';
+}
+function bookingPage(index){
+  if(bookingBusy||!bookingWeeks[index])return;
+  bookingIndex=index;chosenSlot='';reviewBooking();
+  const days=bookingWeeks[index],target=$('bookingDays');
+  target.replaceChildren();
+  $('bookingPrev').disabled=index===0;
+  $('bookingNext').disabled=index===bookingWeeks.length-1;
+  $('bookingWeek').textContent='Semaine du '+bookingDate(days[0][0].start,{day:'numeric',month:'short',year:'numeric'});
+  for(const group of days){
+    const col=elem('section','',''),day=bookingDate(group[0].start,{weekday:'long',day:'numeric',month:'short'});
+    col.append(elem('h3','',day));
+    for(const slot of group){
+      const range=bookingRange(slot.start),b=elem('button','plain slot',range);
+      b.type='button';b.disabled=slot.available!==true;
+      b.setAttribute('aria-label',day+', '+range+(b.disabled?', indisponible':''));
+      b.setAttribute('aria-pressed','false');
+      b.onclick=()=>{
+        if(bookingBusy||b.disabled)return;
+        for(const item of target.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===b));
+        chosenSlot=slot.start;reviewBooking();
+      };
+      col.append(b);
+    }
+    target.append(col);
+  }
+}
+function showBooked(result,confirmed){
+  $('bookingPicker').hidden=$('bookingRetry').hidden=true;
+  $('bookingTitle').textContent=confirmed?'Rendez-vous confirmé':'Ton prochain rendez-vous';
+  $('bookingStatus').className='summary';
+  $('bookingStatus').textContent=bookingText(result.start,result.mode);
+  if(result.mode==='online'){
+    if(typeof result.meet==='string' && /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(result.meet)){
+      $('bookingMeet').href=result.meet;$('bookingMeet').hidden=false;
+    }else $('bookingStatus').textContent+='\nRetrouve le lien Meet dans ton invitation Google Agenda.';
+  }
+  $('booking').scrollTop=0;
+}
+async function loadBooking(alert=''){
+  const dialog=$('booking');
+  clearBooking();
+  const session=bookingSession;
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  $('bookingStatus').textContent='Vérification des disponibilités dans Google Agenda…';
+  try{
+    const {slots,place,booking}=await rpc('slots');
+    if(!dialog.open||session!==bookingSession)return;
+    $('bookingPlace').textContent=place||'Lieu à convenir';
+    if(booking){showBooked(booking,false);return}
+    const weeks=new Map();
+    for(const slot of slots){
+      const day=slot.start.slice(0,10);
+      const utc=new Date(day+'T00:00:00Z');
+      const monday=utc.getTime()-(utc.getUTCDay()+6)%7*86400000;
+      if(!weeks.has(monday))weeks.set(monday,new Map());
+      const days=weeks.get(monday);
+      if(!days.has(day))days.set(day,[]);
+      days.get(day).push(slot);
+    }
+    bookingWeeks=Array.from(weeks.values(),w=>Array.from(w.values()));
+    if(!bookingWeeks.length){
+      $('bookingStatus').textContent='Aucun créneau proposé pour le moment.';
+      $('bookingRetry').hidden=false;return;
+    }
+    $('bookingStatus').textContent=alert;
+    if(alert)$('bookingStatus').className='feedback failure';
+    bookingPage(0);$('bookingPicker').hidden=false;
+  }catch(e){
+    if(!dialog.open||session!==bookingSession)return;
+    $('bookingStatus').textContent=e.message||'Impossible de charger le calendrier. Réessaie dans un instant.';
+    $('bookingRetry').hidden=false;
+  }
+}
+window.openBooking=()=>{if(token&&role==='participant'&&!$('booking').open)return loadBooking()};
+$('bookingClose').onclick=()=>$('booking').close();
+$('booking').onclose=()=>{if(!$('booking').open)clearBooking()};
+$('bookingPrev').onclick=()=>bookingPage(bookingIndex-1);
+$('bookingNext').onclick=()=>bookingPage(bookingIndex+1);
+$('bookingRetry').onclick=()=>loadBooking();
+$('bookingOnline').onchange=$('bookingOnsite').onchange=reviewBooking;
+$('bookingConfirm').onclick=async()=>{
+  const mode=bookingMode(),start=chosenSlot,session=bookingSession,dialog=$('booking');
+  if(bookingBusy||!dialog.open||!start||!mode||role!=='participant')return;
+  bookingBusy=true;$('bookingConfirm').disabled=true;$('bookingPicker').hidden=true;
+  $('bookingStatus').className='';$('bookingStatus').textContent='Confirmation du rendez-vous en cours…';
+  dialog.scrollTop=0;
+  try{
+    const result=await rpc('book',{start,mode});
+    if(dialog.open&&session===bookingSession)showBooked(result,true);
+  }catch(e){
+    if(dialog.open&&session===bookingSession)await loadBooking(e.message||'Ce rendez-vous n’a pas pu être confirmé. Vérifie les disponibilités.');
+  }
+};
 let progress=null,journalRequest=0;
 function clearJournal(){
   journalRequest++;
