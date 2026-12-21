@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-rDJYpbQ9cfRX78IN+ooCMjEYqWWKUlhIhw2sXxrW+CY=' 'sha256-YS4ZstCjxZzAG+ewgMGhiIBGhYk4frgChToz0mDRfr4='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-rDJYpbQ9cfRX78IN+ooCMjEYqWWKUlhIhw2sXxrW+CY=' 'sha256-5zymNsOWfs6h7e1lj3pWfYRRrWBAIYguIOOETR8DQXo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -24,6 +24,10 @@
 #auth .label,#office .label{color:#a73e23;font-weight:700;font-size:.84rem;letter-spacing:.11em;text-transform:uppercase;margin:0 0 .75rem}
 #auth label,#office label{font-weight:700;display:block;margin:1.35rem 0 .5rem}
 #auth input,#office input{display:block;padding:13px 14px;font:inherit;color:inherit;background:white;border-radius:9px;border:1px solid #8aa49e;width:100%;min-width:0}
+#auth label.remember{display:flex;align-items:flex-start;gap:10px;font-weight:500;cursor:pointer;margin:1.1rem 0 .25rem;line-height:1.4}
+#auth #remember{flex:0 0 auto;height:19px;width:19px;margin:2px 0 0;padding:0;accent-color:#004d46;cursor:pointer}
+#auth #rememberHelp{margin:0 0 0 29px;font-size:.88rem;color:#49645f}
+#deviceAlert{max-width:720px;margin:12px auto;padding:12px 16px;background:#fff0ea;color:#842f1c}
 #auth input::placeholder,#office input::placeholder{color:#667a76}
 #auth button,#office button,dialog button{font:700 1rem/1.4 "DM Sans",Arial,sans-serif;min-height:46px;padding:11px 16px;border-radius:9px;border:1px solid #004d46;color:#fff;background:#004d46;cursor:pointer}
 #auth button{margin-top:1rem;width:100%}
@@ -66,6 +70,7 @@ dialog .line{margin-top:26px}
 }
 </style>
 </head><body>
+<p id="deviceAlert" role="status" hidden></p>
 <main id="auth">
 <header><span class="wordmark">Optimise ta vie</span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
 <article>
@@ -84,6 +89,8 @@ dialog .line{margin-top:26px}
 <p>Si ton adresse est autorisée, tu recevras un code à usage unique. Il est valable dix minutes.</p>
 <label for="otp">Code à 10 caractères</label>
 <input id="otp" required autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="16" pattern="[a-fA-F0-9 ]{10,16}">
+<label id="rememberChoice" class="remember" for="remember"><input type="checkbox" id="remember" autocomplete="off" aria-describedby="rememberHelp"><span>Se souvenir de moi sur cet appareil pendant 30 jours</span></label>
+<p id="rememberHelp">À utiliser uniquement sur ton appareil personnel.</p>
 <button>Continuer</button>
 <div class="links"><button type="button" id="resend" class="link">Renvoyer le code</button><button type="button" id="back" class="link">Changer d’adresse</button></div>
 </form>
@@ -95,6 +102,7 @@ dialog .line{margin-top:26px}
 <button>Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
+<form id="resuming" hidden><h1>Mon espace</h1></form>
 <form id="retry" hidden><h1>Mon espace</h1><button>Charger mon espace</button><button type="button" class="link exit">Déconnexion</button></form>
 <p role="status" aria-live="polite" id="msg" class="feedback"></p>
 </section>
@@ -535,6 +543,7 @@ function auth(page){
   message();
 }
 function reset(){
+  generation++;device=null;renewal=null;deadline=0;$('deviceAlert').hidden=true;
   $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
   $('pdfInfo').textContent='';pdfMessage('');$('pdf').disabled=false;$('docStatus').textContent='Brochure à ajouter';
   clearTimeout(timer);window.clearTracker();token='';email='';role='';rev=0;adminData=null;selection=null;
@@ -543,8 +552,7 @@ function reset(){
   document.querySelectorAll('#auth form').forEach(f=>f.reset());auth('request');
 }
 const endpoint='https://script.google.com/macros/s/AKfycbwYJnzkQVz_U0gHMxx9eAMA8eGk8ljnzZRmPNl7_Mn3dvm79PsXBF-iQxivZpULb07Q/exec';
-async function rpc(action,data={}){
-  const session=token;
+async function transmit(action,data,email,session){
   let r;
   try {
     const response=await fetch(endpoint,{
@@ -559,12 +567,10 @@ async function rpc(action,data={}){
   } catch(_){
     throw new Error('Connexion interrompue. Vérifie ta connexion et réessaie.');
   }
-  if(session!==token)throw new Error('Session terminée.');
   if(r.ok)return r.data;
-  if(r.message.startsWith('Session expirée')){reset();message(r.message,true)}
   throw new Error(r.message);
 }
-window.addEventListener('pageshow',e=>{if(e.persisted)reset()});
+
 
 let pending=false;
 async function busy(fn,txt){
@@ -575,10 +581,204 @@ async function busy(fn,txt){
   try{await fn()}catch(e){message(e.message,true)}
   finally{bs.forEach(b=>b.disabled=false);pending=false}
 }
+// Le navigateur conserve uniquement une clé non exportable, son identifiant
+// et les informations de rattachement. Les jetons de session restent en mémoire.
+let generation=0,device=null,channel=null,renewal=null,deadline=0,lastCheck=0;
+const sharedNotice='Cet appareil ne peut pas mémoriser ta connexion. Tu peux te connecter par code.';
+const verifyNotice='Cet appareil doit être vérifié à nouveau. Demande un code par e-mail.';
+const expiredNotice='Les 30 jours sont écoulés. Demande un nouveau code pour te connecter.';
+const utf8=s=>new TextEncoder().encode(s);
+function storeDevice(op,value){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('otv-suivi-v1',1);
+    let stopped=false;
+    const stop=()=>{stopped=true;reject(new Error(sharedNotice))};
+    req.onupgradeneeded=()=>req.result.createObjectStore('browser');
+    req.onblocked=req.onerror=stop;
+    req.onsuccess=()=>{
+      const db=req.result;
+      if(stopped){db.close();return}
+      try{
+        const tx=db.transaction('browser',op==='read'?'readonly':'readwrite');
+        const store=tx.objectStore('browser');
+        let result;
+        tx.onabort=tx.onerror=stop;
+        tx.oncomplete=()=>resolve(result);
+        if(op==='save')store.put(value,'current');
+        else{
+          const q=store.get('current');
+          q.onsuccess=()=>{
+            result=q.result;
+            if(op==='forget'&&result&&(!value||result.id===value))store.delete('current');
+          };
+        }
+      }catch(_){stop()}finally{db.close()}
+    };
+  });
+}
+async function enroll(d){
+  const key=await crypto.subtle.importKey('raw',utf8(d.secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const record={id:d.id,email,expires:d.expires,key};
+  await storeDevice('save',record);
+  return record;
+}
+async function exchange(d){
+  if(d.expires<=Date.now())throw Error(expiredNotice);
+  const {nonce}=await transmit('challenge',{id:d.id},d.email,'');
+  if(!/^[a-f0-9]{64}$/.test(nonce))throw Error(verifyNotice);
+  const input='otv-v1|'+d.email+'|'+d.id+'|'+nonce;
+  const bytes=new Uint8Array(await crypto.subtle.sign('HMAC',d.key,utf8(input)));
+  const proof=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  return transmit('resume',{id:d.id,nonce,proof},d.email,'');
+}
+function endSession(reason){
+  const id=device&&device.id;
+  reset();
+  if(id)storeDevice('forget',id).catch(()=>{});
+  message(reason,true);
+}
+function setSession(r,d){
+  clearTimeout(timer);
+  token=r.token;role=r.role;device=d;
+  const now=Date.now(),ttl=r.ttl||(role==='admin'?3600000:43200000);
+  deadline=Math.min(now+ttl,d?d.expires:Infinity);
+  lastCheck=now;
+  timer=setTimeout(checkTime,Math.max(0,deadline-now));
+}
+function checkTime(){
+  if(!token)return;
+  if(!device){reset();message('Ta session a expiré. Reconnecte-toi.');return}
+  if(Date.now()>=device.expires){endSession(expiredNotice);return}
+  if(document.hidden){reset();return}
+  renew().catch(()=>{});
+}
+async function renew(){
+  if(renewal)return renewal;
+  const d=device,g=generation;
+  if(!d)throw Error(verifyNotice);
+  const job=(async()=>{
+    try{
+      const r=await exchange(d);
+      if(g!==generation)throw Error('Session terminée.');
+      setSession(r,d);
+    }catch(e){
+      if(g===generation){
+        if([verifyNotice,expiredNotice].includes(e.message))endSession(e.message);
+        else {reset();message('Reconnexion interrompue. Recharge la page pour réessayer.',true)}
+      }
+      throw e;
+    }
+  })();
+  renewal=job;
+  try{await job}finally{if(renewal===job)renewal=null}
+}
+async function rpc(action,data={}){
+  const g=generation;
+  if(device&&Date.now()>=deadline)await renew();
+  if(g!==generation)throw Error('Session terminée.');
+  const original=token;
+  try{
+    const r=await transmit(action,data,email,original);
+    if(g!==generation)throw Error('Session terminée.');
+    lastCheck=Date.now();
+    return r;
+  }catch(e){
+    if(g!==generation)throw Error('Session terminée.');
+    if(!e.message.startsWith('Session expirée'))throw e;
+    // L’expiration est constatée avant tout traitement du formulaire.
+    if(device){
+      if(token===original)await renew();
+      if(g!==generation)throw Error('Session terminée.');
+      const r=await transmit(action,data,email,token);
+      if(g!==generation)throw Error('Session terminée.');
+      return r;
+    }
+    reset();message(e.message,true);throw e;
+  }
+}
+async function restore(){
+  if(token||pending||document.hidden)return;
+  const g=generation;
+  await busy(async()=>{
+    let d;
+    try{
+      if(!window.crypto?.subtle||!window.indexedDB)throw Error(sharedNotice);
+      d=await storeDevice('read');
+    }catch(_){
+      $('rememberChoice').hidden=true;$('rememberHelp').textContent=sharedNotice;message();return;
+    }
+    if(g!==generation)return;
+    if(!d){message();return}
+    if(!d.key||d.key.extractable!==false||!Number.isFinite(d.expires)||d.expires<=Date.now()){
+      await storeDevice('forget',d.id);message(expiredNotice);return;
+    }
+    auth('resuming');message('Vérification de cet appareil…');
+    try{
+      const result=await exchange(d);
+      if(g!==generation)return;
+      email=d.email;setSession(result,d);
+    }catch(e){
+      if(g!==generation)return;
+      if([verifyNotice,expiredNotice].includes(e.message))await storeDevice('forget',d.id).catch(()=>{});
+      auth('request');message(e.message,true);return;
+    }
+    auth('retry');message('Ouverture de ton espace…');await open();
+  },'');
+}
+async function enterCode(){
+  const remember=!$('rememberChoice').hidden&&$('remember').checked;
+  const g=generation;
+  const r=await rpc('login',{code:$('otp').value,remember});
+  $('otp').value='';$('remember').checked=false;
+  let d=null;
+  try{
+    if(remember&&r.device)d=await enroll(r.device);
+    else if(!$('rememberChoice').hidden)await storeDevice('forget');
+  }catch(_){/* La session ordinaire reste utilisable. */}
+  if(g!==generation)return;
+  setSession(r,d);
+  auth('retry');message('Ouverture de ton espace…');await open();
+  if(remember&&!d){
+    const alert=$('deviceAlert');
+    alert.hidden=false;alert.textContent='Connexion réussie. Ce navigateur ne permet pas de rester connecté pendant 30 jours.';
+  }
+}
+window.signOut=async()=>{
+  const id=device?.id,currentEmail=email,session=token;
+  reset();
+  if(id&&channel)channel.postMessage({type:'forget',id});
+  await busy(async()=>{
+    const [local,remote]=await Promise.allSettled([
+      id?storeDevice('forget',id):Promise.resolve(),
+      transmit('logout',{},currentEmail,session)
+    ]);
+    if(local.status==='rejected'&&remote.status==='rejected')message('Déconnexion non confirmée. Efface les données de ce site sur cet appareil.',true);
+    else if(remote.status==='rejected')message('Déconnexion sur cet appareil. Le serveur n’a pas confirmé la fermeture de la session.',true);
+    else message('Tu es déconnecté. Un code sera nécessaire à ta prochaine connexion.');
+  },'Déconnexion en cours…');
+};
+try{
+  channel=new BroadcastChannel('otv-suivi-v1');
+  channel.onmessage=e=>{
+    if(e.data?.type==='forget'&&device&&device.id===e.data.id){reset();message('Tu es déconnecté sur cet appareil.')}
+  };
+}catch(_){}
+function wake(){
+  if(document.hidden)return;
+  if(!token){
+    if(!$('request').hidden&&!$('address').value)restore();
+    return;
+  }
+  if(Date.now()>=deadline)checkTime();
+  else if(Date.now()-lastCheck>30000)rpc('status').catch(()=>{});
+}
+window.addEventListener('pageshow',e=>{if(e.persisted){reset();restore()}});
+document.addEventListener('visibilitychange',wake);
+
 function onSubmit(id,fn,status){$(id).onsubmit=e=>{e.preventDefault();busy(fn,status)}}
 async function requestCode(){
   email=$('address').value.trim().toLowerCase();
-  await rpc('code');auth('verify');$('otp').value='';
+  await rpc('code');auth('verify');$('otp').value='';$('remember').checked=false;
   message('Vérifie aussi ton dossier de courriers indésirables. Attends 90 secondes avant de redemander un code.');
 }
 onSubmit('request',requestCode,'Demande en cours…');
@@ -592,12 +792,7 @@ async function open(){
   if(role==='activation'){auth('activate');return}
   show(await rpc('read'));
 }
-onSubmit('verify',async()=>{
-  const result=await rpc('login',{code:$('otp').value});
-  token=result.token;role=result.role;$('otp').value='';
-  timer=setTimeout(()=>{reset();message('Ta session a expiré. Reconnecte-toi.')},role==='admin'?3600000:43200000);
-  auth('retry');message('Ouverture de ton espace…');await open();
-},'Vérification en cours…');
+onSubmit('verify',enterCode,'Vérification en cours…');
 onSubmit('retry',open,'Ouverture de ton espace…');
 onSubmit('activate',async()=>{
   const name=$('nickname').value.trim();if(!name)throw new Error('Indique ton prénom ou un pseudonyme.');
@@ -606,9 +801,7 @@ onSubmit('activate',async()=>{
 window.saveTracking=async(action,data)=>{
   const state=await rpc(action,{...data,rev});rev=state.rev;return state;
 };
-window.signOut=()=>{
-  const end=rpc('logout');reset();end.catch(()=>{});
-};
+
 document.querySelectorAll('.exit').forEach(b=>b.onclick=window.signOut);
 const status={pending:'À examiner',invited:'Invitation envoyée',active:'Compte créé',uncertain:'Envoi à vérifier',paused:'Accès suspendu'};
 function elem(tag,cls,txt){const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
@@ -707,6 +900,7 @@ $('accept').onclick=()=>{
     message((p.action==='send'?'Invitation envoyée à ':'Accès suspendu pour ')+p.recipient+'.');
   },p.action==='send'?'Envoi en cours…':'Suspension en cours…');
 };
+restore();
 })();
 </script>
 </body></html>
