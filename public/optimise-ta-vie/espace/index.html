@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-twxvbjP6pe4+SRi/X4wSS/aXJt27tNc/TIrajeDXKX8=' 'sha256-rtQFqE/Ybp67fSnpRmmyFjc9WZ4dwpOu8gwaotKZcHk='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-jNqbateGaLI5JmgpEqUQBl+ndBpkfB7NAggMQaet3wo=' 'sha256-Aairt4XZERCiUsThvf39PORuN4dsDXGlzWgmT/4gAH8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -61,6 +61,14 @@
 dialog{border:1px solid #dce5df;padding:clamp(20px,4vw,34px);border-radius:20px;max-width:min(92%,490px);color:#193632;overflow-wrap:anywhere}
 dialog h2{font-size:1.55rem}dialog::backdrop{background:#092d29aa}
 dialog .line{margin-top:26px}
+#journal{width:min(92%,560px);max-width:none;max-height:85svh}
+#journal .line{margin:0 0 14px}
+#journal h2{font-size:1.45rem;margin:0}
+#journal .identity{color:#49645f}
+#journalEntries section{border-top:1px solid #dce5df;padding:13px 0}
+#journalEntries p{margin:.3rem 0 0;white-space:pre-wrap}
+#journalEntries strong{color:#004d46}
+#journalWeek{font-weight:700}
 @media(max-width:780px){
  #auth{display:block;padding:20px 16px 32px;max-width:580px}
  #auth article{display:flex;flex-direction:column}
@@ -103,7 +111,7 @@ dialog .line{margin-top:26px}
 <h1>Créer mon compte</h1>
 <p>Choisis le prénom ou le pseudonyme à afficher dans ton espace.</p>
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
-<p class="note">Ton suivi est enregistré dans un fichier privé de l’application, accessible au responsable du programme. Sa synthèse indique ton geste, le nombre de jours renseignés et si tu as fait ton bilan. Les autres participants ne voient pas ton suivi. Les notes sont facultatives.</p>
+<p class="note">Ton suivi est enregistré dans un fichier privé de l’application. Le responsable du programme voit ton geste, le nombre de jours renseignés et si tu as fait ton bilan. Il peut aussi consulter tes notes du jour pour t’accompagner. Elles sont facultatives. Les autres participants ne voient pas ton suivi.</p>
 <button>Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
@@ -219,6 +227,13 @@ dialog .line{margin-top:26px}
 <div id="candidates"></div>
 <button type="button" class="plain" id="moreProgress" hidden>Afficher la suite</button>
 </main>
+<dialog id="journal" aria-labelledby="journalTitle" aria-describedby="journalName">
+<div class="line"><h2 id="journalTitle">Notes du jour</h2><button type="button" id="journalClose" class="plain" autofocus>Fermer</button></div>
+<p class="identity" id="journalName"></p>
+<div class="line"><button type="button" id="journalOlder" class="plain" hidden>Semaine précédente</button><button type="button" id="journalNewer" class="plain" hidden>Semaine suivante</button></div>
+<p id="journalWeek" role="status"></p>
+<div id="journalEntries"></div>
+</dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle">
 <h2 id="confirmTitle">Confirmer l’invitation</h2><p id="text"></p><p class="note" id="explain"></p>
 <div class="line"><button class="plain" id="abort">Annuler</button><button id="accept">Envoyer l’invitation</button></div>
@@ -375,6 +390,7 @@ dialog .line{margin-top:26px}
       <h2>${dayIndex===n?'Aujourd’hui, ':''}${esc(selected)}</h2>
       ${choices('status','Ai-je fait le geste prévu ?',states,d.status)}
       ${field('note','Ma note du jour <small>(facultatif)</small>',d.note,'Qu’est-ce qui m’a aidé ou gêné ?',500)}
+      <p class="quiet">Le responsable du programme peut lire cette note pour t’accompagner. Tu peux laisser ce champ vide.</p>
       <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
       ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
       ${notice}
@@ -812,8 +828,51 @@ window.saveTracking=async(action,data)=>{
 document.querySelectorAll('.exit').forEach(b=>b.onclick=window.signOut);
 const status={pending:'À examiner',invited:'Invitation envoyée',active:'Compte créé',uncertain:'Envoi à vérifier',paused:'Accès suspendu'};
 function elem(tag,cls,txt){const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
-let progress=null;
+let progress=null,journalRequest=0;
+function clearJournal(){
+  journalRequest++;
+  $('journalName').textContent='';$('journalWeek').textContent='';
+  $('journalEntries').replaceChildren();
+  for(const id of ['journalOlder','journalNewer']){
+    $(id).onclick=null;$(id).hidden=true;
+  }
+}
+$('journalClose').onclick=()=>$('journal').close();
+$('journal').onclose=()=>{if(!$('journal').open)clearJournal()};
+async function journal(r,index){
+  if(!progress||role!=='admin'||!progress.has(r.key))return;
+  clearJournal();
+  const request=journalRequest,dialog=$('journal');
+  $('journalName').textContent=r.name?r.name+' · '+r.email:r.email;
+  $('journalWeek').textContent='Chargement des notes…';
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  try{
+    const result=await rpc('notes',{key:r.key,index});
+    if(!dialog.open||request!==journalRequest)return;
+    const date=day=>new Date(Date.parse(result.start+'T00:00:00Z')+day*86400000)
+      .toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    $('journalWeek').textContent='Du '+date(0)+' au '+date(6);
+    if(index+1<result.total){
+      $('journalOlder').hidden=false;$('journalOlder').onclick=()=>journal(r,index+1);
+    }
+    if(index>0){
+      $('journalNewer').hidden=false;$('journalNewer').onclick=()=>journal(r,index-1);
+    }
+    const entries=$('journalEntries');
+    if(!result.notes.length)entries.append(elem('p','','Aucune note enregistrée pour cette semaine.'));
+    result.notes.forEach(note=>{
+      const item=elem('section','','');
+      item.append(elem('strong','',date(note.day)),elem('p','',note.text));
+      entries.append(item);
+    });
+  }catch(e){
+    if(dialog.open&&request===journalRequest)$('journalWeek').textContent=e.message||'Lecture impossible. Réessaie dans un instant.';
+  }
+}
 function clearProgress(){
+  if($('journal').open)$('journal').close();
+  clearJournal();
   progress=null;
   $('progressToggle').textContent='Synthèse du suivi';
   $('progressToggle').setAttribute('aria-pressed','false');
@@ -862,7 +921,13 @@ function progressList(rows,target,term){
       details.append(elem('small','','Semaine du '+date),elem('strong','',info.what),
         elem('span','state',d+(d===1?' jour renseigné':' jours renseignés')+' sur 7 · '+(info.reviewed?'Bilan réalisé':'Bilan non réalisé')));
     }
-    box.append(id,details);target.append(box);
+    box.append(id,details);
+    if(!info.error&&!info.empty){
+      const read=elem('button','plain','Consulter les notes');
+      read.type='button';read.onclick=()=>journal(r,0);
+      box.append(read);
+    }
+    target.append(box);
   });
 }
 function list(){
