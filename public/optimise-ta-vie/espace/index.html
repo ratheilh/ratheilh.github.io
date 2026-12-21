@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-rDJYpbQ9cfRX78IN+ooCMjEYqWWKUlhIhw2sXxrW+CY=' 'sha256-hxPFVhWbM0Iw6AuFqt7he2HgRXkTOfFPxpk+FtF7WIw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-rDJYpbQ9cfRX78IN+ooCMjEYqWWKUlhIhw2sXxrW+CY=' 'sha256-YS4ZstCjxZzAG+ewgMGhiIBGhYk4frgChToz0mDRfr4='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -106,11 +106,13 @@ dialog .line{margin-top:26px}
 <p>Consulte les réponses dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>. Sélectionne ici les personnes à inviter. Chaque invitation comprend la brochure en PDF et la procédure de création du compte.</p>
 <details id="brochurePanel" style="margin:12px 0;padding:16px 20px;border-radius:14px;border:1px solid #dce5df;background:white">
 <summary style="color:#004d46;font-weight:700;cursor:pointer" id="docStatus">Brochure à ajouter</summary>
-<p class="note">Choisis la brochure une seule fois sur cet appareil. L’application en conservera une copie privée à joindre aux invitations. Tu pourras la remplacer ici.</p>
-<form id="pdfForm"><label for="pdf">Brochure au format PDF (5 Mo maximum)</label>
-<input type="file" id="pdf" accept=".pdf,application/pdf" required>
+<p class="note">Choisis un PDF de 5 Mo maximum. Après vérification, il sera conservé dans le dossier privé du programme et joint aux prochaines invitations. Tu pourras le remplacer ici.</p>
+<form id="pdfForm"><label for="pdf">Brochure au format PDF</label>
+<input type="file" id="pdf" aria-describedby="pdfInfo pdfResult" accept=".pdf,application/pdf" required>
+<div id="pdfInfo" style="margin-top:6px;overflow-wrap:anywhere"></div>
 <button style="margin-top:12px">Enregistrer la brochure</button></form>
 </details>
+<div id="pdfResult" role="status" class="feedback" style="margin:0 0 12px;overflow-wrap:anywhere"></div>
 <style>
 #addPeople{border:1px solid #dce5df;background:#fff;border-radius:14px;padding:16px 20px}
 #addPeople summary{cursor:pointer;color:#004d46;font-weight:700}
@@ -534,6 +536,7 @@ function auth(page){
 }
 function reset(){
   $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
+  $('pdfInfo').textContent='';pdfMessage('');$('pdf').disabled=false;$('docStatus').textContent='Brochure à ajouter';
   clearTimeout(timer);window.clearTracker();token='';email='';role='';rev=0;adminData=null;selection=null;
   $('confirm').close();$('candidates').replaceChildren();$('filter').value='';$('summary').textContent='';$('adminmsg').textContent='';
   ['text','explain'].forEach(id=>$(id).textContent='');
@@ -630,20 +633,54 @@ window.importApplicants=async rows=>{
   await refresh();
   if(result.missing)message('Certaines adresses ne peuvent pas être ajoutées. Vérifie les coordonnées.',true);
 };
+function pdfMessage(text,error=false){
+  $('pdfResult').classList.toggle('failure',error);
+  $('pdfResult').textContent=text;
+}
+function pdfLabel(file){
+  return file.name+' ('+(file.size/1048576).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Mo)';
+}
+function pdfProblem(file){
+  if(!file||!file.size)return 'Choisis un fichier PDF non vide.';
+  if(file.size>5*1024*1024)return 'Le fichier dépasse 5 Mo. Réduis sa taille avant de le sélectionner à nouveau.';
+  if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf')return 'Sélectionne une brochure au format PDF.';
+  return '';
+}
+$('pdf').onchange=()=>{
+  const file=$('pdf').files[0];
+  $('pdfInfo').textContent=file?pdfLabel(file):'';
+  const problem=file?pdfProblem(file):'';
+  pdfMessage(problem,!!problem);
+};
 $('pdfForm').onsubmit=e=>{
   e.preventDefault();
-  const file=$('pdf').files[0];
+  const file=$('pdf').files[0],session=token;
   busy(async()=>{
-    if(!file||file.size>5*1024*1024)throw Error('Choisis un fichier PDF de 5 Mo au maximum.');
-    const data=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();
-      reader.onerror=()=>reject(new Error('Lecture du fichier impossible.'));
-      reader.onload=()=>resolve(reader.result.split(',')[1]);
-      reader.readAsDataURL(file);
-    });
-    await rpc('upload',{data});$('pdfForm').reset();$('brochurePanel').open=false;
-    await refresh();message('La brochure est prête à être jointe aux invitations.');
-  },'Enregistrement de la brochure…');
+    const problem=pdfProblem(file);
+    if(problem){pdfMessage(problem,true);return}
+    $('pdf').disabled=true;
+    try{
+      pdfMessage('Lecture du PDF…');
+      const data=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=reader.onabort=()=>reject(new Error('Lecture impossible. Sélectionne à nouveau le PDF.'));
+        reader.onload=()=>resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(file);
+      });
+      if(!session||session!==token)return;
+      if(!data||atob(data.slice(0,8)).slice(0,5)!=='%PDF-')throw Error('Le fichier ne semble pas être un PDF valide.');
+      pdfMessage('Enregistrement et vérification du PDF en cours…');
+      const result=await rpc('upload',{data});
+      if(session!==token)return;
+      if(!result?.ready)throw Error('Enregistrement non confirmé. Actualise la liste avant de réessayer.');
+      adminData.ready=true;
+      $('docStatus').textContent='Brochure enregistrée';
+      $('pdfForm').reset();$('pdfInfo').textContent='';$('brochurePanel').open=false;
+      pdfMessage(pdfLabel(file)+' est prêt à être joint aux prochaines invitations. Aucun e-mail envoyé.');
+    }catch(err){
+      if(session===token){$('brochurePanel').open=true;pdfMessage(err.message,true)}
+    }finally{$('pdf').disabled=false}
+  },'');
 };
 
 async function refresh(){
