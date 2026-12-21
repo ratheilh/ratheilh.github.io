@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-jNqbateGaLI5JmgpEqUQBl+ndBpkfB7NAggMQaet3wo=' 'sha256-Aairt4XZERCiUsThvf39PORuN4dsDXGlzWgmT/4gAH8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-k1M5JcdpepuKkR/E9mgAbc6HzVUaD0kykwFYnebjmds=' 'sha256-Aairt4XZERCiUsThvf39PORuN4dsDXGlzWgmT/4gAH8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -13,6 +13,7 @@
 #auth{max-width:1170px;margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
 #auth header,#office header,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #auth header{margin:0 0 24px}
+.wordmark .signature,#suivi .brand .signature{font:400 max(.75rem,.62em)/1 "DM Sans",Arial,sans-serif;color:#526f68;letter-spacing:.05em;vertical-align:.12em;white-space:nowrap}
 .wordmark{font:700 1.38rem Lora,Georgia,serif;color:#004d46;letter-spacing:-.04em}
 #auth header a,#office a{font-size:.96rem;color:#004d46;text-underline-offset:4px}
 #auth article{background:#fff;border-radius:22px;display:grid;grid-template-columns:1.07fr 1fr;overflow:hidden;box-shadow:0 12px 60px #0e3c3010;border:1px solid #dbe6de}
@@ -85,7 +86,7 @@ dialog .line{margin-top:26px}
 </head><body>
 <p id="deviceAlert" role="status" hidden></p>
 <main id="auth">
-<header><span class="wordmark">Optimise ta vie | VRH</span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
+<header><span class="wordmark">Optimise ta vie <span class="signature">| VRH</span></span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
 <article>
 <aside><img src="/optimise-ta-vie/lagune.webp" alt="Une femme au bord de la lagune, face au soleil couchant."></aside>
 <section>
@@ -122,7 +123,7 @@ dialog .line{margin-top:26px}
 </article>
 </main>
 <main id="office" hidden>
-<header><span class="wordmark">Optimise ta vie | VRH</span><button class="exit plain">Déconnexion</button></header>
+<header><span class="wordmark">Optimise ta vie <span class="signature">| VRH</span></span><button class="exit plain">Déconnexion</button></header>
 <p class="label">Administration</p><h1>Les candidatures</h1>
 <p>Consulte les réponses dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>. Sélectionne ici les personnes à inviter. Chaque invitation comprend la brochure en PDF et la procédure de création du compte.</p>
 <details id="brochurePanel" style="margin:12px 0;padding:16px 20px;border-radius:14px;border:1px solid #dce5df;background:white">
@@ -454,7 +455,7 @@ dialog .line{margin-top:26px}
   function render(message=''){
     changed=false;
     host.hidden=false;
-    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie | VRH</div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>${btn('logout','Déconnexion')}</div></div>
+    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie <span class="signature">| VRH</span></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>${btn('logout','Déconnexion')}</div></div>
       ${mode==='start'?startView():weekView()}`;
     if(message) say(message);
   }
