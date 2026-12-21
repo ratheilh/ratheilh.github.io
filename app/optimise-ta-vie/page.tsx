@@ -29,10 +29,15 @@ export default function OptimiseTaVie() {
             <p className={styles.kicker}>Qui ? Quoi ? Pourquoi ?</p>
             <h1>Optimise ta vie</h1>
             <p className={styles.lead}>Une vie peut être bien remplie, mais laisser peu de place à ce qui compte.</p>
-            <p>
-              On peut penser à un proche tous les jours et laisser passer des semaines sans lui parler.
-              Je t’invite à regarder ta semaine telle qu’elle se passe, pour mieux comprendre ce que tu voudrais y changer ou préserver.
+            <p>On peut penser à un proche tous les jours et laisser passer des semaines sans lui parler.</p>
+            <p className={styles.method}>
+              Pour comprendre ce décalage, je te propose un <strong>triple questionnement</strong>.
             </p>
+            <ul className={styles.questions}>
+              <li><strong>Qui</strong> suis-je et qui voudrais-je devenir ?</li>
+              <li><strong>À quoi</strong> ai-je consacré ma semaine ?</li>
+              <li><strong>Pourquoi</strong> ai-je fait ces choix ?</li>
+            </ul>
             <a className={styles.action} href="#questionnaire">
               Commencer le questionnaire <span aria-hidden="true">↓</span>
             </a>

@@ -33,14 +33,15 @@
 }
 .intro {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 48.5% 51.5%;
   align-items: center;
   background: var(--ivory);
 }
-.copy { padding: clamp(24px, 3.1vw, 40px); }
+.copy { padding: clamp(24px, 2.1vw, 28px) clamp(24px, 2.8vw, 36px); }
+.copy p { margin-bottom: 14px; }
 .page .kicker {
   color: var(--brick);
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   font-size: .78em;
   font-weight: 700;
   text-transform: uppercase;
@@ -50,8 +51,13 @@
   color: var(--forest);
   font-family: var(--serif);
 }
-.page h1 { font-size: clamp(36px, 4.6vw, 55px); }
+.page h1 { font-size: clamp(36px, 4.6vw, 55px); margin-bottom: 10px; }
 .page .lead { font: italic clamp(20px, 2vw, 24px)/1.4 var(--serif); text-wrap: balance; }
+.page .method { margin-bottom: 10px; text-wrap: pretty; }
+.page .questions { margin: 0 0 22px; padding: 0; list-style: none; }
+.questions li { margin: 0; padding: 0; line-height: 1.5; text-wrap: pretty; }
+.questions li + li { margin-top: 4px; }
+.questions strong { color: var(--forest); }
 .picture { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .page a { color: var(--forest); }
 .page a:hover { color: var(--brick); }
@@ -91,7 +97,7 @@
 .after p { margin-top: 14px; }
 .after span { font-size: 14px; font-weight: 400; }
 @media (min-width: 801px) {
-  .picture { height: 100%; max-height: 46vw; object-fit: cover; object-position: 40% 50%; }
+  .picture { height: 100%; max-height: min(49.5vw, 540px); object-fit: cover; object-position: 34% 50%; }
 }
 @media (max-width: 800px) {
   .intro { display: block; }
