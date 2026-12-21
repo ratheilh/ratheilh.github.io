@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-rDJYpbQ9cfRX78IN+ooCMjEYqWWKUlhIhw2sXxrW+CY=' 'sha256-hxPFVhWbM0Iw6AuFqt7he2HgRXkTOfFPxpk+FtF7WIw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
+<style>
+@font-face{font-family:"DM Sans";src:url(/optimise-ta-vie/polices/DMSans_400Regular.ttf);font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(/optimise-ta-vie/polices/DMSans_700Bold.ttf);font-display:swap}
+@font-face{font-family:Lora;font-weight:700;src:url(/optimise-ta-vie/polices/Lora_700Bold.ttf);font-display:swap}
+*{box-sizing:border-box}body{background:#f9faf7;color:#193632;margin:0;font:1rem/1.55 "DM Sans",Arial,sans-serif}
+[hidden]{display:none!important}
+#auth{max-width:1170px;margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
+#auth header,#office header,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#auth header{margin:0 0 24px}
+.wordmark{font:700 1.38rem Lora,Georgia,serif;color:#004d46;letter-spacing:-.04em}
+#auth header a,#office a{font-size:.96rem;color:#004d46;text-underline-offset:4px}
+#auth article{background:#fff;border-radius:22px;display:grid;grid-template-columns:1.07fr 1fr;overflow:hidden;box-shadow:0 12px 60px #0e3c3010;border:1px solid #dbe6de}
+#auth aside{background:#faf6ef;display:flex;flex-direction:column;justify-content:flex-end}
+#auth aside img{display:block;width:100%;height:100%;object-fit:cover;object-position:37% 50%;mix-blend-mode:multiply;min-height:360px}
+#auth section{padding:clamp(26px,4.3vw,56px);align-self:center}
+#auth h1,#office h1,dialog h2{font-family:Lora,Georgia,serif;color:#004d46;letter-spacing:-.04em;line-height:1.15;font-size:clamp(2rem,3.3vw,2.65rem);margin:.4rem 0 1.2rem}
+#auth p,#office p,dialog p{margin:0 0 1rem;text-wrap:pretty}
+#auth .label,#office .label{color:#a73e23;font-weight:700;font-size:.84rem;letter-spacing:.11em;text-transform:uppercase;margin:0 0 .75rem}
+#auth label,#office label{font-weight:700;display:block;margin:1.35rem 0 .5rem}
+#auth input,#office input{display:block;padding:13px 14px;font:inherit;color:inherit;background:white;border-radius:9px;border:1px solid #8aa49e;width:100%;min-width:0}
+#auth input::placeholder,#office input::placeholder{color:#667a76}
+#auth button,#office button,dialog button{font:700 1rem/1.4 "DM Sans",Arial,sans-serif;min-height:46px;padding:11px 16px;border-radius:9px;border:1px solid #004d46;color:#fff;background:#004d46;cursor:pointer}
+#auth button{margin-top:1rem;width:100%}
+#auth button:hover,#office button:hover,dialog button:hover{background:#003c36}
+#auth .plain,#office .plain,dialog .plain{background:transparent;color:#004d46;border-color:#bacdc6}
+#auth .plain:hover,#office .plain:hover,dialog .plain:hover{background:#eef7ef}
+#auth .link,#office .link{background:transparent;color:#004d46;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;width:auto;border:none;font-size:.93rem}
+#auth .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+#auth button:disabled,#office button:disabled,dialog button:disabled{cursor:wait;opacity:.65}
+#auth .note,#office .note,dialog .note{color:#49645f;font-size:.9375rem;margin-top:1.3rem;margin-bottom:0;overflow-wrap:anywhere}
+#auth .feedback,#office .feedback,.feedback{background:#e3f1ea;color:#004d46;margin:1rem 0 0;border-radius:10px;padding:10px 14px}
+#auth .failure,#office .failure,.failure{color:#932e19;background:#fff0ea}
+.feedback:empty{display:none}
+:focus-visible{outline:3px solid #ac4226;outline-offset:3px}
+#office{padding:30px clamp(16px,4vw,52px);max-width:1080px;margin:auto}
+#office header{margin-bottom:2.4rem}
+#office .line{align-items:baseline;margin:1.75rem 0 1.15rem}
+#office input{max-width:440px}
+#office .card{display:flex;gap:16px;align-items:center;background:white;flex-wrap:wrap;margin:12px 0;padding:20px;border:1px solid #dce5df;border-radius:16px}
+#office .id{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}
+#office .address{display:block}
+#office small{font-size:.9rem;color:#49645f}
+#office .state{color:#004d46;font-weight:700}
+#office .pending{color:#a73e23}
+#office .commands{display:flex;gap:12px;flex-wrap:wrap}
+dialog{border:1px solid #dce5df;padding:clamp(20px,4vw,34px);border-radius:20px;max-width:min(92%,490px);color:#193632;overflow-wrap:anywhere}
+dialog h2{font-size:1.55rem}dialog::backdrop{background:#092d29aa}
+dialog .line{margin-top:26px}
+@media(max-width:780px){
+ #auth{display:block;padding:20px 16px 32px;max-width:580px}
+ #auth article{display:flex;flex-direction:column}
+ #auth aside img{height:clamp(127px,38vw,210px);min-height:0;object-position:42% 58%}
+ #auth section{width:100%;padding:24px 20px 28px}
+ #auth header{margin-bottom:18px;gap:6px}
+ .wordmark{font-size:1.15rem}
+ #auth header a{font-size:.875rem}
+ #office header{margin-bottom:1.8rem}
+ #office .card{gap:10px}
+ #office .commands{width:100%}
+}
+</style>
+</head><body>
+<main id="auth">
+<header><span class="wordmark">Optimise ta vie</span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
+<article>
+<aside><img src="/optimise-ta-vie/lagune.webp" alt="Une femme au bord de la lagune, face au soleil couchant."></aside>
+<section>
+<p class="label">Mon espace personnel</p>
+<form id="request">
+<h1>Bienvenue</h1>
+<p>Tu as reçu une invitation ? Utilise l’adresse e-mail à laquelle tu l’as reçue pour créer ton compte ou retrouver ton suivi.</p>
+<label for="address">Adresse e-mail</label><input type="email" id="address" autocomplete="email" required maxlength="254" placeholder="prenom@exemple.com">
+<button>Recevoir mon code</button>
+<p class="note">L’accès est réservé aux personnes sélectionnées après le questionnaire.</p>
+</form>
+<form id="verify" hidden>
+<h1>Vérifie tes e-mails</h1>
+<p>Si ton adresse est autorisée, tu recevras un code à usage unique. Il est valable dix minutes.</p>
+<label for="otp">Code à 10 caractères</label>
+<input id="otp" required autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="16" pattern="[a-fA-F0-9 ]{10,16}">
+<button>Continuer</button>
+<div class="links"><button type="button" id="resend" class="link">Renvoyer le code</button><button type="button" id="back" class="link">Changer d’adresse</button></div>
+</form>
+<form id="activate" hidden>
+<h1>Créer mon compte</h1>
+<p>Choisis le prénom ou le pseudonyme à afficher dans ton espace.</p>
+<label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
+<p class="note">Tes notes et tes bilans sont enregistrés dans un fichier privé de l’application. Le responsable du programme peut y accéder. Les autres participants ne les voient pas. Tu peux laisser les notes vides.</p>
+<button>Créer mon compte</button>
+<button type="button" class="link exit">Me déconnecter</button>
+</form>
+<form id="retry" hidden><h1>Mon espace</h1><button>Charger mon espace</button><button type="button" class="link exit">Déconnexion</button></form>
+<p role="status" aria-live="polite" id="msg" class="feedback"></p>
+</section>
+</article>
+</main>
+<main id="office" hidden>
+<header><span class="wordmark">Optimise ta vie</span><button class="exit plain">Déconnexion</button></header>
+<p class="label">Administration</p><h1>Les candidatures</h1>
+<p>Consulte les réponses dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>. Sélectionne ici les personnes à inviter. Chaque invitation comprend la brochure en PDF et la procédure de création du compte.</p>
+<details id="brochurePanel" style="margin:12px 0;padding:16px 20px;border-radius:14px;border:1px solid #dce5df;background:white">
+<summary style="color:#004d46;font-weight:700;cursor:pointer" id="docStatus">Brochure à ajouter</summary>
+<p class="note">Choisis la brochure une seule fois sur cet appareil. L’application en conservera une copie privée à joindre aux invitations. Tu pourras la remplacer ici.</p>
+<form id="pdfForm"><label for="pdf">Brochure au format PDF (5 Mo maximum)</label>
+<input type="file" id="pdf" accept=".pdf,application/pdf" required>
+<button style="margin-top:12px">Enregistrer la brochure</button></form>
+</details>
+<style>
+#addPeople{border:1px solid #dce5df;background:#fff;border-radius:14px;padding:16px 20px}
+#addPeople summary{cursor:pointer;color:#004d46;font-weight:700}
+#addPeople form{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+#office #addPeople label{flex:1;min-width:min(100%,220px);margin:12px 0 0}
+#office #addPeople input{margin-top:6px;max-width:none;font-weight:400}
+#addPeople output:not(:empty){display:block;color:#004d46;margin-top:14px}
+</style>
+<details id="addPeople">
+<summary>Ajouter des candidatures</summary>
+<p class="note">L’import ne déclenche aucune invitation. Dans le fichier CSV de Google Forms, seuls les noms, les adresses e-mail et les dates de réponse sont conservés.</p>
+<form id="csvPeople"><label>Réponses Google Forms (.csv)<input type="file" accept=".csv,.tsv,text/csv" required></label><button>Vérifier le fichier</button></form>
+<form id="singlePerson" autocomplete="off"><label>Nom complet (facultatif)<input maxlength="120"></label><label>Adresse e-mail<input type="email" maxlength="254" required></label><button class="plain">Ajouter une candidature</button></form>
+<output role="status"></output>
+</details>
+<script>
+(function(){
+  const box=document.getElementById('addPeople'), out=box.querySelector('output');
+  let revision=0, working=false;
+  function dateOf(s){
+    const m=s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[, ]+(.+))?$/);
+    if(m)s=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')+'T'+(m[4]||'00:00').replace(/^(\d):/,'0$1:');
+    return Date.parse(s)||Date.now();
+  }
+  function readCSV(raw){
+    const contacts=new Map(), separators=',;\t';
+    let columns, sep, cell='', row=[], quoted=false, invalid=0, duplicates=0;
+    raw=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
+    for(let i=0;i<raw.length;i++){
+      const c=raw[i];
+      if(c==='"'){
+        if(quoted&&raw[i+1]==='"'){cell+=c;i++}else quoted=!quoted;
+      }else if(quoted)cell+=c;
+      else if(c==='\n'||(sep?c===sep:separators.includes(c))){
+        row.push(cell.trim());cell='';
+        if(c!=='\n'){sep=c;continue}
+        if(!row.some(Boolean)){row=[];continue}
+        if(!columns){
+          columns=row.map(h=>h.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s-]/g,''));
+          if(!columns.includes('adresseemail'))throw Error('Colonne « Adresse e-mail » introuvable. Vérifie le fichier CSV.');
+        }else{
+          const get=k=>row[columns.indexOf(k)]||'';
+          const email=get('adresseemail').toLowerCase();
+          if(row.length!==columns.length||email.length>254||!/^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(email))invalid++;
+          else{
+            const time=dateOf(get('horodateur')||get('timestamp')), prev=contacts.get(email);
+            if(prev)duplicates++;
+            if(!prev||time>=prev.time)contacts.set(email,{name:(get('prenoms')+' '+get('nom')).trim().slice(0,120),email,time});
+          }
+        }
+        row=[];
+      }else cell+=c;
+    }
+    if(quoted||!columns)throw Error('Ce fichier est vide ou incomplet.');
+    return {rows:[...contacts.values()],invalid,duplicates};
+  }
+  window.clearImport=function(){
+    revision++;working=false;box.open=false;out.textContent='';
+    box.querySelectorAll('form').forEach(f=>f.reset());
+    box.querySelectorAll('input,button').forEach(x=>x.disabled=false);
+  };
+  box.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(working)return;
+    const id=revision,f=e.target,[a,b]=f.querySelectorAll('input');
+    working=true;out.textContent='';
+    box.querySelectorAll('input,button').forEach(x=>x.disabled=true);
+    try{
+      let rows;
+      if(f.id==='csvPeople'){
+        const result=readCSV(await a.files[0].text());
+        if(id!==revision)return;
+        rows=result.rows;
+        out.textContent='Contacts valides et distincts : '+rows.length+'. Lignes invalides : '+result.invalid+'. Doublons écartés : '+result.duplicates+'.';
+        if(!rows.length||!window.confirm(out.textContent+'\nImporter ces candidatures sans envoyer d’invitation ?'))return;
+      }else rows=[{name:a.value.trim(),email:b.value.trim().toLowerCase(),time:Date.now()}];
+      for(let i=0;i<rows.length;i+=300){
+        await window.importApplicants(rows.slice(i,i+300));
+        if(id!==revision)return;
+      }
+      f.reset();out.textContent+=' Import terminé. Aucune invitation envoyée.';
+    }catch(err){if(id===revision)out.textContent=err.message||'Import impossible.'}
+    finally{if(id===revision){working=false;box.querySelectorAll('input,button').forEach(x=>x.disabled=false)}}
+  });
+})();
+</script>
+
+<div class="line"><input type="search" id="filter" aria-label="Rechercher par nom ou adresse e-mail" placeholder="Rechercher un nom ou une adresse"><button class="plain" id="reload">Actualiser</button></div>
+<p class="note" id="summary"></p>
+<p role="status" id="adminmsg" class="feedback"></p>
+<div id="candidates"></div>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+<h2 id="confirmTitle">Confirmer l’invitation</h2><p id="text"></p><p class="note" id="explain"></p>
+<div class="line"><button class="plain" id="abort">Annuler</button><button id="accept">Envoyer l’invitation</button></div>
+</dialog>
+<style>
+#suivi[hidden]{display:none!important}
+#suivi{--pin:#004d46;--clay:#ac4226;--ink:#193632;--muted:#49645f;--line:#cbd9d5;--ser:"Lora",Georgia,serif;max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,42px) 3rem;font:1rem/1.5 "DM Sans",Arial,sans-serif;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+#suivi *{box-sizing:border-box}
+#suivi :is(h1,h2,h3,p,fieldset){padding:0;margin:0}
+#suivi :is(h1,h2,h3){font-family:var(--ser);color:var(--pin);line-height:1.24;letter-spacing:-.025em}
+#suivi h1{font-size:clamp(1.85rem,4vw,2.75rem)}
+#suivi h2{font-size:clamp(1.3rem,3vw,1.65rem)}
+#suivi h3{font-size:1.12rem}
+#suivi .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+#suivi .head{padding:24px 0 34px}
+#suivi .brand{font:700 1.25rem var(--ser);color:var(--pin);white-space:nowrap}
+#suivi .email{font-size:.875rem;color:var(--muted);max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#suivi :is(button,input,select,textarea){appearance:none;box-shadow:none;font:inherit;border:1px solid var(--line);border-radius:10px;min-height:44px;max-width:100%;margin:0;padding:10px 13px;color:inherit;background:#fff;letter-spacing:normal}
+#suivi :is(button,select,summary){cursor:pointer}
+#suivi :is(button,summary){font-weight:700;color:var(--pin)}
+#suivi button{width:auto;line-height:1.3}
+#suivi button:enabled:hover,#suivi .choice:hover{border-color:var(--pin);background:#eaf4ef}
+#suivi button.main{background:var(--pin);color:white;border-color:var(--pin);padding:12px 19px}
+#suivi button.main:enabled:hover{background:#003c36}
+#suivi button:disabled{opacity:.58;cursor:default}
+#suivi button.link{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px;font-size:.92rem}
+#suivi :focus-visible,#suivi .choice:has(input:focus-visible){outline:3px solid var(--clay);outline-offset:3px}
+#suivi select{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'%3E%3Cpath fill='none' stroke='%23004d46' stroke-width='2' d='m2 2 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center}
+#suivi .quiet{color:var(--muted);font-size:.95rem}
+#suivi .kicker{color:var(--clay);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+#suivi .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,44px);align-items:start}
+#suivi .panel{background:white;padding:clamp(18px,3vw,30px);border-radius:20px;border:1px solid #dfe6e1;box-shadow:0 5px 24px #003e3108}
+#suivi .scene{background:#faf6ef;border-radius:20px;overflow:hidden}
+#suivi .scene>div{padding:clamp(20px,3vw,32px)}
+#suivi .scene svg{display:block;width:100%;height:auto}
+#suivi .scene h1{margin:12px 0 16px}
+#suivi .scene h2{margin:8px 0 12px;white-space:pre-line}
+#suivi .scene p+p{margin-top:12px}
+#suivi .field{display:block;text-align:left;font-weight:700;margin:0;width:100%}
+#suivi .field :is(input,textarea){display:block;width:100%;font-weight:400;margin-top:7px;resize:vertical}
+#suivi textarea{min-height:80px}
+#suivi .field small{font-size:.9rem;font-weight:400;color:var(--muted)}
+#suivi .field input::placeholder,#suivi textarea::placeholder{opacity:1;color:#647671}
+#suivi .stack>*+*{margin-top:18px}
+#suivi .stack>p:not(:first-child){margin-top:8px}
+#suivi .stack>fieldset{border:0;min-width:0;margin-top:18px}
+#suivi legend{font-weight:700;padding:0;margin-bottom:8px}
+#suivi .options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#suivi .choice{cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;min-height:48px;border:1px solid var(--line);border-radius:10px;font-size:.93rem;font-weight:700;line-height:1.3;padding:10px 4px;text-align:center}
+#suivi .choice input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#suivi .choice:has(input:checked){background:#e3f1ea;border-color:var(--pin);box-shadow:inset 0 0 0 1px var(--pin);color:var(--pin)}
+#suivi .choice:has(input:checked)::before{content:"✓";font-size:1rem}
+#suivi .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vw,8px);margin:18px 0 10px}
+#suivi .days button{display:grid;gap:5px;justify-items:center;align-content:center;padding:10px 0;min-height:86px;font-weight:400}
+#suivi .days small{font-size:.82rem}
+#suivi .days b{font-size:1.09rem;line-height:1}
+#suivi .days .active{outline:2px solid var(--pin);outline-offset:-2px;background:#eef6f2}
+#suivi .mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #a5bdb7;font-weight:700;font-size:.85rem;line-height:1}
+#suivi .done{background:var(--pin);border-color:var(--pin);color:white}
+#suivi .part{background:linear-gradient(90deg,#bd5a39 50%,white 50%);border-color:#ac4226}
+#suivi .miss{border-color:#c8b7a6;color:#6d5641;background:#f4ece3}
+#suivi .notice{padding:12px 16px;border-radius:10px;background:#e7f3eb;color:#004d46;margin-top:14px}
+#suivi .notice:empty{display:none}
+#suivi .notice.error{color:#8a2b1b;background:#fff1ea}
+#suivi .lead{margin:0 0 20px}
+#suivi .foot{margin-top:22px}
+#suivi details{margin-top:16px}
+#suivi details p{white-space:pre-line}
+#suivi details summary{margin-bottom:8px}
+#suivi .caption{margin:16px 0 8px}
+#suivi .sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}
+#suivi .sub [aria-pressed=true]{background:var(--pin);border-color:var(--pin);color:#fff}
+#suivi .sub [aria-pressed=true]:hover{background:#003c36}
+@media(max-width:780px){
+ #suivi .split{grid-template-columns:minmax(0,1fr);gap:16px}
+ #suivi .scene svg{max-height:92px;object-fit:cover;object-position:50% 57%}
+ #suivi .head{padding:14px 0 20px}
+ #suivi .email{display:none}
+ #suivi .scene.week svg{display:none}
+ #suivi .lead{margin-bottom:12px}
+ #suivi .row>select{width:100%}
+}
+@media(max-width:460px){
+ #suivi .panel{padding:18px 13px;border-radius:16px}
+ #suivi .options{gap:5px}
+ #suivi .choice{font-size:.88rem}
+ #suivi .head button{font-size:.9rem;padding:9px 8px}
+ #suivi .brand{font-size:1.1rem}
+ #suivi .days button{min-height:78px;border-radius:7px}
+ #suivi .main{width:100%}
+ #suivi .days small{font-size:.75rem}
+ #suivi .stack>div.row{gap:6px}
+}
+</style>
+<div id="suivi" hidden></div>
+<script>
+(function(){
+  'use strict';
+  const host = document.getElementById('suivi');
+  let data, weekIndex, dayIndex, mode, saving, sequence = 0, changed = false;
+  const oneDay = 86400000;
+  const states = {done:'Fait',part:'En partie',miss:'Pas cette fois'};
+  const decisions = {keep:'Continuer',adjust:'Ajuster',new:'Changer de geste'};
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stamp = date => Date.parse(date+'T00:00:00Z');
+  const elapsed = w => Math.floor((stamp(data.today)-stamp(w.start))/oneDay);
+  const fmt = (w,i,options) => new Date(stamp(w.start)+i*oneDay).toLocaleDateString('fr-FR',{...options,timeZone:'UTC'});
+  const full = (w,i) => fmt(w,i,{weekday:'long',day:'numeric',month:'long'});
+  const range = w => 'Du '+fmt(w,0,{day:'numeric',month:'short',...(w.start.slice(0,4)!==new Date(stamp(w.start)+6*oneDay).toISOString().slice(0,4)?{year:'numeric'}:{})})+' au '+fmt(w,6,{day:'numeric',month:'short',year:'numeric'});
+  const btn = (act,label,cls='') => `<button type="button" class="${cls}" data-go="${act}">${label}</button>`;
+  const art = `<svg viewBox="0 0 380 155" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="242" cy="67" r="52" fill="#edac78"/>
+    <path d="M0 59Q64 21 135 63T272 71Q342 34 380 52V155H0" fill="#c2d6c3"/>
+    <path d="M0 84Q79 58 152 77T276 87Q320 81 380 59V155H0" fill="#73a298"/>
+    <path d="M0 89H380V155H0" fill="#f2dabd"/>
+    <path d="M184 95H291M209 102H263M193 111H236M243 111H277M219 122H257M206 133H269" stroke="#fff6e5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 71Q67 87 89 107T184 150L203 155H0M380 85Q334 94 315 123T258 155H380" fill="#245f56"/>
+    <path d="M0 96Q70 97 109 155H0M380 111Q332 121 307 155H380" fill="#004d46"/>
+    <path d="M89 29Q96 28 100 33Q104 27 111 27M120 14Q124 14 128 18Q132 13 137 13" stroke="#004d46" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </svg>`;
+  const notice = '<div class="notice" role="status" aria-live="polite"></div>';
+  const field = (name,label,value,hint,max=240,required=false) =>
+    `<label class="field">${label}${max===240?
+      `<input type="text" name="${name}" value="${esc(value)}" placeholder="${esc(hint)}" maxlength="240" ${required?'required':''}>`:
+      `<textarea name="${name}" placeholder="${esc(hint)}" rows="3" maxlength="${max}">${esc(value)}</textarea>`}
+    </label>`;
+  const choices = (name,legend,list,selected) =>
+    `<fieldset><legend>${legend}</legend><div class="options">${Object.entries(list).map(([key,label]) =>
+      `<label class="choice"><input type="radio" name="${name}" value="${key}" ${key===selected?'checked':''} required>${label}</label>`
+    ).join('')}</div></fieldset>`;
+  function startView(){
+    const last = data.weeks[0], prior = last && last.review.next !== 'new' ? last : {};
+    return `<div class="split">
+      <div class="scene"><div>
+        <p class="kicker">Qui ? Quoi ? Pourquoi ?</p>
+        <h1>${last?'Une nouvelle semaine':'Mon premier pas'}</h1>
+        <p>${last?'Appuie-toi sur ton bilan pour choisir ce que tu veux poursuivre ou modifier.':'Reprends le petit geste que tu as choisi dans le questionnaire. Tu peux encore le préciser.'}</p>
+        <p>Ta semaine commence aujourd’hui. Chaque jour, prends un instant pour noter ce que tu as pu faire.</p>
+      </div>${art}</div>
+      <form data-task="start" class="panel stack">
+        <h2>Mon engagement pour sept jours</h2>
+        <p class="quiet">Seul le geste est obligatoire.</p>
+        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Une personne plus présente pour ses proches')}
+        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Appeler un proche pendant dix minutes',240,true)}
+        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Garder le contact malgré des journées chargées')}
+        ${field('when','À quel moment vais-je le faire ?',prior.when,'Après le dîner')}
+        <div class="row"><button type="submit" class="main">Commencer ma semaine</button>${last?btn('back','Retour au bilan','link'):''}</div>
+        ${notice}
+      </form></div>`;
+  }
+  function dayView(w,n){
+    const d=w.days[dayIndex], selected = full(w,dayIndex);
+    return `<form data-task="day" class="stack">
+      <h2>${dayIndex===n?'Aujourd’hui, ':''}${esc(selected)}</h2>
+      ${choices('status','Ai-je fait le geste prévu ?',states,d.status)}
+      ${field('note','Ma note du jour <small>(facultatif)</small>',d.note,'Qu’est-ce qui m’a aidé ou gêné ?',500)}
+      <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
+      ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
+      ${notice}
+      ${n<6?`<p class="quiet foot">Ton bilan sera disponible le ${esc(full(w,6))}.</p>`:''}
+    </form>`;
+  }
+  function reviewView(w,n){
+    const r=w.review;
+    return `<form data-task="review" class="stack">
+      <h2>Mon bilan à sept jours</h2>
+      ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Un effet concret, même modeste…',800)}
+      ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Une habitude, une contrainte, un soutien…',800)}
+      ${choices('next','Que vais-je faire la semaine prochaine ?',decisions,r.next)}
+      <button type="submit" class="main">${r.next?'Mettre à jour mon bilan':'Enregistrer mon bilan'}</button>
+      ${notice}
+      ${weekIndex===0&&r.next&&n===6?'<p class="quiet">Tu pourras commencer une nouvelle semaine demain.</p>':''}
+    </form>`;
+  }
+  function weekView(){
+    const w=data.weeks[weekIndex], n=elapsed(w);
+    const dates=w.days.map((d,i)=>{
+      const isFuture=i>n;
+      const code=Object.hasOwn(states,d.status)?d.status:'';
+      const label=full(w,i)+', '+(isFuture?'à venir':states[code]||'à renseigner');
+      return `<button type="button" data-day="${i}" aria-label="${esc(label)}" title="${esc(label)}" ${isFuture?'disabled':''} ${i===n?'aria-current="date"':''} ${i===dayIndex&&mode==='day'?'aria-pressed="true" class="active"':'aria-pressed="false"'}>
+        <small>${esc(fmt(w,i,{weekday:'short'}).replace('.',''))}</small>
+        <b>${esc(fmt(w,i,{day:'numeric'}))}</b><span class="mark ${code}" aria-hidden="true">${isFuture?'':code==='done'?'✓':code==='miss'?'−':''}</span>
+      </button>`;
+    }).join('');
+    const count=s=>w.days.filter(d=>d.status===s).length;
+    const total=w.days.filter(d=>d.status).length;
+    const showNext = weekIndex===0 && n>=7 && w.review.next;
+    return `
+      <div class="row lead">
+        <h1>${weekIndex?'Mes semaines passées':n<7?'Ma semaine':'Ma dernière semaine'}</h1>
+        ${data.weeks.length>1?`<select aria-label="Choisir la semaine" id="otv-week">${data.weeks.map((v,i)=>`<option value="${i}" ${i===weekIndex?'selected':''}>${esc(range(v))}</option>`).join('')}</select>`:`<span class="quiet">${esc(range(w))}</span>`}
+      </div>
+      <div class="split">
+        <aside>
+          <div class="scene week"><div>
+            <p class="kicker">Mon geste${n<7?' du jour':''}</p><h2>${esc(w.what)}</h2>
+            ${w.when?`<p>${esc(w.when)}</p>`:''}
+            ${w.who||w.why?`<details><summary>Ce qui me motive</summary>
+              ${w.who?`<p><strong>Qui ai-je envie de devenir ?</strong><br>${esc(w.who)}</p>`:''}
+              ${w.why?`<p><strong>Pourquoi ce geste ?</strong><br>${esc(w.why)}</p>`:''}
+            </details>`:''}
+          </div>${art}</div>
+          ${showNext?`<div class="foot">${btn('start','Commencer une nouvelle semaine','main')}</div>`:''}
+        </aside>
+        <div class="panel">
+          <div class="row"><h3>${n<7?'Jour '+(n+1)+' sur 7':'Semaine terminée'}</h3>
+            <span class="quiet">${total} jour${total===1?'':'s'} renseigné${total===1?'':'s'} sur 7</span>
+          </div>
+          <div class="days" role="group" aria-label="Choisir une journée">${dates}</div>
+          <p class="quiet">Fait (${count('done')}) &nbsp; En partie (${count('part')}) &nbsp; Pas cette fois (${count('miss')})</p>
+          ${n>=6?`<div class="sub"><button type="button" data-go="day" aria-pressed="${mode==='day'}">Mes journées</button><button type="button" data-go="review" aria-pressed="${mode==='review'}">${w.review.next?'Mon bilan':'Faire mon bilan'}</button></div>`:'<div class="caption"></div>'}
+          ${mode==='review'?reviewView(w,n):dayView(w,n)}
+        </div>
+      </div>`;
+  }
+  function render(message=''){
+    changed=false;
+    host.hidden=false;
+    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie</div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>${btn('logout','Déconnexion')}</div></div>
+      ${mode==='start'?startView():weekView()}`;
+    if(message) say(message);
+  }
+  function say(msg,error=false){
+    const box=host.querySelector('.notice');
+    if(!box)return;
+    box.classList.toggle('error',error);
+    box.textContent=msg;
+  }
+  function openWeek(index){
+    weekIndex=index;
+    const w=data.weeks[index];
+    dayIndex=w?Math.min(6,Math.max(0,elapsed(w))):0;
+    mode=!w?'start':elapsed(w)>=7?'review':'day';
+  }
+  function allowChange(){
+    return !changed || window.confirm('Quitter sans enregistrer tes modifications ?');
+  }
+  function disable(busy){
+    saving=busy;
+    host.setAttribute('aria-busy', String(busy));
+    host.querySelectorAll('select,button,input,textarea').forEach(el=>{
+      if(busy&&!el.disabled){el.disabled=true;el.dataset.lock='1'}
+      else if(!busy&&el.dataset.lock){el.disabled=false;delete el.dataset.lock}
+    });
+  }
+  async function save(task,payload){
+    if(saving)return;
+    const sid=sequence;
+    disable(true);
+    say('Enregistrement en cours…');
+    try{
+      const next=await window.saveTracking(task,payload);
+      if(sequence!==sid)return;
+      data=next;
+      if(task==='start')openWeek(0);
+      else {
+        weekIndex=data.weeks.findIndex(w=>w.start===payload.start);
+        if(weekIndex<0)openWeek(0);
+      }
+      render(task==='day'?(payload.status?'Journée enregistrée.':'Saisie effacée.'):task==='review'?'Bilan enregistré.':'Ta semaine commence aujourd’hui.');
+    }catch(err){
+      if(sequence===sid)say(err && err.message ? err.message : 'Enregistrement impossible. Réessaie dans un instant.',true);
+    }finally{
+      if(sequence===sid)disable(false);
+    }
+  }
+  host.addEventListener('input',e=>{if(e.target.closest('form'))changed=true});
+  host.addEventListener('change',e=>{
+    if(e.target.id!=='otv-week'||saving)return;
+    if(!allowChange()){e.target.value=String(weekIndex);return}
+    openWeek(Number(e.target.value));render();
+    host.querySelector('#otv-week').focus({preventScroll:true});
+  });
+  host.addEventListener('click',e=>{
+    const b=e.target.closest('[data-go],[data-day]');
+    if(!b||b.disabled||saving)return;
+    const go=b.dataset.go, w=data.weeks[weekIndex];
+    if(go==='erase'){
+      if(window.confirm('Effacer le statut et la note de cette journée ?'))save('day',{start:w.start,index:dayIndex,status:'',note:''});
+      return;
+    }
+    if(go===mode||(b.dataset.day!==undefined&&+b.dataset.day===dayIndex&&mode==='day'))return;
+    if(!allowChange())return;
+    if(go==='logout'){window.signOut();return}
+    if(b.dataset.day!==undefined){dayIndex=+b.dataset.day;mode='day'}
+    else mode=go==='back'?'review':go;
+    render();
+    const target=b.dataset.day!==undefined?host.querySelector('.days .active'):host.querySelector('.sub [aria-pressed="true"]');
+    if(target)target.focus({preventScroll:true});
+    if(go==='start'||go==='back')host.scrollIntoView({block:'start'});
+  });
+  host.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(saving)return;
+    const task=e.target.dataset.task;
+    const payload=Object.fromEntries(new FormData(e.target));
+    if(task==='start'&&!payload.what.trim()){
+      say('Précise le geste que tu souhaites essayer.',true);
+      e.target.elements.namedItem('what').focus();return;
+    }
+    if(task!=='start')payload.start=data.weeks[weekIndex].start;
+    if(task==='day')payload.index=dayIndex;
+    save(task,payload);
+  });
+  window.clearTracker=function(){
+    sequence++;data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
+    host.removeAttribute('aria-busy');
+  };
+  window.showTracker=function(state){
+    window.clearTracker();data=state;openWeek(0);render();
+  };
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+let token='',email='',role='',rev=0,adminData=null,selection=null,timer;
+function message(t='',error=false){
+  const box=$('office').hidden?$('msg'):$('adminmsg');
+  box.classList.toggle('failure',error);box.textContent=t;
+}
+function auth(page){
+  $('office').hidden=true;$('auth').hidden=false;
+  document.querySelectorAll('#auth form').forEach(f=>f.hidden=f.id!==page);
+  message();
+}
+function reset(){
+  $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
+  clearTimeout(timer);window.clearTracker();token='';email='';role='';rev=0;adminData=null;selection=null;
+  $('confirm').close();$('candidates').replaceChildren();$('filter').value='';$('summary').textContent='';$('adminmsg').textContent='';
+  ['text','explain'].forEach(id=>$(id).textContent='');
+  document.querySelectorAll('#auth form').forEach(f=>f.reset());auth('request');
+}
+const endpoint='https://script.google.com/macros/s/AKfycbwYJnzkQVz_U0gHMxx9eAMA8eGk8ljnzZRmPNl7_Mn3dvm79PsXBF-iQxivZpULb07Q/exec';
+async function rpc(action,data={}){
+  const session=token;
+  let r;
+  try {
+    const response=await fetch(endpoint,{
+      method:'POST',credentials:'omit',redirect:'follow',mode:'cors',
+      referrerPolicy:'no-referrer',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:JSON.stringify({version:1,action,data,email,token:session})
+    });
+    if (!response.ok) throw new Error();
+    r=await response.json();
+    if (!r || typeof r.ok!=='boolean') throw new Error();
+  } catch(_){
+    throw new Error('Connexion interrompue. Vérifie ta connexion et réessaie.');
+  }
+  if(session!==token)throw new Error('Session terminée.');
+  if(r.ok)return r.data;
+  if(r.message.startsWith('Session expirée')){reset();message(r.message,true)}
+  throw new Error(r.message);
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)reset()});
+
+let pending=false;
+async function busy(fn,txt){
+  if(pending)return;
+  pending=true;message(txt);
+  const bs=[...document.querySelectorAll('#office button, #auth button, #auth input')];
+  bs.forEach(b=>b.disabled=true);
+  try{await fn()}catch(e){message(e.message,true)}
+  finally{bs.forEach(b=>b.disabled=false);pending=false}
+}
+function onSubmit(id,fn,status){$(id).onsubmit=e=>{e.preventDefault();busy(fn,status)}}
+async function requestCode(){
+  email=$('address').value.trim().toLowerCase();
+  await rpc('code');auth('verify');$('otp').value='';
+  message('Vérifie aussi ton dossier de courriers indésirables. Attends 90 secondes avant de redemander un code.');
+}
+onSubmit('request',requestCode,'Demande en cours…');
+$('resend').onclick=()=>busy(requestCode,'Demande en cours…');
+$('back').onclick=()=>auth('request');
+function show(state){
+  rev=state.rev;$('auth').hidden=true;$('office').hidden=true;window.showTracker(state);
+}
+async function open(){
+  if(role==='admin'){await refresh();return}
+  if(role==='activation'){auth('activate');return}
+  show(await rpc('read'));
+}
+onSubmit('verify',async()=>{
+  const result=await rpc('login',{code:$('otp').value});
+  token=result.token;role=result.role;$('otp').value='';
+  timer=setTimeout(()=>{reset();message('Ta session a expiré. Reconnecte-toi.')},role==='admin'?3600000:43200000);
+  auth('retry');message('Ouverture de ton espace…');await open();
+},'Vérification en cours…');
+onSubmit('retry',open,'Ouverture de ton espace…');
+onSubmit('activate',async()=>{
+  const name=$('nickname').value.trim();if(!name)throw new Error('Indique ton prénom ou un pseudonyme.');
+  const state=await rpc('activate',{name});role='participant';show(state);
+},'Création du compte…');
+window.saveTracking=async(action,data)=>{
+  const state=await rpc(action,{...data,rev});rev=state.rev;return state;
+};
+window.signOut=()=>{
+  const end=rpc('logout');reset();end.catch(()=>{});
+};
+document.querySelectorAll('.exit').forEach(b=>b.onclick=window.signOut);
+const status={pending:'À examiner',invited:'Invitation envoyée',active:'Compte créé',uncertain:'Envoi à vérifier',paused:'Accès suspendu'};
+function elem(tag,cls,txt){const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
+function list(){
+  const term=$('filter').value.trim().toLowerCase(), target=$('candidates');target.replaceChildren();
+  const rows=adminData.rows.filter(r=>(r.email+' '+r.name).toLowerCase().includes(term));
+  const count=adminData.rows.length;
+  $('summary').textContent=count+' adresse'+(count===1?'':'s')+' distincte'+(count===1?'':'s')+' dans la liste. '+(adminData.missing?adminData.missing+' réponse(s) sans adresse utilisable pour une invitation. ':'')+'Quota d’envoi restant pour les invitations et les codes de connexion : '+adminData.quota+'.';
+  if(!rows.length)target.append(elem('p','note',term?'Aucun résultat.':'Aucune candidature avec adresse e-mail pour le moment.'));
+  rows.forEach(r=>{
+    const box=elem('article','card',''),id=elem('div','id',''),cmd=elem('div','commands','');
+    id.append(elem('strong','',r.name||'Nom non renseigné'),elem('span','address',r.email),elem('small','','Candidature du '+new Date(r.time).toLocaleDateString('fr-FR')));
+    box.append(id,elem('span','state '+r.status,status[r.status]),cmd);
+    function button(title,act,cls=''){const b=elem('button',cls,title);b.onclick=()=>ask(r,act);cmd.append(b)}
+    if(r.status!=='active')button(r.status==='pending'?'Inviter':r.status==='paused'?'Réinviter':'Renvoyer','send');
+    if(['active','invited','uncertain'].includes(r.status))button('Suspendre','pause','plain');
+    target.append(box);
+  });
+}
+window.importApplicants=async rows=>{
+  const result=await rpc('import',{rows});
+  await refresh();
+  if(result.missing)message('Certaines adresses ne peuvent pas être ajoutées. Vérifie les coordonnées.',true);
+};
+$('pdfForm').onsubmit=e=>{
+  e.preventDefault();
+  const file=$('pdf').files[0];
+  busy(async()=>{
+    if(!file||file.size>5*1024*1024)throw Error('Choisis un fichier PDF de 5 Mo au maximum.');
+    const data=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onerror=()=>reject(new Error('Lecture du fichier impossible.'));
+      reader.onload=()=>resolve(reader.result.split(',')[1]);
+      reader.readAsDataURL(file);
+    });
+    await rpc('upload',{data});$('pdfForm').reset();$('brochurePanel').open=false;
+    await refresh();message('La brochure est prête à être jointe aux invitations.');
+  },'Enregistrement de la brochure…');
+};
+
+async function refresh(){
+  adminData=await rpc('list');$('formResponses').href=adminData.form;$('docStatus').textContent=adminData.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';if(!adminData.ready)$('brochurePanel').open=true;$('auth').hidden=true;$('office').hidden=false;message();list();
+}
+$('filter').oninput=()=>{if(adminData)list()};
+$('reload').onclick=()=>busy(refresh,'Actualisation…');
+function ask(r,action){
+  if(pending)return;
+  const send=action==='send';if(send&&!adminData.ready){$('brochurePanel').open=true;$('pdf').focus();message('Ajoute la brochure avant d’inviter une personne.',true);return}
+  selection={key:r.key,recipient:r.email,expected:r.status,action};
+  $('confirmTitle').textContent=send?'Confirmer l’invitation':'Suspendre l’accès';
+  $('text').textContent=send?'Envoyer la brochure et les instructions de connexion à '+r.email+' ?':'Suspendre l’accès de '+r.email+' ?';
+  $('explain').textContent=send?'Cette personne pourra se connecter avec un code envoyé à cette adresse.':'La session sera fermée. Le suivi sera conservé et tu pourras réinviter cette personne.';
+  $('accept').textContent=send?'Envoyer l’invitation':'Suspendre l’accès';$('confirm').showModal();
+}
+$('abort').onclick=()=>$('confirm').close();
+$('accept').onclick=()=>{
+  $('confirm').close();const p=selection;selection=null;if(!p)return;
+  busy(async()=>{
+    const result=await rpc('admission',p);
+    Object.assign(adminData.rows.find(r=>r.key===p.key),result);
+    if(p.action==='send')adminData.quota--;list();
+    message((p.action==='send'?'Invitation envoyée à ':'Accès suspendu pour ')+p.recipient+'.');
+  },p.action==='send'?'Envoi en cours…':'Suspension en cours…');
+};
+})();
+</script>
+</body></html>
