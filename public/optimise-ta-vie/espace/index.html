@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-+lIHih6Ripj3ONM7cnLBOsF8/boN4GKsARqOZjvERyo=' 'sha256-5zymNsOWfs6h7e1lj3pWfYRRrWBAIYguIOOETR8DQXo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-twxvbjP6pe4+SRi/X4wSS/aXJt27tNc/TIrajeDXKX8=' 'sha256-rtQFqE/Ybp67fSnpRmmyFjc9WZ4dwpOu8gwaotKZcHk='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -49,6 +49,11 @@
 #office .card{display:flex;gap:16px;align-items:center;background:white;flex-wrap:wrap;margin:12px 0;padding:20px;border:1px solid #dce5df;border-radius:16px}
 #office .id{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}
 #office .address{display:block}
+#office .tracking{flex:1.4;min-width:min(100%,270px);overflow-wrap:anywhere}
+#office .tracking strong{display:block;margin:.25rem 0}
+#office .tracking .state{display:block;font-size:.94rem}
+#office #moreProgress{margin-bottom:1.5rem}
+#office #progressToggle[aria-pressed=true]{background:white;color:#004d46}
 #office small{font-size:.9rem;color:#49645f}
 #office .state{color:#004d46;font-weight:700}
 #office .pending{color:#a73e23}
@@ -72,7 +77,7 @@ dialog .line{margin-top:26px}
 </head><body>
 <p id="deviceAlert" role="status" hidden></p>
 <main id="auth">
-<header><span class="wordmark">Optimise ta vie</span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
+<header><span class="wordmark">Optimise ta vie | VRH</span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
 <article>
 <aside><img src="/optimise-ta-vie/lagune.webp" alt="Une femme au bord de la lagune, face au soleil couchant."></aside>
 <section>
@@ -98,7 +103,7 @@ dialog .line{margin-top:26px}
 <h1>Créer mon compte</h1>
 <p>Choisis le prénom ou le pseudonyme à afficher dans ton espace.</p>
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
-<p class="note">Tes notes et tes bilans sont enregistrés dans un fichier privé de l’application. Le responsable du programme peut y accéder. Les autres participants ne les voient pas. Tu peux laisser les notes vides.</p>
+<p class="note">Ton suivi est enregistré dans un fichier privé de l’application, accessible au responsable du programme. Sa synthèse indique ton geste, le nombre de jours renseignés et si tu as fait ton bilan. Les autres participants ne voient pas ton suivi. Les notes sont facultatives.</p>
 <button>Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
@@ -109,7 +114,7 @@ dialog .line{margin-top:26px}
 </article>
 </main>
 <main id="office" hidden>
-<header><span class="wordmark">Optimise ta vie</span><button class="exit plain">Déconnexion</button></header>
+<header><span class="wordmark">Optimise ta vie | VRH</span><button class="exit plain">Déconnexion</button></header>
 <p class="label">Administration</p><h1>Les candidatures</h1>
 <p>Consulte les réponses dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>. Sélectionne ici les personnes à inviter. Chaque invitation comprend la brochure en PDF et la procédure de création du compte.</p>
 <details id="brochurePanel" style="margin:12px 0;padding:16px 20px;border-radius:14px;border:1px solid #dce5df;background:white">
@@ -208,10 +213,11 @@ dialog .line{margin-top:26px}
 })();
 </script>
 
-<div class="line"><input type="search" id="filter" aria-label="Rechercher par nom ou adresse e-mail" placeholder="Rechercher un nom ou une adresse"><button class="plain" id="reload">Actualiser</button></div>
+<div class="line"><input type="search" id="filter" aria-label="Rechercher par nom ou adresse e-mail" placeholder="Rechercher un nom ou une adresse"><div class="commands"><button id="progressToggle" hidden type="button" aria-pressed="false">Synthèse du suivi</button><button class="plain" id="reload">Actualiser</button></div></div>
 <p class="note" id="summary"></p>
 <p role="status" id="adminmsg" class="feedback"></p>
 <div id="candidates"></div>
+<button type="button" class="plain" id="moreProgress" hidden>Afficher la suite</button>
 </main>
 <dialog id="confirm" aria-labelledby="confirmTitle">
 <h2 id="confirmTitle">Confirmer l’invitation</h2><p id="text"></p><p class="note" id="explain"></p>
@@ -432,7 +438,7 @@ dialog .line{margin-top:26px}
   function render(message=''){
     changed=false;
     host.hidden=false;
-    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie</div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>${btn('logout','Déconnexion')}</div></div>
+    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie | VRH</div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>${btn('logout','Déconnexion')}</div></div>
       ${mode==='start'?startView():weekView()}`;
     if(message) say(message);
   }
@@ -543,6 +549,7 @@ function auth(page){
   message();
 }
 function reset(){
+  clearProgress();
   generation++;device=null;renewal=null;deadline=0;$('deviceAlert').hidden=true;
   $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
   $('pdfInfo').textContent='';pdfMessage('');$('pdf').disabled=false;$('docStatus').textContent='Brochure à ajouter';
@@ -805,9 +812,63 @@ window.saveTracking=async(action,data)=>{
 document.querySelectorAll('.exit').forEach(b=>b.onclick=window.signOut);
 const status={pending:'À examiner',invited:'Invitation envoyée',active:'Compte créé',uncertain:'Envoi à vérifier',paused:'Accès suspendu'};
 function elem(tag,cls,txt){const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el}
+let progress=null;
+function clearProgress(){
+  progress=null;
+  $('progressToggle').textContent='Synthèse du suivi';
+  $('progressToggle').setAttribute('aria-pressed','false');
+  $('moreProgress').hidden=true;
+}
+function activeRows(){
+  const term=$('filter').value.trim().toLowerCase();
+  return adminData.rows.filter(r=>r.status==='active' && (r.email+' '+r.name).toLowerCase().includes(term));
+}
+async function moreProgress(){
+  const cache=progress;
+  const keys=activeRows().filter(r=>!cache.has(r.key)).slice(0,4).map(r=>r.key);
+  if(keys.length){
+    const result=await rpc('progress',{keys});
+    if(progress!==cache)return;
+    result.rows.forEach(r=>cache.set(r.key,r));
+  }
+  list();message();
+}
+$('progressToggle').onclick=()=>{
+  if(!adminData||pending)return;
+  if(progress){clearProgress();list();message();return}
+  progress=new Map();
+  $('progressToggle').textContent='Retour aux candidatures';
+  $('progressToggle').setAttribute('aria-pressed','true');
+  list();
+  busy(moreProgress,'Lecture du suivi…');
+};
+$('moreProgress').onclick=()=>busy(moreProgress,'Lecture du suivi…');
+function progressList(rows,target,term){
+  const loaded=rows.filter(r=>progress.has(r.key));
+  const n=loaded.length,total=rows.length;
+  $('summary').textContent=total?'Dernière semaine de chaque participant. '+n+' sur '+total+' compte'+(total>1?'s actifs':' actif')+(term?' pour cette recherche.':'.'):'';
+  $('moreProgress').hidden=n===total;
+  $('moreProgress').textContent=n?'Afficher la suite':'Afficher le suivi';
+  if(!total)target.append(elem('p','note',term?'Aucun compte actif pour cette recherche.':'Aucun participant n’a encore de compte actif.'));
+  loaded.forEach(r=>{
+    const info=progress.get(r.key);
+    const box=elem('article','card',''),id=elem('div','id',''),details=elem('div','tracking','');
+    id.append(elem('strong','',r.name||'Nom non renseigné'),elem('span','address',r.email));
+    if(info.error)details.append(elem('span','pending','Suivi indisponible. Actualise la liste pour réessayer.'));
+    else if(info.empty)details.append(elem('span','','Aucune semaine commencée.'));
+    else{
+      const date=new Date(info.start+'T00:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+      const d=info.days;
+      details.append(elem('small','','Semaine du '+date),elem('strong','',info.what),
+        elem('span','state',d+(d===1?' jour renseigné':' jours renseignés')+' sur 7 · '+(info.reviewed?'Bilan réalisé':'Bilan non réalisé')));
+    }
+    box.append(id,details);target.append(box);
+  });
+}
 function list(){
   const term=$('filter').value.trim().toLowerCase(), target=$('candidates');target.replaceChildren();
   const rows=adminData.rows.filter(r=>(r.email+' '+r.name).toLowerCase().includes(term));
+  if(progress)return progressList(rows.filter(r=>r.status==='active'),target,term);
   const count=adminData.rows.length;
   $('summary').textContent=count+' adresse'+(count===1?'':'s')+' distincte'+(count===1?'':'s')+' dans la liste. '+(adminData.missing?adminData.missing+' réponse(s) sans adresse utilisable pour une invitation. ':'')+'Quota d’envoi restant pour les invitations et les codes de connexion : '+adminData.quota+'.';
   if(!rows.length)target.append(elem('p','note',term?'Aucun résultat.':'Aucune candidature avec adresse e-mail pour le moment.'));
@@ -877,7 +938,8 @@ $('pdfForm').onsubmit=e=>{
 };
 
 async function refresh(){
-  adminData=await rpc('list');$('formResponses').href=adminData.form;$('docStatus').textContent=adminData.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';if(!adminData.ready)$('brochurePanel').open=true;$('auth').hidden=true;$('office').hidden=false;message();list();
+  clearProgress();
+  adminData=await rpc('list');$('formResponses').href=adminData.form;$('progressToggle').hidden=adminData.progressAvailable!==true;$('docStatus').textContent=adminData.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';if(!adminData.ready)$('brochurePanel').open=true;$('auth').hidden=true;$('office').hidden=false;message();list();
 }
 $('filter').oninput=()=>{if(adminData)list()};
 $('reload').onclick=()=>busy(refresh,'Actualisation…');
@@ -895,6 +957,7 @@ $('accept').onclick=()=>{
   $('confirm').close();const p=selection;selection=null;if(!p)return;
   busy(async()=>{
     const result=await rpc('admission',p);
+    clearProgress();
     Object.assign(adminData.rows.find(r=>r.key===p.key),result);
     if(p.action==='send')adminData.quota--;list();
     message((p.action==='send'?'Invitation envoyée à ':'Accès suspendu pour ')+p.recipient+'.');
