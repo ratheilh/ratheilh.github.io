@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-AQrW8+HvQ8LJogdg7fKfN7o6BY3SE6qECLOxdlMzEf4=' 'sha256-bawZT6daVPshtNE9k7ByPvL6llBjmRrs6WzJRoTytd4='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-JWYb+0pigTemi6Mxr8T5o2MTxgn18sna3lDfx6YspDg=' 'sha256-UOLEah/HZwdHgHLjtjQBQG9q0kJxlxQXlrZ9lRI2s0o='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -112,7 +112,7 @@ dialog .line{margin-top:26px}
 <h1>Créer mon compte</h1>
 <p>Choisis le prénom ou le pseudonyme à afficher dans ton espace.</p>
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
-<p class="note">Ton suivi est enregistré dans un fichier privé de l’application. Le responsable du programme voit ton geste, le nombre de jours renseignés et si tu as fait ton bilan. Il peut aussi consulter tes notes du jour pour t’accompagner. Elles sont facultatives. Les autres participants ne voient pas ton suivi.</p>
+<p class="note">Ton suivi est enregistré dans un fichier privé de l’application. Le responsable du programme voit ton geste, la durée du défi, le nombre de jours renseignés et si tu as fait ton point d’étape. Il peut aussi consulter tes notes du jour pour t’accompagner. Elles sont facultatives. Les autres participants ne voient pas ton suivi.</p>
 <button>Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
@@ -232,7 +232,7 @@ dialog .line{margin-top:26px}
 <dialog id="journal" aria-labelledby="journalTitle" aria-describedby="journalName">
 <div class="line"><h2 id="journalTitle">Notes du jour</h2><button type="button" id="journalClose" class="plain" autofocus>Fermer</button></div>
 <p class="identity" id="journalName"></p>
-<div class="line"><button type="button" id="journalOlder" class="plain" hidden>Semaine précédente</button><button type="button" id="journalNewer" class="plain" hidden>Semaine suivante</button></div>
+<div class="line"><button type="button" id="journalOlder" class="plain" hidden>Défi précédent</button><button type="button" id="journalNewer" class="plain" hidden>Défi suivant</button></div>
 <p id="journalWeek" role="status"></p>
 <div id="journalEntries"></div>
 </dialog>
@@ -293,6 +293,21 @@ dialog .line{margin-top:26px}
 #suivi .days small{font-size:.82rem}
 #suivi .days b{font-size:1.09rem;line-height:1}
 #suivi .days .active{outline:2px solid var(--pin);outline-offset:-2px;background:#eef6f2}
+#suivi .days.long button{min-height:49px;padding:5px 0;gap:4px}
+#suivi .days.long b{font-size:.98rem}
+#suivi .days.long .mark{width:16px;height:16px;font-size:.73rem}
+#suivi .days.long>small{text-align:center;color:var(--muted);font-weight:700}
+#suivi .days [aria-current=date] b{color:var(--clay)}
+#suivi .preview{font-weight:700;color:var(--pin);font-size:.94rem}
+#suivi .stack .preview{margin-top:9px}
+#suivi .recap{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:.91rem;color:var(--muted)}
+#suivi .recap span{display:inline-flex;align-items:center;gap:5px}
+#suivi .recap .mark{width:16px;height:16px;font-size:.72rem}
+#suivi .resume{background:#edf5f0;border-radius:14px;padding:16px;margin-top:18px}
+#suivi .resume p{margin-bottom:10px}
+#suivi .sub button{flex:1 1 auto}
+#suivi .stack>h2:focus{outline:none}
+#suivi .quiet small{font-size:.9rem}
 #suivi .mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #a5bdb7;font-weight:700;font-size:.85rem;line-height:1}
 #suivi .done{background:var(--pin);border-color:var(--pin);color:white}
 #suivi .part{background:linear-gradient(90deg,#bd5a39 50%,white 50%);border-color:#ac4226}
@@ -399,6 +414,19 @@ dialog .line{margin-top:26px}
   'use strict';
   const host = document.getElementById('suivi');
   let data, weekIndex, dayIndex, mode, saving, sequence = 0, changed = false;
+function defiPlan_(previous,today,duration) {
+  const unit=86400000;
+  const stamp=iso=>Date.parse(iso+'T00:00:00Z');
+  const first=Math.max(stamp(today),previous?stamp(previous.start)+previous.days.length*unit:stamp(today));
+  let length=Number(duration);
+  if(duration==='month'){
+    const d=new Date(first),y=d.getUTCFullYear(),m=d.getUTCMonth();
+    // La veille du même quantième, ou le dernier jour du mois suivant si ce quantième manque.
+    const end=Math.min(Date.UTC(y,m+1,d.getUTCDate()),Date.UTC(y,m+2,1));
+    length=(end-first)/unit;
+  }
+  return {start:new Date(first).toISOString().slice(0,10),length};
+}
   const oneDay = 86400000;
   const states = {done:'Fait',part:'En partie',miss:'Pas cette fois'};
   const decisions = {keep:'Continuer',adjust:'Ajuster',new:'Changer de geste'};
@@ -407,7 +435,16 @@ dialog .line{margin-top:26px}
   const elapsed = w => Math.floor((stamp(data.today)-stamp(w.start))/oneDay);
   const fmt = (w,i,options) => new Date(stamp(w.start)+i*oneDay).toLocaleDateString('fr-FR',{...options,timeZone:'UTC'});
   const full = (w,i) => fmt(w,i,{weekday:'long',day:'numeric',month:'long'});
-  const range = w => 'Du '+fmt(w,0,{day:'numeric',month:'short',...(w.start.slice(0,4)!==new Date(stamp(w.start)+6*oneDay).toISOString().slice(0,4)?{year:'numeric'}:{})})+' au '+fmt(w,6,{day:'numeric',month:'short',year:'numeric'});
+  const durationName = {7:'7 jours',14:'14 jours',month:'1 mois'};
+  const range = (w,length=w.days.length) => {
+    const last=length-1;
+    const crossYear=w.start.slice(0,4)!==new Date(stamp(w.start)+last*oneDay).toISOString().slice(0,4);
+    return 'Du '+fmt(w,0,{day:'numeric',month:'short',...(crossYear?{year:'numeric'}:{})})+' au '+fmt(w,last,{day:'numeric',month:'short',year:'numeric'});
+  };
+  const durationOf = w=>durationName[w.duration]||w.days.length+' jours';
+  const planFor = duration=>defiPlan_(data.weeks[0],data.today,duration);
+  const preview = plan=>range(plan,plan.length)+' · '+plan.length+' jours';
+  const canStart = w=>weekIndex===0 && elapsed(w)>=w.days.length-1 && !!w.review.next;
   const btn = (act,label,cls='') => `<button type="button" class="${cls}" data-go="${act}">${label}</button>`;
   const art = `<svg viewBox="0 0 380 155" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <circle cx="242" cy="67" r="52" fill="#edac78"/>
@@ -430,23 +467,29 @@ dialog .line{margin-top:26px}
       `<label class="choice"><input type="radio" name="${name}" value="${key}" ${key===selected?'checked':''} required>${label}</label>`
     ).join('')}</div></fieldset>`;
   function startView(){
-    const last = data.weeks[0], prior = last && last.review.next !== 'new' ? last : {};
+    const last=data.weeks[0], prior=last && last.review.next!=='new'?last:{};
+    const plan=planFor('7'), tomorrow=plan.start>data.today;
     return `<div class="split">
       <div class="scene"><div>
         <p class="kicker">Qui ? Quoi ? Pourquoi ?</p>
-        <h1>${last?'Une nouvelle semaine':'Mon premier pas'}</h1>
-        <p>${last?'Appuie-toi sur ton bilan pour choisir ce que tu veux poursuivre ou modifier.':'Reprends le petit geste que tu as choisi dans le questionnaire. Tu peux encore le préciser.'}</p>
-        <p>Ta semaine commence aujourd’hui. Chaque jour, prends un instant pour noter ce que tu as pu faire.</p>
+        <h1>${last?'Mon prochain défi':'Mon premier pas'}</h1>
+        <p>${!last?'Reprends le petit geste que tu as choisi dans le questionnaire. Tu peux encore le préciser.':
+          last.review.next==='new'?'Tu as choisi de changer de geste. Quel petit pas as-tu envie de faire maintenant ?':
+          last.review.next==='adjust'?'Tu as choisi d’ajuster ton geste. Essaie de modifier un seul détail pour qu’il trouve sa place dans tes journées.':
+          'Tu as choisi de continuer. Garde ce qui a fonctionné et choisis la durée de ton prochain défi.'}</p>
+        <p>${tomorrow?'Ton nouveau défi commencera demain, à la fin du défi en cours.':'Ton défi commence aujourd’hui.'} Chaque jour, note ce que tu as pu faire.</p>
       </div>${art}</div>
       <form data-task="start" class="panel stack">
-        <h2>Mon engagement pour sept jours</h2>
-        <p class="quiet">Seul le geste est obligatoire.</p>
+        <h2 tabindex="-1">${last?'Mon engagement':'Mon engagement pour 7 jours'}</h2>
+        ${notice}
+        ${last?choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
+        <p class="preview" aria-live="polite" id="otv-preview">${last?'Début le '+esc(full(plan,0))+'.':esc(preview(plan))}</p>
+        <p class="quiet">${last?'Choisis une durée et précise ton geste.':'Seul le geste est obligatoire.'}</p>
         ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex : Une personne plus présente pour ses proches')}
         ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex : Appeler un proche pendant dix minutes',240,true)}
         ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex : Garder le contact malgré des journées chargées')}
         ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}
-        <div class="row"><button type="submit" class="main">Commencer ma semaine</button>${last?btn('back','Retour au bilan','link'):''}</div>
-        ${notice}
+        <div class="row"><button type="submit" class="main">${tomorrow?'Programmer pour demain':'Commencer mon défi'}</button>${last?btn('back','Revenir au point d’étape','link'):''}</div>
       </form></div>`;
   }
   function dayView(w,n){
@@ -459,61 +502,71 @@ dialog .line{margin-top:26px}
       <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
       ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
       ${notice}
-      ${n<6?`<p class="quiet foot">Ton bilan sera disponible le ${esc(full(w,6))}.</p>`:''}
+      ${n<w.days.length-1?`<p class="quiet foot">Ton point d’étape sera disponible le ${esc(full(w,w.days.length-1))}.</p>`:''}
+      ${n>=w.days.length-1&&!w.review.next?btn('review','Faire mon point d’étape',d.status?'main':'link'):''}
     </form>`;
   }
-  function reviewView(w,n){
+  function reviewView(w){
     const r=w.review;
     return `<form data-task="review" class="stack">
-      <h2>Mon bilan à sept jours</h2>
-      ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Un effet concret, même modeste…',800)}
-      ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Une habitude, une contrainte, un soutien…',800)}
-      ${choices('next','Que vais-je faire la semaine prochaine ?',decisions,r.next)}
-      <button type="submit" class="main">${r.next?'Mettre à jour mon bilan':'Enregistrer mon bilan'}</button>
+      <h2 tabindex="-1">Mon point d’étape</h2>
+      <p class="quiet">${weekIndex?'Tu peux relire ou compléter ce point d’étape.':'Prends un instant pour réfléchir aux '+w.days.length+' jours de ton défi.'} Seul le choix pour la suite est obligatoire.</p>
+      ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Ex : Je me sens plus proche de ma famille.',800)}
+      ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Ex : Le rappel après le dîner m’a aidé.',800)}
+      ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}
+      <button type="submit" class="${r.next?'':'main'}">${r.next?'Mettre à jour mon point d’étape':'Enregistrer mon point d’étape'}</button>
       ${notice}
-      ${weekIndex===0&&r.next&&n===6?'<p class="quiet">Tu pourras commencer une nouvelle semaine demain.</p>':''}
+      ${!weekIndex&&!r.next?'<p class="quiet">Tu pourras ensuite choisir un défi de 7 jours, de 14 jours ou d’un mois.</p>':''}
     </form>`;
   }
   function weekView(){
     const w=data.weeks[weekIndex], n=elapsed(w);
+    const length=w.days.length, last=length-1, long=length>7, future=n<0;
+    const weekdays=long?w.days.slice(0,7).map((_,i)=>`<small aria-hidden="true">${esc(fmt(w,i,{weekday:'short'}).replace('.',''))}</small>`).join(''):'';
+    const marker=(code,locked=false)=>`<span class="mark ${code}" aria-hidden="true">${locked?'':code==='done'?'✓':code==='miss'?'−':''}</span>`;
     const dates=w.days.map((d,i)=>{
       const isFuture=i>n;
       const code=Object.hasOwn(states,d.status)?d.status:'';
       const label=full(w,i)+', '+(isFuture?'à venir':states[code]||'à renseigner');
-      return `<button type="button" data-day="${i}" aria-label="${esc(label)}" title="${esc(label)}" ${isFuture?'disabled':''} ${i===n?'aria-current="date"':''} ${i===dayIndex&&mode==='day'?'aria-pressed="true" class="active"':'aria-pressed="false"'}>
-        <small>${esc(fmt(w,i,{weekday:'short'}).replace('.',''))}</small>
-        <b>${esc(fmt(w,i,{day:'numeric'}))}</b><span class="mark ${code}" aria-hidden="true">${isFuture?'':code==='done'?'✓':code==='miss'?'−':''}</span>
+      return `<button type="button" data-day="${i}" aria-label="${esc(label)}" title="${esc(label)}" ${isFuture?'disabled':''} ${i===n?'aria-current="date"':''} ${i===dayIndex&&mode==='day'&&!isFuture?'aria-pressed="true" class="active"':'aria-pressed="false"'}>
+        ${long?'':`<small>${esc(fmt(w,i,{weekday:'short'}).replace('.',''))}</small>`}
+        <b>${esc(fmt(w,i,{day:'numeric'}))}</b>${marker(code,isFuture)}
       </button>`;
     }).join('');
     const count=s=>w.days.filter(d=>d.status===s).length;
     const total=w.days.filter(d=>d.status).length;
-    const showNext = weekIndex===0 && n>=7 && w.review.next;
+    const showNext=canStart(w);
     return `
       <div class="row lead">
-        <h1>${weekIndex?'Mes semaines passées':n<7?'Ma semaine':'Ma dernière semaine'}</h1>
-        ${data.weeks.length>1?`<select aria-label="Choisir la semaine" id="otv-week">${data.weeks.map((v,i)=>`<option value="${i}" ${i===weekIndex?'selected':''}>${esc(range(v))}</option>`).join('')}</select>`:`<span class="quiet">${esc(range(w))}</span>`}
+        <h1>${weekIndex?'Mes défis passés':future?'Mon prochain défi':n<length?'Mon défi':'Mon dernier défi'}</h1>
+        ${data.weeks.length>1?`<select aria-label="Choisir un défi" id="otv-week">${data.weeks.map((v,i)=>`<option value="${i}" ${i===weekIndex?'selected':''}>${esc(range(v))} · ${durationOf(v)}</option>`).join('')}</select>`:`<span class="quiet">${esc(range(w))}</span>`}
       </div>
       <div class="split">
         <aside>
           <div class="scene week"><div>
-            <p class="kicker">Mon geste${n<7?' du jour':''}</p><h2>${esc(w.what)}</h2>
+            <p class="kicker">Mon geste${!future&&n<length?' du jour':''}</p><h2>${esc(w.what)}</h2>
             ${w.when?`<p>${esc(w.when)}</p>`:''}
             ${w.who||w.why?`<details><summary>Ce qui me motive</summary>
               ${w.who?`<p><strong>Qui ai-je envie de devenir ?</strong><br>${esc(w.who)}</p>`:''}
               ${w.why?`<p><strong>Pourquoi ce geste ?</strong><br>${esc(w.why)}</p>`:''}
             </details>`:''}
           </div>${art}</div>
-          ${showNext?`<div class="foot">${btn('start','Commencer une nouvelle semaine','main')}</div>`:''}
         </aside>
-        <div class="panel">
-          <div class="row"><h3>${n<7?'Jour '+(n+1)+' sur 7':'Semaine terminée'}</h3>
-            <span class="quiet">${total} jour${total===1?'':'s'} renseigné${total===1?'':'s'} sur 7</span>
+        ${future?`<div class="panel stack">
+          <h2 tabindex="-1">Ton défi ${w.duration==='month'?'d’un mois':'de '+durationOf(w)} commence demain</h2>
+          <p>Tu pourras renseigner ta première journée le ${esc(full(w,0))}.</p>
+          ${notice}
+          <div class="row">${btn('refresh','Actualiser')}${data.weeks.length>1?btn('previous','Revoir mon défi précédent','link'):''}</div>
+        </div>`:`<div class="panel">
+          <div class="row"><h3>${n<length?'Jour '+(n+1)+' sur '+length:'Défi terminé'}</h3>
+            <span class="quiet">${total} jour${total===1?'':'s'} renseigné${total===1?'':'s'} sur ${length}</span>
           </div>
-          <div class="days" role="group" aria-label="Choisir une journée">${dates}</div>
-          <p class="quiet">Fait (${count('done')}) &nbsp; En partie (${count('part')}) &nbsp; Pas cette fois (${count('miss')})</p>
-          ${n>=6?`<div class="sub"><button type="button" data-go="day" aria-pressed="${mode==='day'}">Mes journées</button><button type="button" data-go="review" aria-pressed="${mode==='review'}">${w.review.next?'Mon bilan':'Faire mon bilan'}</button></div>`:'<div class="caption"></div>'}
-          ${mode==='review'?reviewView(w,n):dayView(w,n)}
-        </div>
+          <div class="days${long?' long':''}" role="group" aria-label="Choisir une journée">${weekdays}${dates}</div>
+          <p class="recap">${Object.entries(states).map(([code,label])=>`<span>${marker(code)} ${label} (${count(code)})</span>`).join('')}</p>
+          ${n>=last?`<div class="sub"><button type="button" data-go="day" aria-pressed="${mode==='day'}">Mes journées</button><button type="button" data-go="review" aria-pressed="${mode==='review'}">Point d’étape</button></div>`:'<div class="caption"></div>'}
+          ${mode==='review'?reviewView(w):dayView(w,n)}
+          ${showNext?`<div class="resume"><p>Ton point d’étape est enregistré. Tu peux choisir la durée de ton prochain défi.</p>${btn('start','Choisir mon prochain défi','main')}</div>`:''}
+        </div>`}
       </div>`;
   }
   function render(message=''){
@@ -534,8 +587,9 @@ dialog .line{margin-top:26px}
   function openWeek(index){
     weekIndex=index;
     const w=data.weeks[index];
-    dayIndex=w?Math.min(6,Math.max(0,elapsed(w))):0;
-    mode=!w?'start':elapsed(w)>=7?'review':'day';
+    dayIndex=w?Math.min(w.days.length-1,Math.max(0,elapsed(w))):0;
+    mode=!w?'start':elapsed(w)>=w.days.length ||
+      (elapsed(w)===w.days.length-1 && (w.review.next || w.days[dayIndex].status))?'review':'day';
   }
   function allowChange(){
     return !changed || window.confirm('Quitter sans enregistrer tes modifications ?');
@@ -552,17 +606,35 @@ dialog .line{margin-top:26px}
     if(saving)return;
     const sid=sequence;
     disable(true);
-    say('Enregistrement en cours…');
+    say(task==='read'?'Actualisation…':'Enregistrement en cours…');
     try{
       const next=await window.saveTracking(task,payload);
       if(sequence!==sid)return;
-      data=next;
-      if(task==='start')openWeek(0);
-      else {
+      const wasReviewed=!!data.weeks[weekIndex]?.review.next;
+      data=next;scheduleDateCheck();
+      let message='',move=false;
+      if(task==='start'||task==='read'){
+        openWeek(0);
+        move=true;
+        if(task==='start')message=elapsed(data.weeks[0])<0?'Défi programmé.':'Ton défi commence aujourd’hui.';
+      }else{
         weekIndex=data.weeks.findIndex(w=>w.start===payload.start);
-        if(weekIndex<0)openWeek(0);
+        const w=data.weeks[weekIndex];
+        if(!w)openWeek(0);
+        else if(task==='day'){
+          message=payload.status?'Journée enregistrée.':'Saisie effacée.';
+          if(payload.index===w.days.length-1 && payload.status && !w.review.next){mode='review';move=true}
+        }else if(task==='review'){
+          message='Point d’étape enregistré.';
+          if(!wasReviewed && canStart(w)){mode='start';move=true}
+        }
       }
-      render(task==='day'?(payload.status?'Journée enregistrée.':'Saisie effacée.'):task==='review'?'Bilan enregistré.':'Ta semaine commence aujourd’hui.');
+      render(message);
+      if(move){
+        const target=host.querySelector('.panel h2');
+        target?.focus({preventScroll:true});
+        (mode==='review'?host.querySelector('.sub'):host)?.scrollIntoView({block:'start'});
+      }
     }catch(err){
       if(sequence===sid)say(err && err.message ? err.message : 'Enregistrement impossible. Réessaie dans un instant.',true);
     }finally{
@@ -571,6 +643,10 @@ dialog .line{margin-top:26px}
   }
   host.addEventListener('input',e=>{if(e.target.closest('form'))changed=true});
   host.addEventListener('change',e=>{
+    if(e.target.name==='duration'&&!saving){
+      host.querySelector('#otv-preview').textContent=preview(planFor(e.target.value));
+      return;
+    }
     if(e.target.id!=='otv-week'||saving)return;
     if(!allowChange()){e.target.value=String(weekIndex);return}
     openWeek(Number(e.target.value));render();
@@ -588,12 +664,16 @@ dialog .line{margin-top:26px}
     if(go===mode||(b.dataset.day!==undefined&&+b.dataset.day===dayIndex&&mode==='day'))return;
     if(!allowChange())return;
     if(go==='logout'){window.signOut();return}
-    if(b.dataset.day!==undefined){dayIndex=+b.dataset.day;mode='day'}
+    if(go==='refresh'){save('read',{});return}
+    if(go==='start'&&(!w||!canStart(w)))return;
+    if(go==='previous'){openWeek(1)}
+    else if(b.dataset.day!==undefined){dayIndex=+b.dataset.day;mode='day'}
     else mode=go==='back'?'review':go;
     render();
     const target=b.dataset.day!==undefined?host.querySelector('.days .active'):host.querySelector('.sub [aria-pressed="true"]');
     if(target)target.focus({preventScroll:true});
-    if(go==='start'||go==='back')host.scrollIntoView({block:'start'});
+    if(go==='start'||go==='back'||go==='previous')host.scrollIntoView({block:'start'});
+    else if(go==='review'||go==='day')target?.scrollIntoView({block:'nearest'});
   });
   host.addEventListener('submit',e=>{
     e.preventDefault();
@@ -604,16 +684,34 @@ dialog .line{margin-top:26px}
       say('Précise le geste que tu souhaites essayer.',true);
       e.target.elements.namedItem('what').focus();return;
     }
-    if(task!=='start')payload.start=data.weeks[weekIndex].start;
+    if(task==='start'){
+      if(!data.weeks.length)payload.duration='7';
+      if(!Object.hasOwn(durationName,payload.duration)){say('Choisis la durée du défi.',true);return}
+      payload.plannedStart=planFor(payload.duration).start;
+    }else payload.start=data.weeks[weekIndex].start;
     if(task==='day')payload.index=dayIndex;
     save(task,payload);
   });
+  let dateTimer;
+  const cotonouDay=()=>new Date(Date.now()+3600000).toISOString().slice(0,10);
+  window.checkTrackerDate=function(){
+    if(!data||saving||changed||document.hidden||weekIndex!==0||mode==='start'||data.today===cotonouDay())return false;
+    save('read',{});
+    return true;
+  };
+  function scheduleDateCheck(){
+    if(!window.setTimeout)return;
+    window.clearTimeout(dateTimer);
+    const delay=stamp(data.today)+oneDay-3600000-Date.now()+1000;
+    if(delay>0 && delay<oneDay+2000)dateTimer=window.setTimeout(window.checkTrackerDate,delay);
+  }
   window.clearTracker=function(){
+    window.clearTimeout?.(dateTimer);
     sequence++;data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
     host.removeAttribute('aria-busy');
   };
   window.showTracker=function(state){
-    window.clearTracker();data=state;openWeek(0);render();
+    window.clearTracker();data=state;openWeek(0);render();scheduleDateCheck();
   };
 })();
 </script>
@@ -864,6 +962,7 @@ function wake(){
     return;
   }
   if(Date.now()>=deadline)checkTime();
+  else if(role==='participant'&&window.checkTrackerDate?.())return;
   else if(canSync()&&Date.now()-lastList>=60000)pollList();
   else{
     if(!syncJob)planSync(Math.max(1000,60000-(Date.now()-lastList)));
@@ -1047,7 +1146,7 @@ async function journal(r,index){
     if(!dialog.open||request!==journalRequest)return;
     const date=day=>new Date(Date.parse(result.start+'T00:00:00Z')+day*86400000)
       .toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-    $('journalWeek').textContent='Du '+date(0)+' au '+date(6);
+    $('journalWeek').textContent='Du '+date(0)+' au '+date((result.length||7)-1);
     if(index+1<result.total){
       $('journalOlder').hidden=false;$('journalOlder').onclick=()=>journal(r,index+1);
     }
@@ -1055,7 +1154,7 @@ async function journal(r,index){
       $('journalNewer').hidden=false;$('journalNewer').onclick=()=>journal(r,index-1);
     }
     const entries=$('journalEntries');
-    if(!result.notes.length)entries.append(elem('p','','Aucune note enregistrée pour cette semaine.'));
+    if(!result.notes.length)entries.append(elem('p','','Aucune note enregistrée pour ce défi.'));
     result.notes.forEach(note=>{
       const item=elem('section','','');
       item.append(elem('strong','',date(note.day)),elem('p','',note.text));
@@ -1100,7 +1199,7 @@ $('moreProgress').onclick=()=>busy(moreProgress,'Lecture du suivi…');
 function progressList(rows,target,term){
   const loaded=rows.filter(r=>progress.has(r.key));
   const n=loaded.length,total=rows.length;
-  $('summary').textContent=total?'Dernière semaine de chaque participant. '+n+' sur '+total+' compte'+(total>1?'s actifs':' actif')+(term?' pour cette recherche.':'.'):'';
+  $('summary').textContent=total?'Dernier défi de chaque participant. '+n+' sur '+total+' compte'+(total>1?'s actifs':' actif')+(term?' pour cette recherche.':'.'):'';
   $('moreProgress').hidden=n===total;
   $('moreProgress').textContent=n?'Afficher la suite':'Afficher le suivi';
   if(!total)target.append(elem('p','note',term?'Aucun compte actif pour cette recherche.':'Aucun participant n’a encore de compte actif.'));
@@ -1109,12 +1208,13 @@ function progressList(rows,target,term){
     const box=elem('article','card',''),id=elem('div','id',''),details=elem('div','tracking','');
     id.append(elem('strong','',r.name||'Nom non renseigné'),elem('span','address',r.email));
     if(info.error)details.append(elem('span','pending','Suivi indisponible. Actualise la liste pour réessayer.'));
-    else if(info.empty)details.append(elem('span','','Aucune semaine commencée.'));
+    else if(info.empty)details.append(elem('span','','Aucun défi commencé.'));
     else{
       const date=new Date(info.start+'T00:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
       const d=info.days;
-      details.append(elem('small','','Semaine du '+date),elem('strong','',info.what),
-        elem('span','state',d+(d===1?' jour renseigné':' jours renseignés')+' sur 7 · '+(info.reviewed?'Bilan réalisé':'Bilan non réalisé')));
+      const length=info.length||7;
+      details.append(elem('small','',(info.scheduled?'Défi prévu le ':'Défi du ')+date+' · '+(length>=28?'1 mois':length+' jours')),elem('strong','',info.what),
+        elem('span','state',info.scheduled?'À venir':d+(d===1?' jour renseigné':' jours renseignés')+' sur '+length+' · '+(info.reviewed?'Point d’étape réalisé':'Point d’étape à faire')));
     }
     box.append(id,details);
     if(!info.error&&!info.empty){
