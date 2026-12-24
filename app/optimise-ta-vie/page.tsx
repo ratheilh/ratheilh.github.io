@@ -32,7 +32,26 @@ export default function OptimiseTaVie() {
         <header className={styles.intro}>
           <div className={styles.copy} style={{ containerType: "inline-size" }}>
             <p className={styles.kicker}>Qui ? Quoi ? Pourquoi ?</p>
-            <h1 style={{ fontSize: "clamp(1.25rem, 9.5cqi, 55px)" }}>Optimise ta vie <span style={{ fontFamily: '"OTV DM Sans", Arial, sans-serif', fontSize: "max(.75rem, .56em)", fontWeight: 400, color: "#526f68", letterSpacing: ".05em", verticalAlign: ".12em", whiteSpace: "nowrap" }}>| VRH</span></h1>
+            <h1 style={{ fontSize: "clamp(1.25rem, 9.5cqi, 55px)" }}>
+              Optimise ta{" "}
+              <span style={{ whiteSpace: "nowrap" }}>
+                vie
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 104 80"
+                  width="1.04em"
+                  height=".8em"
+                  style={{ marginInlineStart: ".24em", verticalAlign: "-.12em" }}
+                  fill="none"
+                  strokeWidth="18"
+                  strokeLinecap="round"
+                >
+                  <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058" />
+                  <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31" />
+                </svg>
+              </span>
+            </h1>
             <p className={styles.lead}>Une vie peut être bien remplie, mais laisser peu de place à ce qui compte.</p>
             <p>On peut penser à un proche tous les jours et laisser passer des semaines sans lui parler.</p>
             <p className={styles.method}>
