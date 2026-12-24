@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-JWYb+0pigTemi6Mxr8T5o2MTxgn18sna3lDfx6YspDg=' 'sha256-UOLEah/HZwdHgHLjtjQBQG9q0kJxlxQXlrZ9lRI2s0o='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-S5vh5V4nrA3t10KH8z5IrBaFA7ZkbeXcRbkBBbhnE88=' 'sha256-OJjwxhUEYQP/Pp4+smhn4q9cAVYf3K4II1MttY2zwec=' 'sha256-SSVY3bJl0aguyFxqH9r30cJeQrVGbCMifIIYXsWzry8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -53,6 +53,15 @@
 #office .tracking{flex:1.4;min-width:min(100%,270px);overflow-wrap:anywhere}
 #office .tracking strong{display:block;margin:.25rem 0}
 #office .tracking .state{display:block;font-size:.94rem}
+#office .day-grid{display:grid;grid-template-columns:repeat(7,minmax(30px,1fr));gap:5px;margin:.7rem 0 .35rem;max-width:360px}
+#office .day-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:48px;border:1px solid #c9d7d0;border-radius:7px;font-size:.96rem;font-weight:700;line-height:1.1;color:#42605a}
+#office .day-cell small{font-size:.7rem;color:inherit;font-weight:400}
+#office .day-cell.done{background:#d9f1df;color:#145c38;border-color:#7db490}
+#office .day-cell.part{background:#fff1cf;color:#865800;border-color:#daba73}
+#office .day-cell.miss{background:#fbe8e4;color:#9b3623;border-color:#dcada2}
+#office .day-cell.empty{background:white;color:#59736d}
+#office .day-cell.future{background:#f0f3f1;color:#81918c;border-style:dashed}
+#office .day-legend{font-size:.76rem;color:#49645f;line-height:1.5;margin:0}
 #office #moreProgress{margin-bottom:1.5rem}
 #office #progressToggle[aria-pressed=true]{background:white;color:#004d46}
 #office small{font-size:.9rem;color:#49645f}
@@ -112,7 +121,7 @@ dialog .line{margin-top:26px}
 <h1>Créer mon compte</h1>
 <p>Choisis le prénom ou le pseudonyme à afficher dans ton espace.</p>
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
-<p class="note">Ton suivi est enregistré dans un fichier privé de l’application. Le responsable du programme voit ton geste, la durée du défi, le nombre de jours renseignés et si tu as fait ton point d’étape. Il peut aussi consulter tes notes du jour pour t’accompagner. Elles sont facultatives. Les autres participants ne voient pas ton suivi.</p>
+<p class="note">Ton suivi est enregistré dans un fichier privé de l’application. Le responsable du programme voit ton geste, la durée du défi, l’état de chaque jour du défi, le nombre de jours renseignés et si tu as fait ton point d’étape. Il peut aussi consulter tes notes du jour pour t’accompagner. Elles sont facultatives. Les autres participants ne voient pas ton suivi.</p>
 <button>Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
@@ -235,6 +244,11 @@ dialog .line{margin-top:26px}
 <div class="line"><button type="button" id="journalOlder" class="plain" hidden>Défi précédent</button><button type="button" id="journalNewer" class="plain" hidden>Défi suivant</button></div>
 <p id="journalWeek" role="status"></p>
 <div id="journalEntries"></div>
+</dialog>
+
+<dialog id="coaching" aria-labelledby="coachTitle">
+<div class="line"><h2 id="coachTitle">Suivi individuel</h2><button id="coachClose" type="button" class="plain" autofocus>Fermer</button></div>
+<p id="coachName"></p><p id="coachStatus" role="status"></p><div id="coachBody"></div>
 </dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle">
 <h2 id="confirmTitle">Confirmer l’invitation</h2><p id="text"></p><p class="note" id="explain"></p>
@@ -383,7 +397,42 @@ dialog .line{margin-top:26px}
  #suivi .days small{font-size:.75rem}
  #suivi .stack>div.row{gap:6px}
 }
+
+#suivi .person-card{padding:18px 20px;margin-bottom:18px;border:1px solid #dfe6e1;border-radius:16px;background:#edf5f0}
+#suivi .person-card p{margin:7px 0 13px}
+#suivi .person-question{border:0;padding:16px 0;margin:0;border-bottom:1px solid #e0e8e3;min-width:0}
+#suivi .person-question legend{font-weight:600;margin-bottom:8px;padding:0}
+#suivi .person-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#suivi .person-options .choice{min-height:44px}
+#suivi .person-consent{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+#suivi .person-consent input{appearance:auto;min-height:20px;width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--pin)}
+#suivi .profile-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+#suivi .profile-dim{margin:14px 0 20px}
+#suivi .score-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#suivi .score-head b{color:var(--pin);font-variant-numeric:tabular-nums;white-space:nowrap}
+#suivi .gauge{position:relative;height:10px;background:#e2eae5;border-radius:8px;margin:10px 9px 4px}
+#suivi .gauge span{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--pin);box-shadow:0 0 0 2px white}
+#suivi .poles{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--muted)}
+#suivi .profile-radar svg{display:block;width:100%;height:auto;max-width:340px;margin:auto}
+#suivi .profile-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+#suivi .profile-cards article{border-radius:14px;border:1px solid #dfe6e1;padding:14px}
+#suivi .profile-cards p{margin-top:8px}
+#coaching{width:min(95%,760px);max-width:none;max-height:90svh;overflow:auto}
+#coachBody section{padding:12px 0;border-top:1px solid #dfe6e1}
+#coachBody p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}
+#coachBody details{margin-top:10px}
+#coachBody li{margin:5px 0;overflow-wrap:anywhere}
+@media(max-width:780px){#suivi .profile-grid{grid-template-columns:1fr}}
 </style>
+<script>
+window.personality3q=Object.freeze({
+version:'ipip30-fr-3q-v1',
+questions:["Lorsque je rencontre de nouvelles personnes, j’engage spontanément la conversation.", "Je prends du temps pour écouter ou aider les personnes qui en ont besoin.", "Je respecte le planning que je me suis fixé.", "Face à un imprévu, je stresse facilement.", "Quand je cherche une solution à un problème, plusieurs idées me viennent à l’esprit.", "En présence de personnes que je ne connais pas, je parle peu.", "Quand quelqu’un me parle de ses difficultés, cela m’intéresse peu.", "Je laisse souvent traîner mes affaires après les avoir utilisées.", "Dans mes journées habituelles, je me sens généralement calme et détendu(e).", "Les discussions portant sur des idées théoriques m’intéressent peu.", "Lors d’une rencontre de groupe, je discute volontiers avec plusieurs personnes différentes.", "Quand une personne me confie une mauvaise nouvelle, je suis sensible à ce qu’elle ressent.", "Lorsque je réalise un travail, je fais attention aux petits détails.", "Je m’irrite facilement lorsque quelque chose ne se passe pas comme prévu.", "Je prends du temps pour réfléchir au sens des choses qui m’entourent.", "Lors des activités de groupe, je préfère ne pas attirer l’attention sur moi.", "Lorsque je suis en désaccord avec quelqu’un, il m’arrive de tenir des propos insultants.", "J’évite certaines tâches qui relèvent pourtant de ma responsabilité.", "Au quotidien, je me sens rarement triste ou abattu(e).", "Lorsqu’il faut imaginer quelque chose de nouveau, j’ai du mal à trouver des idées.", "Je me sens à l’aise lorsque je rejoins un groupe.", "Lors d’une activité collective, je préfère rester en retrait.", "Je sais mettre à l’aise une personne que je viens de rencontrer.", "Lorsque je vois quelqu’un en difficulté, je me sens peu concerné(e).", "Avant un rendez-vous ou une activité importante, je vérifie que j’ai tout ce qu’il me faut.", "Je reporte à plus tard des tâches quotidiennes que je pourrais accomplir tout de suite.", "Je me fais souvent du souci pour des événements qui ne se sont pas encore produits.", "Mon humeur peut changer plusieurs fois au cours d’une journée.", "À l’oral ou à l’écrit, j’utilise un vocabulaire varié pour exprimer mes idées.", "J’ai du mal à comprendre une idée abstraite lorsqu’on me l’explique."],
+dimensions:[["social", "Aisance sociale", "Extraversion", "Réservé", "Expressif", "Dans quelles situations les échanges me donnent-ils de l’énergie ?"], ["empathy", "Coopération et empathie", "Agréabilité", "Plus critique", "Plus conciliant", "Est-ce que j’arrive à exprimer mes désaccords tout en écoutant ?"], ["order", "Organisation et rigueur", "Conscienciosité", "Plus spontané", "Plus organisé", "Quelles routines m’aident déjà à tenir mes engagements ?"], ["stability", "Stabilité émotionnelle", "Stabilité émotionnelle", "Plus sensible au stress", "Plus stable face au stress", "Quelles situations me demandent le plus d’effort pour rester calme ?"], ["curiosity", "Curiosité et imagination", "Ouverture / imagination", "Plus concret", "Plus imaginatif", "Quelle idée ou activité nouvelle aimerais-je explorer ?"]],
+order:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,25,27,29,22,24,26,28,30],
+response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en désaccord','Plutôt d’accord','Tout à fait d’accord']
+});
+</script>
 <div id="suivi" hidden></div>
 <dialog id="booking" aria-labelledby="bookingTitle">
 <div class="line"><h2 id="bookingTitle">Prendre rendez-vous</h2><button type="button" id="bookingClose" class="plain" autofocus>Fermer</button></div>
@@ -488,7 +537,7 @@ function defiPlan_(previous,today,duration) {
         ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex : Une personne plus présente pour ses proches')}
         ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex : Appeler un proche pendant dix minutes',240,true)}
         ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex : Garder le contact malgré des journées chargées')}
-        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}
+        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}<p class="quiet">Tu peux autoriser le responsable du programme à consulter tes objectifs via « Mon suivi personnalisé ».</p>
         <div class="row"><button type="submit" class="main">${tomorrow?'Programmer pour demain':'Commencer mon défi'}</button>${last?btn('back','Revenir au point d’étape','link'):''}</div>
       </form></div>`;
   }
@@ -498,7 +547,7 @@ function defiPlan_(previous,today,duration) {
       <h2>${dayIndex===n?'Aujourd’hui, ':''}${esc(selected)}</h2>
       ${choices('status','Ai-je fait le geste prévu ?',states,d.status)}
       ${field('note','Ma note du jour <small>(facultatif)</small>',d.note,'Qu’est-ce qui m’a aidé ou gêné ?',500)}
-      <p class="quiet">Le responsable du programme peut lire cette note pour t’accompagner. Tu peux laisser ce champ vide.</p>
+      <p class="quiet">Le responsable du programme peut voir ton statut du jour et lire cette note pour t’accompagner. Tu peux laisser ce champ vide.</p>
       <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
       ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
       ${notice}
@@ -513,7 +562,7 @@ function defiPlan_(previous,today,duration) {
       <p class="quiet">${weekIndex?'Tu peux relire ou compléter ce point d’étape.':'Prends un instant pour réfléchir aux '+w.days.length+' jours de ton défi.'} Seul le choix pour la suite est obligatoire.</p>
       ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Ex : Je me sens plus proche de ma famille.',800)}
       ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Ex : Le rappel après le dîner m’a aidé.',800)}
-      ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}
+      ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}<p class="quiet">Tu peux autoriser le responsable du programme à consulter ce bilan via « Mon suivi personnalisé ».</p>
       <button type="submit" class="${r.next?'':'main'}">${r.next?'Mettre à jour mon point d’étape':'Enregistrer mon point d’étape'}</button>
       ${notice}
       ${!weekIndex&&!r.next?'<p class="quiet">Tu pourras ensuite choisir un défi de 7 jours, de 14 jours ou d’un mois.</p>':''}
@@ -569,13 +618,58 @@ function defiPlan_(previous,today,duration) {
         </div>`}
       </div>`;
   }
+
+  const P=window.personality3q;
+  const pid=i=>'q'+String(i).padStart(2,'0');
+  const profiles=()=>Array.isArray(data.personality)?data.personality:[];
+  const pdate=r=>new Date(r.at).toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Africa/Porto-Novo'});
+  const scoreText=v=>Number(v).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' / 5';
+  let profileIndex=0;
+  function personalityBanner(){
+    const r=profiles()[0];
+    return '<div class="person-card"><strong>Qui ? · Mieux me connaître</strong><p>'+ (r?'Mon profil et mes pistes de réflexion.':'Un questionnaire facultatif pour mieux comprendre mes tendances, sans jugement.')+'</p>'+btn('personality',r?'Voir mon profil':'Découvrir mon profil')+' '+btn('coachingConsent','Mon suivi personnalisé','link')+'</div>';
+  }
+  function coachingConsentView(){
+    const granted=data.coachingConsent?.granted===true;
+    return '<div class="panel stack"><h1>Mon suivi personnalisé</h1>'+notice+
+      '<p>Pour personnaliser ton accompagnement, le responsable du programme peut consulter les journées et notes enregistrées comme indiqué auparavant. Le suivi complet lui permet également de lire tes objectifs, motivations, habitudes et bilans, y compris ceux déjà enregistrés.</p><p>Tu peux donner ou retirer ton accord à tout moment. Cela ne change pas tes défis ni la consultation de tes propres données. Les réponses au test de personnalité disposent de leur propre accord de partage. Pour rectifier ou effacer des informations, contacte le responsable du programme.</p><p><strong>Accès au suivi complet : '+(granted?'autorisé':'non autorisé')+'</strong></p>'+btn(granted?'revokeCoaching':'grantCoaching',granted?'Retirer mon accord':'Autoriser le suivi complet','main')+btn('returnTracking','Revenir à mes défis','link')+'</div>';
+  }
+  function personalityForm(){
+    return '<div class="panel stack"><div class="row"><h1>Mon profil de personnalité</h1>'+btn('returnTracking','Revenir à mes défis','link')+'</div><p>Décris ton comportement habituel, et non la personne que tu aimerais être. Les 30 affirmations sont inspirées de l’inventaire IPIP Big Five ; cette adaptation sert à la réflexion personnelle, pas à un diagnostic.</p><form data-task="personality" class="stack">'+notice+
+      '<p class="quiet">1 : Pas du tout d’accord · 2 : Plutôt pas d’accord · 3 : Ni d’accord ni en désaccord · 4 : Plutôt d’accord · 5 : Tout à fait d’accord</p>'+
+      P.order.map((n,j)=>'<fieldset class="person-question"><legend>'+(j+1)+'. '+esc(P.questions[n-1])+'</legend><div class="options person-options">'+P.response.map((r,i)=>'<label class="choice"><input type="radio" name="'+pid(n)+'" value="'+(i+1)+'" aria-label="'+esc(r)+'" required>'+(i+1)+'</label>').join('')+'</div></fieldset>').join('')+
+      '<label class="person-consent"><input type="checkbox" name="consent" required><span>J’ai compris et j’accepte que mes réponses, résultats et réflexions enregistrés soient consultés par le responsable du programme pour mon accompagnement personnalisé. Je peux demander la rectification ou l’effacement de ces informations en le contactant. Le test est facultatif.</span></label><p class="quiet">Rien n’est transmis avant de cliquer sur le bouton ci-dessous.</p><button type="submit" class="main">Enregistrer et voir mon profil</button></form></div>';
+  }
+  function radar(scores){
+    const cx=150,cy=143,R=92;
+    const point=(i,r)=>[cx+r*Math.sin(i*2*Math.PI/5),cy-r*Math.cos(i*2*Math.PI/5)];
+    const path=r=>P.dimensions.map((_,i)=>point(i,r).join(',')).join(' ');
+    const dots=P.dimensions.map((a,i)=>point(i,R*(scores[a[0]]-1)/4));
+    return '<svg viewBox="0 0 300 292" role="img" aria-label="Profil radar des cinq dimensions, échelle de 1 à 5"><title>Vue radar de 1 à 5</title>'+[1,2,3,4].map(v=>'<polygon points="'+path(R*v/4)+'" fill="none" stroke="#d9e5df" stroke-width="1"/>').join('')+P.dimensions.map((_,i)=>{const p=point(i,R);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#d9e5df"/>'}).join('')+'<polygon points="'+dots.map(p=>p.join(',')).join(' ')+'" fill="#b8d7c5" fill-opacity=".65" stroke="#28694f" stroke-width="2"/>'+dots.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#28694f"/>').join('')+
+    '<g font-size="12" fill="#2b5145" text-anchor="middle"><text x="150" y="26">Aisance sociale</text><text x="257" y="104">Coopération</text><text x="225" y="242">Organisation</text><text x="75" y="242">Stabilité</text><text x="45" y="104">Curiosité</text><text x="160" y="145" font-size="10">1</text><text x="160" y="99" font-size="10">3</text><text x="160" y="52" font-size="10">5</text></g></svg>';
+  }
+  function personalityView(){
+    const list=profiles(), r=list[profileIndex]||list[0];
+    if(!r)return '<div class="panel stack"><h1>Découvrir ma personnalité</h1><p>Ce questionnaire facultatif éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+btn('personalityForm','Commencer le questionnaire','main')+btn('returnTracking','Revenir à mes défis','link')+'</div>';
+    const values=P.dimensions.every(a=>Number.isFinite(r.scores[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
+    if(!values)return '<div class="panel"><h2>Profil indisponible</h2>'+btn('returnTracking','Revenir à mes défis','link')+'</div>';
+    const d=r.reflection||{};
+    return '<div class="panel stack"><div class="row"><h1>Mon profil de personnalité</h1>'+btn('returnTracking','Revenir à mes défis','link')+'</div><p class="quiet">Réponses du '+esc(pdate(r))+' · Scores descriptifs sur 5, sans norme ni classement.</p>'+
+    (list.length>1?'<label class="field">Bilan consulté <select id="personality-history">'+list.map((v,i)=>'<option value="'+i+'" '+(i===profileIndex?'selected':'')+'>'+esc(pdate(v))+'</option>').join('')+'</select></label>':'')+
+    '<div class="profile-grid"><section><h2>Les cinq dimensions</h2>'+P.dimensions.map(a=>{const v=r.scores[a[0]];return '<div class="profile-dim"><div class="score-head"><strong title="'+esc(a[2])+'">'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" role="img" aria-label="'+esc(a[1]+': '+scoreText(v))+'"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></div>'}).join('')+'</section><section class="profile-radar"><h2>Vue radar</h2>'+radar(r.scores)+'</section></div>'+
+    '<h2>Mes pistes de réflexion</h2><div class="profile-cards">'+P.dimensions.map(a=>'<article><strong>'+esc(a[1])+'</strong><p>'+esc(a[5])+'</p></article>').join('')+'</div>'+
+    '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2>'+notice+
+    field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'Facultatif',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'Facultatif',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'Facultatif',800)+
+    '<p class="quiet">Le responsable du programme peut lire ces réflexions pour t’accompagner. Ton défi en cours reste inchangé.</p><button type="submit" class="main">Enregistrer mes réflexions</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+btn('personalityForm','Refaire le questionnaire','link')+'</div>';
+  }
+
   function render(message=''){
     changed=false;
     host.hidden=false;
     host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie <span class="signature">| VRH</span></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>
       <button type="button" class="appointment" data-go="booking" aria-haspopup="dialog" aria-controls="booking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>Prendre rendez-vous</button>
       ${btn('logout','Déconnexion')}</div></div>
-      ${mode==='start'?startView():weekView()}`;
+      ${mode==='personality'?personalityView():mode==='personalityForm'?personalityForm():mode==='coachingConsent'?coachingConsentView():personalityBanner()+(mode==='start'?startView():weekView())}`;
     if(message) say(message);
   }
   function say(msg,error=false){
@@ -613,7 +707,9 @@ function defiPlan_(previous,today,duration) {
       const wasReviewed=!!data.weeks[weekIndex]?.review.next;
       data=next;scheduleDateCheck();
       let message='',move=false;
-      if(task==='start'||task==='read'){
+      if(task==='coachingConsent'){mode='coachingConsent';message=payload.granted?'Ton accord est enregistré.':'Ton accord est retiré.';move=true;}else if(task==='personality'||task==='personalityReview'){
+        if(task==='personality')profileIndex=0;mode='personality';message=task==='personality'?'Ton profil est enregistré.':'Tes réflexions sont enregistrées.';move=true;
+      }else if(task==='start'||task==='read'){
         openWeek(0);
         move=true;
         if(task==='start')message=elapsed(data.weeks[0])<0?'Défi programmé.':'Ton défi commence aujourd’hui.';
@@ -643,6 +739,7 @@ function defiPlan_(previous,today,duration) {
   }
   host.addEventListener('input',e=>{if(e.target.closest('form'))changed=true});
   host.addEventListener('change',e=>{
+    if(e.target.id==='personality-history'&&!saving){if(!allowChange()){e.target.value=String(profileIndex);return}profileIndex=Number(e.target.value);render();return}
     if(e.target.name==='duration'&&!saving){
       host.querySelector('#otv-preview').textContent=preview(planFor(e.target.value));
       return;
@@ -665,6 +762,11 @@ function defiPlan_(previous,today,duration) {
     if(!allowChange())return;
     if(go==='logout'){window.signOut();return}
     if(go==='refresh'){save('read',{});return}
+    if(go==='returnTracking'){openWeek(weekIndex);render();return}
+    if(go==='personality'){profileIndex=0;mode='personality';render();return}
+    if(go==='personalityForm'){mode='personalityForm';render();return}
+    if(go==='coachingConsent'){mode='coachingConsent';render();return}
+    if(go==='grantCoaching'||go==='revokeCoaching'){save('coachingConsent',{granted:go==='grantCoaching'});return}
     if(go==='start'&&(!w||!canStart(w)))return;
     if(go==='previous'){openWeek(1)}
     else if(b.dataset.day!==undefined){dayIndex=+b.dataset.day;mode='day'}
@@ -680,6 +782,8 @@ function defiPlan_(previous,today,duration) {
     if(saving)return;
     const task=e.target.dataset.task;
     const payload=Object.fromEntries(new FormData(e.target));
+    if(task==='personality'){const answers={};for(let n=1;n<=30;n++)answers[pid(n)]=Number(payload[pid(n)]);save(task,{version:P.version,answers,consent:payload.consent==='on'});return}
+    if(task==='personalityReview'){const r=profiles()[profileIndex];if(r)save(task,{...payload,version:P.version,id:r.id});return}
     if(task==='start'&&!payload.what.trim()){
       say('Précise le geste que tu souhaites essayer.',true);
       e.target.elements.namedItem('what').focus();return;
@@ -695,7 +799,7 @@ function defiPlan_(previous,today,duration) {
   let dateTimer;
   const cotonouDay=()=>new Date(Date.now()+3600000).toISOString().slice(0,10);
   window.checkTrackerDate=function(){
-    if(!data||saving||changed||document.hidden||weekIndex!==0||mode==='start'||data.today===cotonouDay())return false;
+    if(!data||saving||changed||document.hidden||weekIndex!==0||['start','personality','personalityForm','coachingConsent'].includes(mode)||data.today===cotonouDay())return false;
     save('read',{});
     return true;
   };
@@ -707,7 +811,7 @@ function defiPlan_(previous,today,duration) {
   }
   window.clearTracker=function(){
     window.clearTimeout?.(dateTimer);
-    sequence++;data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
+    sequence++;profileIndex=0;data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
     host.removeAttribute('aria-busy');
   };
   window.showTracker=function(state){
@@ -1122,6 +1226,59 @@ $('bookingConfirm').onclick=async()=>{
     if(dialog.open&&session===bookingSession)await loadBooking(e.message||'Ce rendez-vous n’a pas pu être confirmé. Vérifie les disponibilités.');
   }
 };
+
+let coachRequest=0;
+function clearCoach(){
+  coachRequest++;$('coachName').textContent='';$('coachStatus').textContent='';$('coachBody').replaceChildren();
+}
+$('coachClose').onclick=()=>$('coaching').close();
+$('coaching').onclose=()=>{if(!$('coaching').open)clearCoach()};
+async function openCoach(r){
+  if(!progress||role!=='admin'||r.status!=='active')return;
+  clearCoach();const request=coachRequest,dialog=$('coaching');
+  $('coachName').textContent=r.name?r.name+' · '+r.email:r.email;
+  $('coachStatus').textContent='Chargement du suivi…';
+  if(!dialog.open)dialog.showModal();
+  try{
+    const result=await rpc('coaching',{key:r.key});
+    if(!dialog.open||request!==coachRequest)return;
+    $('coachStatus').textContent='';
+    const target=$('coachBody'),P=window.personality3q;
+    const add=(node,label,value)=>{if(value){node.append(elem('p','',label+' : '+value))}};
+    target.append(elem('h3','','Bilans de personnalité'));
+    const profiles=result.personality||[];
+    if(!profiles.length)target.append(elem('p','','Aucun test enregistré.'));
+    profiles.forEach(r=>{
+      const section=elem('section','',''),details=elem('details','','');
+      section.append(elem('strong','',new Date(r.at).toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Africa/Porto-Novo'})));
+      if(r.version===P.version){
+        P.dimensions.forEach(a=>add(section,a[1],Number(r.scores[a[0]]).toLocaleString('fr-FR',{maximumFractionDigits:1})+' / 5'));
+        details.append(elem('summary','','Consulter les 30 réponses'));
+        P.order.forEach((n,j)=>add(details,(j+1)+'. '+P.questions[n-1],P.response[r.answers['q'+String(n).padStart(2,'0')]-1]));
+        section.append(details);
+      }else section.append(elem('p','','Version de questionnaire différente.'));
+      const f=r.reflection||{};add(section,'Ce qui me ressemble',f.similar);add(section,'Ce qui me surprend',f.surprise);add(section,'Aspect à développer',f.develop);
+      target.append(section);
+    });
+    target.append(elem('h3','','Défis et points d’étape'));
+    if(!result.fullAccess)target.append(elem('p','','Le participant n’a pas encore autorisé le suivi complet de ses objectifs et bilans. Ses journées et notes restent consultables dans la synthèse habituelle.'));
+    else if(!result.weeks.length)target.append(elem('p','','Aucun défi commencé.'));
+    const labels={done:'Fait',part:'En partie',miss:'Pas cette fois','':'Non renseigné'},next={keep:'Continuer',adjust:'Ajuster',new:'Changer de geste'};
+    result.weeks.forEach(w=>{
+      const section=elem('section','',''),details=elem('details','','');
+      section.append(elem('strong','',w.start+' · '+w.days.length+' jours'));
+      add(section,'Qui ?',w.who);add(section,'Quoi ?',w.what);add(section,'Pourquoi ?',w.why);add(section,'Quand ?',w.when);
+      details.append(elem('summary','','Voir les journées et notes'));
+      w.days.forEach((d,i)=>{
+        const date=new Date(Date.parse(w.start+'T00:00:00Z')+i*86400000).toISOString().slice(0,10);
+        add(details,date,date>result.today?'À venir':(labels[d.status]||'Non renseigné')+(d.note?' · '+d.note:''));
+      });section.append(details);
+      add(section,'Ce qui a changé',w.review.change);add(section,'Ce qui a aidé ou freiné',w.review.obstacle);add(section,'Suite choisie',next[w.review.next]);
+      target.append(section);
+    });
+  }catch(e){if(dialog.open&&request===coachRequest)$('coachStatus').textContent=e.message||'Lecture impossible.'}
+}
+
 let progress=null,journalRequest=0;
 function clearJournal(){
   journalRequest++;
@@ -1165,6 +1322,7 @@ async function journal(r,index){
   }
 }
 function clearProgress(){
+  if($('coaching').open)$('coaching').close();clearCoach();
   if($('journal').open)$('journal').close();
   clearJournal();
   progress=null;
@@ -1196,6 +1354,21 @@ $('progressToggle').onclick=()=>{
   busy(moreProgress,'Lecture du suivi…');
 };
 $('moreProgress').onclick=()=>busy(moreProgress,'Lecture du suivi…');
+function dailyGrid(info){
+  if(!Array.isArray(info.daily)||info.daily.length!==info.length)return null;
+  const options={done:['✓','Fait'],part:['◐','En partie'],miss:['×','Pas cette fois'],empty:['○','Non renseigné'],future:['·','À venir']};
+  const section=elem('div','day-status',''),grid=elem('div','day-grid','');
+  grid.setAttribute('role','group');grid.setAttribute('aria-label','Suivi quotidien du défi');
+  info.daily.forEach((status,i)=>{
+    const label=options[status]||options.empty;
+    const date=new Date(Date.parse(info.start+'T00:00:00Z')+i*86400000).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+    const cell=elem('span','day-cell '+(Object.hasOwn(options,status)?status:'empty'),'');
+    cell.setAttribute('aria-label',date+' : '+label[1]);cell.setAttribute('title',date+' : '+label[1]);
+    cell.append(elem('small','',date),elem('span','',label[0]));grid.append(cell);
+  });
+  section.append(grid,elem('div','day-legend','✓ Fait · ◐ En partie · × Pas cette fois · ○ Non renseigné · · À venir'));
+  return section;
+}
 function progressList(rows,target,term){
   const loaded=rows.filter(r=>progress.has(r.key));
   const n=loaded.length,total=rows.length;
@@ -1215,6 +1388,7 @@ function progressList(rows,target,term){
       const length=info.length||7;
       details.append(elem('small','',(info.scheduled?'Défi prévu le ':'Défi du ')+date+' · '+(length>=28?'1 mois':length+' jours')),elem('strong','',info.what),
         elem('span','state',info.scheduled?'À venir':d+(d===1?' jour renseigné':' jours renseignés')+' sur '+length+' · '+(info.reviewed?'Point d’étape réalisé':'Point d’étape à faire')));
+      const grid=dailyGrid(info);if(grid)details.append(grid);
     }
     box.append(id,details);
     if(!info.error&&!info.empty){
@@ -1222,6 +1396,7 @@ function progressList(rows,target,term){
       read.type='button';read.onclick=()=>journal(r,0);
       box.append(read);
     }
+    if(!info.error){const coach=elem('button','plain','Suivi complet');coach.type='button';coach.onclick=()=>openCoach(r);box.append(coach)}
     target.append(box);
   });
 }
