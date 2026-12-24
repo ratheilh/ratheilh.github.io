@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-ZSQSCjhGm3Z7DK5PoWCnLHLQH4beHY3fyRGqgECofY4=' 'sha256-pS5vdb8HguFUJbpomqtdVcQ1qyLde9SIeIFR6HKudaI='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-2u9g0KXMEzfyraCujaB8asEl6LPNzer3w84le2z1fxk=' 'sha256-+OvNvxm5H8nwzL2bk3WfjA5R6KtbO5EyAqWB+qxnWUo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -13,11 +13,13 @@
 #auth{max-width:1170px;margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
 #auth header,#office header,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #auth header{margin:0 0 24px}
-.wordmark .signature,#suivi .brand .signature{font:400 max(.75rem,.62em)/1 "DM Sans",Arial,sans-serif;color:#526f68;letter-spacing:.05em;vertical-align:.12em;white-space:nowrap}
-.wordmark{font:700 1.38rem Lora,Georgia,serif;color:#004d46;letter-spacing:-.04em}
+.otv-mark{margin-inline-start:.24em;vertical-align:-.12em}
+.wordmark{white-space:nowrap;font:700 1.38rem Lora,Georgia,serif;color:#004d46;letter-spacing:-.04em}
 #auth header a,#office a{font-size:.96rem;color:#004d46;text-underline-offset:4px}
 #activate .sharing-info{margin:1.2rem 0;padding:1rem;background:#edf5f0;border-radius:12px;font-size:.94rem}
 #activate .sharing-info p{margin:.5rem 0 0;text-align:justify;hyphens:auto;text-wrap:wrap}
+#auth #activate .sharing-choice,#suivi .sharing-choice{display:flex;align-items:flex-start;gap:10px;margin:1rem 0 0;cursor:pointer;font-weight:600;line-height:1.45}
+#auth #activate .sharing-choice input,#suivi .sharing-choice input{appearance:auto;flex:none;width:20px;height:20px;min-height:20px;padding:0;margin:2px 0 0;accent-color:#004d46}
 #activate button[type="submit"]{white-space:normal;text-wrap:balance;line-height:1.35}
 #auth article{background:#fff;border-radius:22px;display:grid;grid-template-columns:1.07fr 1fr;overflow:hidden;box-shadow:0 12px 60px #0e3c3010;border:1px solid #dbe6de}
 #auth aside{background:#faf6ef;display:flex;flex-direction:column;justify-content:flex-end}
@@ -98,7 +100,7 @@ dialog .line{margin-top:26px}
 </head><body>
 <p id="deviceAlert" role="status" hidden></p>
 <main id="auth">
-<header><span class="wordmark">Optimise ta vie <span class="signature">| VRH</span></span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
+<header><span class="wordmark">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></span><a href="/optimise-ta-vie/" rel="noopener noreferrer" target="_blank">Le programme</a></header>
 <article>
 <aside><img src="/optimise-ta-vie/lagune.webp" alt="Une femme au bord de la lagune, face au soleil couchant."></aside>
 <section>
@@ -125,12 +127,12 @@ dialog .line{margin-top:26px}
 <p>Choisis le prénom ou le pseudonyme à afficher dans ton espace.</p>
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
 <div class="sharing-info" id="sharingInfo">
-<strong>Qui peut voir mon suivi ?</strong>
-<p>En créant ton compte, tu partages ton suivi complet avec Vinasétan Ratheil Houndji, responsable du programme. Pour t’accompagner, il pourra consulter tes objectifs, tes motivations, tes habitudes, tes défis, tes journées, tes notes et tes bilans.</p>
-<p>Les autres participants n’y ont pas accès. Dans « Mon suivi personnalisé », tu peux revenir au suivi de base, qui partage uniquement le geste choisi, la progression du défi et les notes du jour.</p>
-<p>Le test de personnalité est facultatif. Si tu l’enregistres, le responsable pourra aussi lire tes 30 réponses, tes résultats et les réflexions que tu enregistres, quel que soit ton mode de suivi.</p>
+<strong>Mon accompagnement personnalisé</strong>
+<p>Dans le strict cadre de mon accompagnement, Vinasétan Ratheil Houndji, responsable du programme, peut consulter mes objectifs, motivations, habitudes, défis, journées, notes et bilans. Si je fais le test de personnalité, il peut aussi lire mes réponses, mon profil et mes réflexions enregistrées.</p>
+<p>Je peux retirer mon accord dans « Mon suivi personnalisé ». Le suivi s’arrête. Mes journées, notes et profils partagés restent consultables jusqu’à leur suppression, que je peux demander au responsable.</p>
 </div>
-<button type="submit" aria-describedby="sharingInfo">Créer mon compte et partager mon suivi complet</button>
+<label class="sharing-choice"><input id="acceptSharing" type="checkbox" autocomplete="off" aria-describedby="sharingInfo" required>J’accepte ce partage pour participer au programme.</label>
+<button type="submit">Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
 <form id="resuming" hidden><h1>Mon espace</h1></form>
@@ -140,7 +142,7 @@ dialog .line{margin-top:26px}
 </article>
 </main>
 <main id="office" hidden>
-<header><span class="wordmark">Optimise ta vie <span class="signature">| VRH</span></span><button class="exit plain">Déconnexion</button></header>
+<header><span class="wordmark">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></span><button class="exit plain">Déconnexion</button></header>
 <p class="label">Administration</p><h1>Les candidatures</h1>
 <p>Consulte les réponses complètes dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>, puis choisis ici qui inviter. Seules les personnes que tu invites reçoivent la brochure et les instructions pour créer leur compte.</p>
 <p id="syncState" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -165,7 +167,7 @@ dialog .line{margin-top:26px}
 <summary>Ajouter des candidatures manuellement</summary>
 <p class="note">L’import ne déclenche aucune invitation. Dans le fichier CSV de Google Forms, seuls les noms, les adresses e-mail et les dates de réponse sont conservés.</p>
 <form id="csvPeople"><label>Réponses Google Forms (.csv)<input type="file" accept=".csv,.tsv,text/csv" required></label><button>Vérifier le fichier</button></form>
-<form id="singlePerson" autocomplete="off"><label>Nom complet (facultatif)<input maxlength="120"></label><label>Adresse e-mail<input type="email" maxlength="254" required></label><button class="plain">Ajouter une candidature</button></form>
+<form id="singlePerson" autocomplete="off"><label>Nom complet<input maxlength="120"></label><label>Adresse e-mail<input type="email" maxlength="254" required></label><button class="plain">Ajouter une candidature</button></form>
 <output role="status"></output>
 </details>
 <script>
@@ -348,6 +350,14 @@ dialog .line{margin-top:26px}
 #suivi .sub [aria-pressed=true]:hover{background:#003c36}
 #suivi .head .appointment{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e7f3ed;border-color:#c3ded4}
 #suivi .head .appointment:hover{background:#d7ebe2;border-color:#004d46}
+#suivi .next-visit{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;border:1px solid #c8ddd4;background:#fff;border-radius:16px;padding:16px 20px;margin:0 0 18px;overflow-wrap:anywhere}
+#suivi .next-visit .visit-body{min-width:0;flex:1 1 270px}
+#suivi .next-visit h2{font-size:1.17rem;margin:4px 0}
+#suivi .next-visit .visit-state{color:var(--pin);font-size:.85rem;font-weight:700}
+#suivi .next-visit .visit-state::before{content:"";display:inline-block;width:9px;height:5px;border-left:2px solid #2b8058;border-bottom:2px solid #2b8058;transform:rotate(-45deg);margin:0 9px 3px 1px}
+#suivi .next-visit a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:10px 15px;background:var(--pin);font-weight:700;text-decoration:none;color:white}
+#suivi .next-visit a:hover{background:#003c36}
+@media(max-width:480px){#suivi .next-visit{padding:15px}#suivi .next-visit a{width:100%}}
 #booking{width:min(96%,580px);max-width:none;max-height:92svh;overscroll-behavior:contain;padding:clamp(15px,4vw,28px)}
 #booking .line{margin:0 0 12px;flex-wrap:nowrap;gap:8px}
 #booking h2{font-size:clamp(1.2rem,4.9vw,1.6rem);margin:0}
@@ -415,7 +425,7 @@ dialog .line{margin-top:26px}
 #suivi .person-question legend{font-weight:600;margin-bottom:8px;padding:0}
 #suivi .person-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 #suivi .person-options .choice{min-height:44px}
-#suivi .person-info{padding:1rem;border-radius:12px;background:#edf5f0;text-align:justify;hyphens:auto}
+#suivi .sharing-summary p{margin:.6em 0 0;text-align:justify;hyphens:auto}
 #suivi button[name="shareProfile"]{white-space:normal;text-wrap:balance}
 #suivi .profile-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
 #suivi .profile-dim{margin:14px 0 20px}
@@ -536,11 +546,6 @@ function defiPlan_(previous,today,duration) {
     `<fieldset><legend>${legend}</legend><div class="options">${Object.entries(list).map(([key,label]) =>
       `<label class="choice"><input type="radio" name="${name}" value="${key}" ${key===selected?'checked':''} required>${label}</label>`
     ).join('')}</div></fieldset>`;
-  function trackingNotice(){
-    return data.coachingConsent?.granted===true
-      ? 'Vinasétan Ratheil Houndji peut consulter tes objectifs, tes motivations, tes habitudes et tes bilans pour t’accompagner.'
-      : 'Tes objectifs personnels, tes motivations et tes bilans ne sont pas partagés. Tu peux gérer leur partage dans « Mon suivi personnalisé ».';
-  }
   function startView(){
     const last=data.weeks[0], prior=last && last.review.next!=='new'?last:{};
     const plan=planFor('7'), tomorrow=plan.start>data.today;
@@ -563,7 +568,7 @@ function defiPlan_(previous,today,duration) {
         ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex : Une personne plus présente pour ses proches')}
         ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex : Appeler un proche pendant dix minutes',240,true)}
         ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex : Garder le contact malgré des journées chargées')}
-        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}<p class="quiet">${trackingNotice()}</p>
+        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}
         <div class="row"><button type="submit" class="main">${tomorrow?'Programmer pour demain':'Commencer mon défi'}</button>${last?btn('back','Revenir au point d’étape','link'):''}</div>
       </form></div>`;
   }
@@ -572,8 +577,7 @@ function defiPlan_(previous,today,duration) {
     return `<form data-task="day" class="stack">
       <h2>${dayIndex===n?'Aujourd’hui, ':''}${esc(selected)}</h2>
       ${choices('status','Ai-je fait le geste prévu ?',states,d.status)}
-      ${field('note','Ma note du jour <small>(facultatif)</small>',d.note,'Qu’est-ce qui m’a aidé ou gêné ?',500)}
-      <p class="quiet">Le responsable du programme peut voir ton statut du jour et lire cette note pour t’accompagner. Tu peux laisser ce champ vide.</p>
+      ${field('note','Ma note du jour',d.note,'Qu’est-ce qui m’a aidé ou gêné ?',500)}
       <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
       ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
       ${notice}
@@ -588,7 +592,7 @@ function defiPlan_(previous,today,duration) {
       <p class="quiet">${weekIndex?'Tu peux relire ou compléter ce point d’étape.':'Prends un instant pour réfléchir aux '+w.days.length+' jours de ton défi.'} Seul le choix pour la suite est obligatoire.</p>
       ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Ex : Je me sens plus proche de ma famille.',800)}
       ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Ex : Le rappel après le dîner m’a aidé.',800)}
-      ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}<p class="quiet">${trackingNotice()}</p>
+      ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}
       <button type="submit" class="${r.next?'':'main'}">${r.next?'Mettre à jour mon point d’étape':'Enregistrer mon point d’étape'}</button>
       ${notice}
       ${!weekIndex&&!r.next?'<p class="quiet">Tu pourras ensuite choisir un défi de 7 jours, de 14 jours ou d’un mois.</p>':''}
@@ -653,27 +657,50 @@ function defiPlan_(previous,today,duration) {
   let profileIndex=0;
   function personalityBanner(){
     const r=profiles()[0];
-    return '<div class="person-card"><strong><span>Qui ?</span> Mieux me connaître</strong><p>'+ (r?'Mon profil et mes pistes de réflexion.':'Un questionnaire facultatif pour mieux comprendre mes tendances, sans jugement.')+'</p>'+btn('personality',r?'Voir mon profil':'Découvrir mon profil')+' '+btn('coachingConsent','Mon suivi personnalisé','link')+'</div>';
+    return '<div class="person-card"><strong><span>Qui ?</span> Mieux me connaître</strong><p>'+ (r?'Mon profil et mes pistes de réflexion.':'Un questionnaire pour mieux comprendre mes tendances, sans jugement.')+'</p>'+btn('personality',r?'Voir mon profil':'Découvrir mon profil')+' '+btn('coachingConsent','Mon suivi personnalisé','link')+'</div>';
   }
+  // Le rappel local n’accorde aucun accès. Le serveur reste la source du mode actif.
+  let sharingReminder=false,reminderKey='';
+  function dismissReminder(){
+    sharingReminder=false;
+    if(reminderKey)try{localStorage.setItem(reminderKey,'1')}catch(_){}
+  }
+  const sharingInfo=()=>'<div class="sharing-summary">'+document.getElementById('sharingInfo').innerHTML+'</div>';
+  const participating=()=>data?.coachingConsent?.granted===true;
   function coachingConsentView(){
-    const granted=data.coachingConsent?.granted===true;
-    return '<div class="panel stack"><h1>Mon suivi personnalisé</h1>'+notice+
-      '<p><strong>'+(granted?'Tu partages ton suivi complet.':'Tu utilises le suivi de base.')+'</strong></p>'+
-      '<p>Vinasétan Ratheil Houndji, responsable du programme, peut voir ton geste, la durée de tes défis, tes journées, tes notes et si tu as fait ton point d’étape.</p>'+
-      '<p>Le suivi complet lui donne aussi accès à tes objectifs, tes motivations, tes habitudes et tes bilans, y compris ceux déjà enregistrés. Tu peux changer de mode à tout moment sans perdre tes données.</p>'+
-      '<p>Quel que soit le mode choisi, le responsable peut consulter les réponses, le profil et les réflexions que tu as partagés en enregistrant le test facultatif. Pour rectifier ou effacer des informations, contacte le responsable du programme.</p>'+
-      btn(granted?'revokeCoaching':'grantCoaching',granted?'Revenir au suivi de base':'Partager mon suivi complet','main')+btn('returnTracking','Revenir à mes défis','link')+'</div>';
+    const active=participating();
+    const info='<details><summary>Que devient mon suivi si je me retire ?</summary><p>Le retrait interrompt ta participation et retire l’accès à tes objectifs et à tes bilans. Les journées, les notes, la progression des défis et les profils déjà partagés restent consultables. Contacte le responsable pour demander leur rectification ou leur suppression.</p></details>';
+    const panel='<div class="panel stack"><h1>Mon suivi personnalisé</h1>'+notice;
+    if(active)return panel+'<p>Le suivi personnalisé est actif.</p>'+sharingInfo()+info+
+      btn('revokeCoaching','Retirer mon accord et arrêter le suivi','main')+btn('returnTracking','Revenir à mes défis','link')+'</div>';
+    if(!sharingReminder&&mode!=='coachingConsent')return panel+
+      '<p>Le suivi personnalisé est inactif. Tu peux gérer ton accord et consulter tes informations sans reprendre le programme.</p>'+info+
+      btn('coachingConsent','Gérer mon accord','link')+btn('myRecords','Consulter mes informations','link')+'</div>';
+    return panel+'<p>Pour participer, ton accord doit aussi couvrir les informations déjà enregistrées. Sans ton accord, le suivi personnalisé reste inactif.</p>'+
+      sharingInfo()+'<form data-task="join" class="stack"><label class="sharing-choice"><input type="checkbox" name="accept" required autocomplete="off">J’accepte ce partage pour participer au programme.</label>'+
+      '<button type="submit" class="main">Activer mon suivi personnalisé</button></form>'+
+      btn('declineSharing',sharingReminder?'Ne pas participer':'Revenir à mon compte','link')+btn('myRecords','Consulter mes informations','link')+info+'</div>';
+  }
+  function myRecords(){
+    const item=(label,value)=>value?'<p><strong>'+esc(label)+'</strong> '+esc(String(value))+'</p>':'';
+    return '<div class="panel stack"><h1>Mes informations</h1>'+notice+item('Mon compte',data.email)+item('Mon nom',data.name)+
+      data.weeks.map(w=>'<details><summary>'+esc(range(w))+'</summary>'+item('Qui ?',w.who)+item('Quoi ?',w.what)+item('Pourquoi ?',w.why)+item('Quand ?',w.when)+
+        w.days.map((d,i)=>item(full(w,i),[states[d.status],d.note].filter(Boolean).join(' '))).join('')+
+        item('Changements',w.review?.change)+item('Ce qui m’a aidé ou freiné',w.review?.obstacle)+item('Suite',decisions[w.review?.next])+'</details>').join('')+
+      profiles().map(r=>'<details><summary>Mon profil du '+esc(pdate(r))+'</summary>'+
+        P.dimensions.map(a=>item(a[1],r.scores?.[a[0]])).join('')+P.order.map(n=>item(P.questions[n-1],P.response[r.answers?.[pid(n)]-1])).join('')+
+        item('Ce qui me ressemble',r.reflection?.similar)+item('Ce qui me surprend',r.reflection?.surprise)+item('Mes pistes',r.reflection?.develop)+'</details>').join('')+
+      '<p>Pour faire rectifier ou supprimer tes données, contacte le responsable du programme.</p>'+btn('returnTracking','Revenir à mon compte','link')+'</div>';
   }
   function personalityForm(){
     return '<div class="panel stack"><div class="row"><h1>Mon profil de personnalité</h1>'+btn('returnTracking','Revenir à mes défis','link')+'</div><p>Décris ton comportement habituel, et non la personne que tu aimerais être. Les 30 affirmations sont inspirées de l’inventaire IPIP Big Five ; cette adaptation sert à la réflexion personnelle, pas à un diagnostic.</p><form data-task="personality" class="stack">'+notice+
       '<ol class="quiet person-scale">'+P.response.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol>'+
       P.order.map((n,j)=>'<fieldset class="person-question"><legend>'+(j+1)+'. '+esc(P.questions[n-1])+'</legend><div class="options person-options">'+P.response.map((r,i)=>'<label class="choice"><input type="radio" name="'+pid(n)+'" value="'+(i+1)+'" aria-label="'+esc(r)+'" required>'+(i+1)+'</label>').join('')+'</div></fieldset>').join('')+
-      '<p class="person-info" id="profileInfo">En enregistrant ton profil, tu partages tes 30 réponses et tes résultats avec Vinasétan Ratheil Houndji pour ton accompagnement. Le questionnaire est facultatif. Tu peux le quitter sans rien transmettre et contacter le responsable pour faire rectifier ou effacer tes données.</p>'+
-      '<button type="submit" class="main" name="shareProfile" value="yes" aria-describedby="profileInfo">Enregistrer et partager mon profil et mes réponses</button>'+btn('returnTracking','Quitter sans enregistrer','link')+'</form></div>';
+      '<button type="submit" class="main" name="shareProfile" value="yes">Enregistrer et partager mon profil et mes réponses</button>'+btn('returnTracking','Quitter sans enregistrer','link')+'</form></div>';
   }
   function personalityView(){
     const list=profiles(), r=list[profileIndex]||list[0];
-    if(!r)return '<div class="panel stack"><h1>Découvrir ma personnalité</h1><p>Ce questionnaire facultatif éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p><p>Si tu enregistres ton profil, Vinasétan Ratheil Houndji pourra consulter tes 30 réponses, tes résultats et les réflexions que tu choisiras de partager.</p>'+btn('personalityForm','Commencer le questionnaire','main')+btn('returnTracking','Revenir à mes défis','link')+'</div>';
+    if(!r)return '<div class="panel stack"><h1>Découvrir mon profil</h1><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+btn('personalityForm','Commencer le questionnaire','main')+btn('returnTracking','Revenir à mes défis','link')+'</div>';
     const values=P.dimensions.every(a=>Number.isFinite(r.scores[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
     if(!values)return '<div class="panel"><h2>Profil indisponible</h2>'+btn('returnTracking','Revenir à mes défis','link')+'</div>';
     const d=r.reflection||{};
@@ -682,17 +709,20 @@ function defiPlan_(previous,today,duration) {
     '<div class="profile-grid"><section><h2>Les cinq dimensions</h2>'+P.dimensions.map(a=>{const v=r.scores[a[0]];return '<div class="profile-dim"><div class="score-head"><strong title="'+esc(a[2])+'">'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" role="img" aria-label="'+esc(a[1]+': '+scoreText(v))+'"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></div>'}).join('')+'</section><section class="profile-radar"><h2>Vue radar</h2>'+P.radar(r.scores)+'</section></div>'+
     '<h2>Mes pistes de réflexion</h2><div class="profile-cards">'+P.dimensions.map(a=>'<article><strong>'+esc(a[1])+'</strong><p>'+esc(a[5])+'</p></article>').join('')+'</div>'+
     '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2>'+notice+
-    field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'Facultatif',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'Facultatif',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'Facultatif',800)+
-    '<p class="quiet">Le responsable du programme peut lire ces réflexions pour t’accompagner. Ton défi en cours reste inchangé.</p><button type="submit" class="main">Enregistrer et partager mes réflexions</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+btn('personalityForm','Refaire le questionnaire','link')+'</div>';
+    field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'',800)+
+    '<button type="submit" class="main">Enregistrer et partager mes réflexions</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+btn('personalityForm','Refaire le questionnaire','link')+'</div>';
   }
 
   function render(message=''){
     changed=false;
     host.hidden=false;
-    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie <span class="signature">| VRH</span></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>
-      <button type="button" class="appointment" data-go="booking" aria-haspopup="dialog" aria-controls="booking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>Prendre rendez-vous</button>
+    host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>
+      <button type="button" class="appointment" data-go="booking" aria-haspopup="dialog" aria-controls="booking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span>Prendre rendez-vous</span></button>
       ${btn('logout','Déconnexion')}</div></div>
-      ${mode==='personality'?personalityView():mode==='personalityForm'?personalityForm():mode==='coachingConsent'?coachingConsentView():personalityBanner()+(mode==='start'?startView():weekView())}`;
+      <section id="nextVisit" class="next-visit" aria-label="Rendez-vous" aria-live="polite" hidden></section>
+      ${!participating()?(mode==='myRecords'?myRecords():coachingConsentView()):mode==='personality'?personalityView():mode==='personalityForm'?personalityForm():mode==='coachingConsent'?coachingConsentView():personalityBanner()+(mode==='start'?startView():weekView())}`;
+    if(!participating())host.querySelector('.appointment').remove();
+    host.dispatchEvent(new Event("tracker-rendered"));
     if(message) say(message);
   }
   function say(msg,error=false){
@@ -730,7 +760,16 @@ function defiPlan_(previous,today,duration) {
       const wasReviewed=!!data.weeks[weekIndex]?.review.next;
       data=next;scheduleDateCheck();
       let message='',move=false;
-      if(task==='coachingConsent'){mode='coachingConsent';message=data.coachingConsent?.granted===true?'Ton suivi complet est partagé.':'Le suivi de base est actif.';move=true;}else if(task==='personality'||task==='personalityReview'){
+      if(task==='coachingConsent'){
+        const declined=sharingReminder&&!payload.granted;
+        mode='coachingConsent';
+        if(data.coachingConsent?.granted===payload.granted){
+          dismissReminder();
+          openWeek(0);
+          message=payload.granted?'Ton suivi personnalisé est actif.':declined?'Ton choix est enregistré. Le suivi personnalisé reste inactif.':'Ton accord est retiré. Le suivi personnalisé est arrêté.';
+        }else message='Le changement de suivi n’a pas été confirmé. Vérifie le mode affiché.';
+        move=true;
+      }else if(task==='personality'||task==='personalityReview'){
         if(task==='personality')profileIndex=0;mode='personality';message=task==='personality'?'Ton profil est enregistré.':'Tes réflexions sont enregistrées.';move=true;
       }else if(task==='start'||task==='read'){
         openWeek(0);
@@ -777,6 +816,12 @@ function defiPlan_(previous,today,duration) {
     if(!b||b.disabled||saving)return;
     const go=b.dataset.go, w=data.weeks[weekIndex];
     if(go==='booking'){window.openBooking();return}
+    if(go==='declineSharing'){
+      if(sharingReminder)save('coachingConsent',{granted:false});
+      else {openWeek(0);render()}
+      return;
+    }
+    if(go==='myRecords'){mode='myRecords';render();return}
     if(go==='erase'){
       if(window.confirm('Effacer le statut et la note de cette journée ?'))save('day',{start:w.start,index:dayIndex,status:'',note:''});
       return;
@@ -789,7 +834,7 @@ function defiPlan_(previous,today,duration) {
     if(go==='personality'){profileIndex=0;mode='personality';render();return}
     if(go==='personalityForm'){mode='personalityForm';render();return}
     if(go==='coachingConsent'){mode='coachingConsent';render();return}
-    if(go==='grantCoaching'||go==='revokeCoaching'){save('coachingConsent',{granted:go==='grantCoaching'});return}
+    if(go==='revokeCoaching'&&participating()){save('coachingConsent',{granted:false});return}
     if(go==='start'&&(!w||!canStart(w)))return;
     if(go==='previous'){openWeek(1)}
     else if(b.dataset.day!==undefined){dayIndex=+b.dataset.day;mode='day'}
@@ -805,6 +850,11 @@ function defiPlan_(previous,today,duration) {
     if(saving)return;
     const task=e.target.dataset.task;
     const payload=Object.fromEntries(new FormData(e.target));
+    if(task==='join'){
+      if(!participating()&&payload.accept==='on')save('coachingConsent',{granted:true});
+      return;
+    }
+    if(!participating())return;
     if(task==='personality'){
       const share=e.submitter?.name==='shareProfile' && e.submitter.value==='yes';
       if(!share)return;
@@ -828,7 +878,7 @@ function defiPlan_(previous,today,duration) {
   let dateTimer;
   const cotonouDay=()=>new Date(Date.now()+3600000).toISOString().slice(0,10);
   window.checkTrackerDate=function(){
-    if(!data||saving||changed||document.hidden||weekIndex!==0||['start','personality','personalityForm','coachingConsent'].includes(mode)||data.today===cotonouDay())return false;
+    if(!participating()||saving||changed||document.hidden||weekIndex!==0||['start','personality','personalityForm','coachingConsent'].includes(mode)||data.today===cotonouDay())return false;
     save('read',{});
     return true;
   };
@@ -840,11 +890,12 @@ function defiPlan_(previous,today,duration) {
   }
   window.clearTracker=function(){
     window.clearTimeout?.(dateTimer);
-    sequence++;profileIndex=0;data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
+    sequence++;profileIndex=0;sharingReminder=false;reminderKey='';data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
     host.removeAttribute('aria-busy');
   };
-  window.showTracker=function(state,noticeText){
-    window.clearTracker();data=state;openWeek(0);render(noticeText);scheduleDateCheck();
+  window.showTracker=function(state,noticeText,key,review){
+    window.clearTracker();data=state;reminderKey=key;sharingReminder=review;
+    openWeek(0);render(noticeText);scheduleDateCheck();
   };
 })();
 </script>
@@ -867,6 +918,7 @@ function reset(){
   clearTimeout(syncTimer);syncJob=null;$('syncState').textContent='';
   if($('booking').open)$('booking').close();
   clearBooking();
+  resetVisit();
   clearProgress();
   generation++;device=null;renewal=null;deadline=0;$('deviceAlert').hidden=true;
   $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
@@ -1094,6 +1146,7 @@ function wake(){
     if(!$('request').hidden&&!$('address').value)restore();
     return;
   }
+  if(role==='participant'&&Date.now()<deadline&&!$('booking').open)refreshVisit();
   if(Date.now()>=deadline)checkTime();
   else if(role==='participant'&&window.checkTrackerDate?.())return;
   else if(canSync()&&Date.now()-lastList>=60000)pollList();
@@ -1114,19 +1167,32 @@ async function requestCode(){
 onSubmit('request',requestCode,'Demande en cours…');
 $('resend').onclick=()=>busy(requestCode,'Demande en cours…');
 $('back').onclick=()=>auth('request');
-function show(state,noticeText){
-  rev=state.rev;$('auth').hidden=true;$('office').hidden=true;window.showTracker(state,noticeText);
+async function show(state,noticeText,created=false){
+  const g=generation;
+  const consent=state.coachingConsent;
+  let key='',review=!created&&consent?.granted!==true&&!(consent?.granted===false&&(consent.at||consent.revokedAt));
+  // Mémoriser seulement la lecture de la notice sur cet appareil, jamais la portée de l’accord.
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',utf8('otv-notice-v1:'+email));
+    if(g!==generation)return;
+    key='otv-notice-v1:'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+    if(review)review=localStorage.getItem(key)!=='1';
+  }catch(_){}
+  if(g!==generation)return;
+  rev=state.rev;$('auth').hidden=true;$('office').hidden=true;window.showTracker(state,noticeText,key,review);
+  refreshVisit();
 }
 async function open(){
   if(role==='admin'){await refresh();return}
   if(role==='activation'){auth('activate');return}
-  show(await rpc('read'));
+  await show(await rpc('read'));
 }
 onSubmit('verify',enterCode,'Vérification en cours…');
 onSubmit('retry',open,'Ouverture de ton espace…');
 onSubmit('activate',async()=>{
   const name=$('nickname').value.trim();if(!name)throw new Error('Indique ton prénom ou un pseudonyme.');
   if(role!=='activation')return open();
+  if(!$('acceptSharing').checked)throw Error('Ton accord est nécessaire pour participer au programme.');
   const g=generation;
   let state=await rpc('activate',{name});
   if(g!==generation)return;
@@ -1143,7 +1209,8 @@ onSubmit('activate',async()=>{
     }
   }
   if(g!==generation)return;
-  show(state,state.coachingConsent?.granted===true?'Ton compte est créé. Le suivi complet est actif.':'Ton compte est créé avec le suivi de base. Pour partager ton suivi complet, ouvre « Mon suivi personnalisé ».');
+  const full=state.coachingConsent?.granted===true;
+  await show(state,full?'Ton compte est créé.':'Ton compte est créé. Le partage n’a pas été confirmé. Vérifie ton choix avant de participer.',full);
 },'Création du compte…');
 window.saveTracking=async(action,data)=>{
   const state=await rpc(action,{...data,rev});rev=state.rev;return state;
@@ -1168,6 +1235,66 @@ const bookingDate=(start,opts)=>new Date(start).toLocaleDateString('fr-FR',{...o
 const bookingTime=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Porto-Novo'});
 const bookingRange=start=>bookingTime(start)+' – '+bookingTime(Date.parse(start)+45*60000);
 const bookingMode=()=>$('bookingOnline').checked?'online':$('bookingOnsite').checked?'onsite':'';
+// Seules les réponses de réservation du compte connecté alimentent la carte.
+let visit=null,visitTimer,visitRequest=0,bookingPending=false;
+const meetURL=url=>typeof url==='string'&&/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(url)?url:'';
+function confirmedVisit(record,place){
+  if(!record||typeof record.start!=='string'||!['online','onsite'].includes(record.mode))return null;
+  if(record.cancelled||record.canceled||record.confirmed===false||record.active===false||
+    (record.status!=null&&String(record.status).toLowerCase()!=='confirmed'))return null;
+  const start=Date.parse(record.start),end=record.end?Date.parse(record.end):start+45*60000;
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end<=Date.now())return null;
+  const location=[record.place,record.location,place].find(s=>typeof s==='string'&&s.trim());
+  return {start,end,mode:record.mode,place:location?.trim().replace(/^Lieu à convenir après la réservation\.?$/i,'Lieu à convenir')||'',meet:meetURL(record.meet)};
+}
+function paintVisit(){
+  clearTimeout(visitTimer);
+  const box=$('nextVisit'),label=$('suivi').querySelector('.appointment span');
+  if(!box)return;
+  box.replaceChildren();box.hidden=true;
+  if(label)label.textContent='Prendre rendez-vous';
+  const now=Date.now();
+  if(!visit||visit.end<=now||role!=='participant'){visit=null;return}
+  if(label)label.textContent='Mon rendez-vous';
+  const {start,end,mode,place,meet}=visit,ongoing=start<=now;
+  const details=elem('div','visit-body','');
+  const fmt=(time,opts)=>new Date(time).toLocaleString('fr-FR',opts);
+  const clock=time=>fmt(time,{hour:'2-digit',minute:'2-digit'});
+  const longDay={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+  const day=fmt(start,longDay),local=clock(start)+' – '+clock(end);
+  const sameTime=clock(start)===bookingTime(start)&&fmt(start,longDay)===bookingDate(start,longDay);
+  details.append(elem('p','visit-state',ongoing?'Rendez-vous en cours':'Prochain rendez-vous confirmé'),
+    elem('h2','',day.charAt(0).toUpperCase()+day.slice(1)),
+    elem('p','',local+(sameTime?' (heure de Cotonou)':' (heure locale)')));
+  if(!sameTime)details.append(elem('p','quiet','À Cotonou, le '+bookingDate(start,{day:'numeric',month:'long'})+' de '+bookingTime(start)+' à '+bookingTime(end)));
+  details.append(elem('p','quiet',mode==='online'?'En ligne sur Google Meet':'En présentiel'));
+  if(mode==='onsite'&&place)details.append(elem('p','quiet',place));
+  box.append(details);
+  if(mode==='online'&&meet){
+    const link=elem('a','','Rejoindre sur Google Meet');
+    link.href=meet;link.target='_blank';link.rel='noopener noreferrer';box.append(link);
+  }
+  box.hidden=false;
+  visitTimer=setTimeout(paintVisit,Math.min((ongoing?end:start)-now+100,2147483647));
+}
+function resetVisit(){
+  visitRequest++;bookingPending=false;clearTimeout(visitTimer);visit=null;
+  paintVisit();
+}
+$('suivi').addEventListener('tracker-rendered',paintVisit);
+async function refreshVisit(){
+  if(!token||role!=='participant'||bookingPending||$('booking').open)return;
+  const request=++visitRequest;
+  try{
+    const {booking,place}=await rpc('slots');
+    if(request!==visitRequest)return;
+    visit=confirmedVisit(booking,place);
+  }catch(_){
+    if(request!==visitRequest)return;
+    visit=null;
+  }
+  paintVisit();
+}
 function bookingText(start,mode){
   const day=bookingDate(start,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const where=mode==='online'?'En ligne sur Google Meet':mode==='onsite'?'En présentiel\n'+$('bookingPlace').textContent:'';
@@ -1205,12 +1332,13 @@ function bookingPage(index){
   }
 }
 function showBooked(result,confirmed){
+  if(visit?.place)$('bookingPlace').textContent=visit.place;
   $('bookingPicker').hidden=$('bookingRetry').hidden=true;
   $('bookingTitle').textContent=confirmed?'Rendez-vous confirmé':'Ton prochain rendez-vous';
   $('bookingStatus').className='summary';
   $('bookingStatus').textContent=bookingText(result.start,result.mode);
   if(result.mode==='online'){
-    if(typeof result.meet==='string' && /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(result.meet)){
+    if(meetURL(result.meet)){
       $('bookingMeet').href=result.meet;$('bookingMeet').hidden=false;
     }else $('bookingStatus').textContent+='\nRetrouve le lien Meet dans ton invitation Google Agenda.';
   }
@@ -1219,15 +1347,17 @@ function showBooked(result,confirmed){
 async function loadBooking(alert=''){
   const dialog=$('booking');
   clearBooking();
-  const session=bookingSession;
+  const session=bookingSession,request=++visitRequest;
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   $('bookingStatus').textContent='Vérification des disponibilités dans Google Agenda…';
   try{
-    const {slots,place,booking}=await rpc('slots');
+    const {slots=[],place,booking}=await rpc('slots');
+    if(request!==visitRequest)return;
+    visit=confirmedVisit(booking,place);paintVisit();
     if(!dialog.open||session!==bookingSession)return;
     $('bookingPlace').textContent=place||'Lieu à convenir';
-    if(booking){showBooked(booking,false);return}
+    if(visit){showBooked(booking,false);return}
     const weeks=new Map();
     for(const slot of slots){
       const day=slot.start.slice(0,10);
@@ -1247,12 +1377,14 @@ async function loadBooking(alert=''){
     if(alert)$('bookingStatus').className='feedback failure';
     bookingPage(0);$('bookingPicker').hidden=false;
   }catch(e){
+    if(request!==visitRequest)return;
+    visit=null;paintVisit();
     if(!dialog.open||session!==bookingSession)return;
     $('bookingStatus').textContent=e.message||'Impossible de charger le calendrier. Réessaie dans un instant.';
     $('bookingRetry').hidden=false;
   }
 }
-window.openBooking=()=>{if(token&&role==='participant'&&!$('booking').open)return loadBooking()};
+window.openBooking=()=>{if(token&&role==='participant'&&$('suivi').querySelector('.appointment')&&!bookingPending&&!$('booking').open)return loadBooking()};
 $('bookingClose').onclick=()=>$('booking').close();
 $('booking').onclose=()=>{if(!$('booking').open)clearBooking()};
 $('bookingPrev').onclick=()=>bookingPage(bookingIndex-1);
@@ -1261,15 +1393,24 @@ $('bookingRetry').onclick=()=>loadBooking();
 $('bookingOnline').onchange=$('bookingOnsite').onchange=reviewBooking;
 $('bookingConfirm').onclick=async()=>{
   const mode=bookingMode(),start=chosenSlot,session=bookingSession,dialog=$('booking');
-  if(bookingBusy||!dialog.open||!start||!mode||role!=='participant')return;
-  bookingBusy=true;$('bookingConfirm').disabled=true;$('bookingPicker').hidden=true;
+  if(bookingBusy||!dialog.open||!start||!mode||role!=='participant'||!$('suivi').querySelector('.appointment'))return;
+  const request=++visitRequest,place=$('bookingPlace').textContent;
+  bookingPending=true;bookingBusy=true;$('bookingConfirm').disabled=true;$('bookingPicker').hidden=true;
   $('bookingStatus').className='';$('bookingStatus').textContent='Confirmation du rendez-vous en cours…';
   dialog.scrollTop=0;
   try{
     const result=await rpc('book',{start,mode});
+    if(request!==visitRequest)return;
+    visit=confirmedVisit(result,place);paintVisit();
+    if(!visit)throw Error('Confirmation non reçue. Vérifie les disponibilités.');
     if(dialog.open&&session===bookingSession)showBooked(result,true);
   }catch(e){
+    if(request!==visitRequest)return;
+    bookingPending=false;
     if(dialog.open&&session===bookingSession)await loadBooking(e.message||'Ce rendez-vous n’a pas pu être confirmé. Vérifie les disponibilités.');
+    else refreshVisit();
+  }finally{
+    if(request===visitRequest)bookingPending=false;
   }
 };
 
@@ -1318,7 +1459,7 @@ async function openCoach(r){
       target.append(section);
     });
     target.append(elem('h3','','Défis et points d’étape'));
-    if(!result.fullAccess)target.append(elem('p','','Le suivi de base est actif. Tu peux consulter les journées et les notes dans la synthèse. Les objectifs et les bilans ne sont pas partagés.'));
+    if(!result.fullAccess)target.append(elem('p','','Le suivi personnalisé est inactif. Les objectifs et les bilans ne sont pas partagés.'));
     else if(!result.weeks.length)target.append(elem('p','','Aucun défi commencé.'));
     const labels={done:'Fait',part:'En partie',miss:'Pas cette fois','':'Non renseigné'},next={keep:'Continuer',adjust:'Ajuster',new:'Changer de geste'};
     result.weeks.forEach(w=>{
