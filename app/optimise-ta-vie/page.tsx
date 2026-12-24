@@ -24,6 +24,11 @@ export default function OptimiseTaVie() {
   return (
     <AcademicPage showHeader={false}>
       <article className={styles.page}>
+        <div className={styles.memberAccess}>
+          <a className={styles.action} href="/optimise-ta-vie/espace/">
+            Accéder à mon espace <span aria-hidden="true">→</span>
+          </a>
+        </div>
         <header className={styles.intro}>
           <div className={styles.copy} style={{ containerType: "inline-size" }}>
             <p className={styles.kicker}>Qui ? Quoi ? Pourquoi ?</p>
@@ -38,12 +43,9 @@ export default function OptimiseTaVie() {
               <li><strong>À quoi</strong> ai-je consacré ma semaine ?</li>
               <li><strong>Pourquoi</strong> ai-je fait ces choix ?</li>
             </ul>
-            <div className={styles.actions}>
-              <a className={styles.action} href="#questionnaire">
-                Commencer le questionnaire <span aria-hidden="true">↓</span>
-              </a>
-              <a className={styles.spaceLink} href="/optimise-ta-vie/espace/">Accéder à mon espace</a>
-            </div>
+            <a className={styles.action} href="#questionnaire">
+              Commencer le questionnaire <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <Image src={illustration} alt="Une femme sur un sentier au bord de la lagune regarde le soleil couchant." width={1536} height={1024} preload className={styles.picture} />
         </header>
@@ -59,14 +61,9 @@ export default function OptimiseTaVie() {
             Si tu souhaites participer au programme, indique ton adresse e-mail à la fin du questionnaire.
             Les personnes retenues recevront par e-mail la brochure et les instructions pour créer leur compte et suivre leurs progrès.
           </p>
-          <p id="partage" className={styles.note}>
-            Tu peux passer les questions de ton choix. Google Forms enregistre les réponses que tu envoies.
-            Vinasetan Ratheil Houndji pourra les lire.
-          </p>
           <iframe
             className={styles.form}
             title="Optimise ta vie – De l’introspection au premier pas"
-            aria-describedby="partage"
             src={`${formUrl}?embedded=true&hl=fr`}
             referrerPolicy="no-referrer"
           />
