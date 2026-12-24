@@ -38,9 +38,12 @@ export default function OptimiseTaVie() {
               <li><strong>À quoi</strong> ai-je consacré ma semaine ?</li>
               <li><strong>Pourquoi</strong> ai-je fait ces choix ?</li>
             </ul>
-            <a className={styles.action} href="#questionnaire">
-              Commencer le questionnaire <span aria-hidden="true">↓</span>
-            </a>
+            <div className={styles.actions}>
+              <a className={styles.action} href="#questionnaire">
+                Commencer le questionnaire <span aria-hidden="true">↓</span>
+              </a>
+              <a className={styles.spaceLink} href="/optimise-ta-vie/espace/">Accéder à mon espace</a>
+            </div>
           </div>
           <Image src={illustration} alt="Une femme sur un sentier au bord de la lagune regarde le soleil couchant." width={1536} height={1024} preload className={styles.picture} />
         </header>

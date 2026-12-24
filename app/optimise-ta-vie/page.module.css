@@ -61,6 +61,21 @@
 .picture { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .page a { color: var(--forest); }
 .page a:hover { color: var(--brick); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.spaceLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
 .page .action {
   display: inline-flex;
   align-items: center;
@@ -104,6 +119,7 @@
 @media (max-width: 480px) {
   .copy { padding: 23px 18px; font-size: 16px; }
   .page h1 { font-size: clamp(29px, 8.7vw, 40px); }
+  .spaceLink { width: 100%; }
   .page .action { padding-inline: 12px; width: 100%; font-size: 15px; }
   .form { width: calc(100% + 34px); margin-inline: -17px; }
 }
