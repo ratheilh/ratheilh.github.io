@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function OptimiseTaVie() {
   return (
-    <AcademicPage>
+    <AcademicPage showHeader={false}>
       <article className={styles.page}>
         <header className={styles.intro}>
           <div className={styles.copy} style={{ containerType: "inline-size" }}>
