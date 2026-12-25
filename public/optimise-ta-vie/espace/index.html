@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-pJ5OcwnD3TB3ObvEdD7DM6SIndl1rU+SI0cPOSLeB+4=' 'sha256-JLjxVG6L1qSdyLCLF9UzWPrbAA0BSlPpJ1q+DUpnLOo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-TcXn1z9/nzAUtBqsRgXPbakJ56aqOPs2VtG46dP4eEw=' 'sha256-JLjxVG6L1qSdyLCLF9UzWPrbAA0BSlPpJ1q+DUpnLOo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -499,6 +499,33 @@ dialog .line{margin-top:26px}
 #suivi .life-preview :is(input,textarea)::placeholder{color:#626963;opacity:1}
 #suivi .life-preview .jexample{cursor:default;color:#58615b}
 @media(max-width:580px){#suivi .life-guide .row button{width:100%}}
+#suivi .matrix-read{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
+#suivi .matrix-note{display:flex;flex-wrap:wrap;gap:2px 16px;line-height:1.48}
+#suivi .matrix-note strong{flex:0 0 165px;color:var(--pin)}
+#suivi .matrix-note span{flex:1 1 260px;min-width:0}
+#suivi .matrix-table{width:100%;table-layout:fixed;border-spacing:0;line-height:1.48;overflow:hidden;border:1px solid #c8d9d2;border-radius:14px;color:#193632;background:white}
+#suivi .matrix-table :is(td,th){text-align:left;vertical-align:top;padding:clamp(12px,2vw,21px);overflow-wrap:anywhere}
+#suivi .matrix-table thead th{background:var(--pin);color:white}
+#suivi .matrix-table thead th:first-child{width:20%}
+#suivi .matrix-table tbody th{background:#e1eee8;color:var(--pin)}
+#suivi .matrix-table tbody tr+tr>*{border-top:1px solid #c8d9d2}
+#suivi .matrix-table td+td{background:#f4f8f4;border-left:1px solid #c8d9d2}
+#suivi .matrix-table .empty-cell{color:#606d68;font-style:italic;font-size:.91em}
+#suivi .matrix-guide{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:15px 0;font-size:.96rem;line-height:1.5}
+#suivi .matrix-guide strong{display:block;color:var(--pin);margin-bottom:4px}
+@media(max-width:680px){
+ #suivi .matrix-table,#suivi .matrix-table :is(thead,tbody){display:block}
+ #suivi .matrix-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #suivi .matrix-table thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ #suivi .matrix-table :is(td,th){padding:10px;font-size:.91rem;line-height:1.42}
+ #suivi .matrix-table th{text-align:center}
+ #suivi .matrix-table tbody th{grid-column:1/-1;padding:7px}
+ #suivi .matrix-table thead th+th+th{border-left:1px solid #548078}
+ #suivi .matrix-guide{grid-template-columns:1fr;gap:12px}
+ #suivi .matrix-note{display:grid;grid-template-columns:minmax(0,1fr)}
+ #suivi .matrix-note strong{font-size:.9rem}
+ #suivi .jexample:has(.matrix-read){padding:10px}
+}
 @media(max-width:380px){#suivi .jbudget b{font-size:.68rem}}
 #suivi .scaleKey{position:sticky;top:0;z-index:2;padding:9px;background:#e7f0e9;color:#004d46;border-radius:10px;font-size:.86rem;text-align:center}
 #suivi .extra-row{border-top:1px solid var(--line);padding:14px 0}
@@ -800,8 +827,43 @@ function defiPlan_(previous,today,duration) {
       <div class="row">${startLink()}${jump('report','Voir mon bilan','link')}</div></div>${nextTools()}</div>`;
   }
   const remember='<label class="snapshot"><input type="checkbox" data-snapshot>Garder aussi une copie datée de ma matrice et de mes heures dans « Mon bilan » (10 dernières copies).</label>';
-  const savedCopies=()=> (data.versions||[]).map((j,i)=>'<details class="jexample"><summary>Copie du '+esc(j.updated.split('-').reverse().join('/'))+(j.subject?' / '+esc(j.subject):'')+'</summary>'+recordView(j)+'</details>').join('');
+  const savedCopies=()=> (data.versions||[]).map((j,i)=>'<details class="jexample"><summary>Copie du '+esc(j.updated.split('-').reverse().join('/'))+(j.subject?' / '+esc(j.subject):'')+'</summary>'+(mode==='report'?matrixRecord(j):recordView(j))+'</details>').join('');
   const save3=(title,next)=>`${remember}<div class="row"><button type="submit" class="main">${title}</button>${next?`<button type="submit" data-next="${next[0]}">${next[1]}</button>`:''}</div>`;
+  const matrixKeys=['subject','observed','fact','horizon','m00','m01','m10','m11','m20','m21','step','slot','source'];
+  const hasMatrix=j=>!!j&&matrixKeys.some(k=>j[k]?.trim());
+  function matrixTable(j,guide=false){
+    const context=[['Sujet',j.subject],['Semaine observée',j.observed],['Horizon',j.horizon],['Fait observé',j.fact]];
+    const step=[['Mon premier pas',j.step],['Quand et où ?',j.slot],['À la place de quoi ?',j.source]];
+    const notes=fields=>fields.filter(([,v])=>v).map(([label,v])=>`<div class="matrix-note"><strong>${label}</strong><span class="jtext">${esc(v)}</span></div>`).join('');
+    return `<div class="matrix-read">
+      ${notes(context)}
+      <table class="matrix-table" role="table" aria-label="Matrice 3?">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Question</th><th role="columnheader" scope="col">Vie actuelle</th><th role="columnheader" scope="col">Vie souhaitée</th></tr></thead>
+        <tbody role="rowgroup">${questions3.map(([q],i)=>`<tr role="row"><th role="rowheader" scope="row">${q.replace(' ','\u00a0')}</th>${[0,1].map(c=>{
+          const value=j['m'+i+c];
+          return `<td role="cell" class="jtext">${value?.trim()?esc(value):'<span class="empty-cell">Non renseigné</span>'}</td>`;
+        }).join('')}</tr>`).join('')}</tbody>
+      </table>
+      ${guide?`<div class="matrix-guide">
+        <div><strong>De gauche à droite</strong>Sur une même ligne, qu’as-tu envie de garder ou de changer ?</div>
+        <div><strong>De haut en bas</strong>Dans chaque colonne, comment tes gestes traduisent-ils qui tu es et ce qui compte pour toi ?</div>
+      </div>`:''}
+      ${notes(step)}
+    </div>`;
+  }
+  function matrixReadView(){
+    return `<div class="stack">${heading3('Ma vie','Ma matrice 3?')}
+      <div class="row">${jump('matrixEdit','Modifier ma matrice','main')}${jump('report','Voir mon bilan','link')}</div>
+      ${matrixTable(life(),true)}
+      ${nextTools()}
+      <div class="row">${startLink()}</div></div>`;
+  }
+  function matrixRecord(j){
+    if(!hasMatrix(j))return recordView(j);
+    const other={...j};
+    matrixKeys.forEach(k=>delete other[k]);
+    return matrixTable(j)+recordView(other);
+  }
   function lifeAccess_(account,today){
   const profile=Array.isArray(account.personality)&&account.personality.some(r=>{
     if(!r||!r.answers)return false;
@@ -941,14 +1003,14 @@ function defiPlan_(previous,today,duration) {
   function reportView(){
     const weeks=data.weeks;
     return `<div class="stack">${heading3('Mon parcours','Mon bilan')}<p>Compare ce que tu as fait au geste prévu pour ce défi. Reviens ensuite à ta matrice pour décider si ton souhait a changé.</p>
-    <details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>${recordView(life())||'<p>Commence par une case dans « Ma vie ».</p>'}</details>${savedCopies()}
+    <details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>${matrixRecord(life())||'<p>Commence par une case dans « Ma vie ».</p>'}</details>${savedCopies()}
     ${weeks.length?'':`<div class="panel stack"><p>Ton premier point d’étape s’ouvrira le dernier jour de ton défi.</p>${startLink()}</div>`}
     ${weeks.map((w,i)=>{
       const ready=elapsed(w)>=w.days.length-1,r=w.review;
       return `<article class="panel stack"><p class="kicker">${esc(range(w))}</p><h2>${esc(w.what)}</h2>
         <p>${Object.entries(states).map(([s,label])=>label+' ('+w.days.filter(d=>d.status===s).length+')').join(' / ')}</p>
         <p class="quiet">Ces nombres comptent les journées renseignées, même sans séance prévue. Une journée sans réponse reste inconnue.</p>
-        ${w.baseline?`<details class="jexample"><summary>Ma matrice et mes heures au départ</summary>${recordView(w.baseline)||'<p>Aucune case remplie au départ.</p>'}</details>`:''}
+        ${w.baseline?`<details class="jexample"><summary>Ma matrice et mes heures au départ</summary>${matrixRecord(w.baseline)||'<p>Aucune case remplie au départ.</p>'}</details>`:''}
         ${r.change?`<p class="jtext"><b>Ce qui a changé</b><br>${esc(r.change)}</p>`:''}
         ${r.next?`<p>Suite choisie <strong>${decisions[r.next]}</strong></p>`:ready?'':`<p>Point d’étape le ${esc(full(w,w.days.length-1))}.</p>`}
         ${r.revisit?'<p class="jtext"><strong>Quand y revenir ?</strong><br>'+esc(r.revisit)+'</p>':''}
@@ -956,12 +1018,12 @@ function defiPlan_(previous,today,duration) {
     }).join('')}${jump('life','Revoir ma matrice')}</div>`;
   }
   function journeyView(){
-    if((mode==='hours'||mode==='sheets')&&!lifeReady())mode='life';
-    const views={home:journeyHome,life:matrixView,hours:hoursView,sheets:sheetView,report:reportView,start:startView,personality:personalityView,personalityForm,coachingConsent:coachingConsentView};
+    if(['hours','sheets','matrixRead','matrixEdit'].includes(mode)&&!lifeReady())mode='life';
+    const views={home:journeyHome,life:lifeReady()&&hasMatrix(life())?matrixReadView:matrixView,matrixEdit:matrixView,matrixRead:matrixReadView,hours:hoursView,sheets:sheetView,report:reportView,start:startView,personality:personalityView,personalityForm,coachingConsent:coachingConsentView};
     return nav3()+(views[mode]||weekView)()+`<div class="jfoot">${btn('coachingConsent','Mon suivi personnalisé','link')}</div>`;
   }
   function navigate3(route){
-    if((route==='hours'||route==='sheets')&&!lifeReady())route='life';
+    if(['hours','sheets','matrixRead','matrixEdit'].includes(route)&&!lifeReady())route='life';
     if(route==='personality')profileIndex=0;
     if(route==='trial'||route==='new'){
       openWeek(0);
@@ -1099,7 +1161,7 @@ function defiPlan_(previous,today,duration) {
       }else if(task==='journey'){
         if(!data.journey)throw Error('Sauvegarde non confirmée. Vérifie ta connexion puis réessaie.');
         message=payload.snapshot?'Modifications enregistrées et copie conservée dans « Mon bilan ».':mode==='hours'?'Tes semaines sont enregistrées.':mode==='sheets'?'Ta fiche est enregistrée.':'Ta matrice est enregistrée.';
-        if(after)navigate3(after);
+        if(after)navigate3(after);else if(mode==='life'||mode==='matrixEdit')navigate3('matrixRead');
         move=true;
       }else if(task==='personality'||task==='personalityReview'){
         if(task==='personality')profileIndex=0;mode='personality';message=task==='personality'?'Ton profil est enregistré.':'Tes réflexions sont enregistrées.';move=true;
@@ -1255,7 +1317,7 @@ function defiPlan_(previous,today,duration) {
   let dateTimer;
   const cotonouDay=()=>new Date(Date.now()+3600000).toISOString().slice(0,10);
   window.checkTrackerDate=function(){
-    if(!participating()||saving||changed||document.hidden||weekIndex!==0||['home','life','sheets','report','hours','start','personality','personalityForm','coachingConsent'].includes(mode)||data.today===cotonouDay())return false;
+    if(!participating()||saving||changed||document.hidden||weekIndex!==0||['home','life','matrixRead','matrixEdit','sheets','report','hours','start','personality','personalityForm','coachingConsent'].includes(mode)||data.today===cotonouDay())return false;
     save('read',{});
     return true;
   };
