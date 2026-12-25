@@ -81,8 +81,13 @@ export default function OptimiseTaVie() {
             Quel geste pourrais-tu essayer la prochaine fois ? À quoi verras-tu qu’il t’aide ?
           </p>
           <p className={styles.invitation} style={{ textAlign: "justify" }}>
-            <strong>Pour demander à participer</strong>, laisse ton adresse e-mail à la fin. Si ta candidature est retenue,
-            tu recevras la brochure et une invitation à créer ton compte. Tu pourras alors explorer les 30 affirmations de « Ma personnalité » ou commencer directement ton premier défi.
+            <strong>Pour demander à participer</strong>, laisse ton adresse e-mail dans la rubrique « Faisons connaissance ».
+            Si ta candidature est retenue, tu recevras la brochure et une invitation à créer ton compte.
+          </p>
+          <p className={styles.invitation} style={{ textAlign: "justify" }}>
+            Dans ton espace personnel, tu découvriras d’abord ton profil à travers les 30 affirmations de « Ma personnalité »,
+            puis tu essaieras un premier geste pendant sept jours. Après ton bilan, tu pourras accéder à « Ma vie »
+            pour construire ta matrice 3? et poursuivre ton parcours.
           </p>
           <iframe
             className={styles.form}
