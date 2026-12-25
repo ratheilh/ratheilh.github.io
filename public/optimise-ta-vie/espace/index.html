@@ -974,8 +974,8 @@ function defiPlan_(previous,today,duration) {
   const gestureNotes=j=>stepsOf(j).flatMap((g,i)=>[['Geste '+(i+1),g.step],['Quand et où ?',g.slot],['Temps à dégager',g.source]]);
   function alignmentKey(){
     const prompts=[
-      ['Quelle valeur guide mes choix ?', 'Quelle valeur voudrais-je mieux incarner ?'],
-      ['Dans quels actes se voit-elle ?', 'Quelle place ces actes prendront-ils ?'],
+      ['Quelles valeurs guident mes choix ?', 'Quelles valeurs voudrais-je mieux incarner ?'],
+      ['Dans quels actes se traduisent-elles ?', 'Quelle place ces actes prendront-ils ?'],
       ['Que me permettent ces actes ?', 'L’effet recherché est-il plausible ?']
     ];
     const rail='<span class="align-rail" aria-hidden="true"><i></i><i></i><i></i></span>';
