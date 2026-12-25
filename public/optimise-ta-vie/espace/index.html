@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-g5k1jA7biikO7Kp4kuotPALSbMLqV7Iiu98TeWL7Igs=' 'sha256-CBOQIHO7ZxCHEJvRwaIaZXOQYwodYVhNuWlZ53dtogI='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-rJb67sR7BxkA8bhiPr2n5KpRLBMVLnRvISqqgRouIo0=' 'sha256-XzbdpIdzLkSwfg3paEXybd3AhCsyanpuoJZ+GB6ga3E='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -110,7 +110,7 @@ dialog .line{margin-top:26px}
 <p>Tu as déjà un compte ou une invitation ? Utilise la même adresse e-mail pour recevoir ton code. À la première connexion, tu pourras créer ton compte. Le questionnaire public seul ne crée pas de compte.</p>
 <label for="address">Adresse e-mail</label><input type="email" id="address" autocomplete="email" required maxlength="254" placeholder="prenom@exemple.com">
 <button>Recevoir mon code</button>
-<p class="note">L’accès est réservé aux personnes sélectionnées après le questionnaire.</p>
+<p class="note">L’accès est réservé aux personnes sélectionnées après le questionnaire de découverte et de candidature.</p>
 </form>
 <form id="verify" hidden>
 <h1>Vérifie tes e-mails</h1>
@@ -128,7 +128,7 @@ dialog .line{margin-top:26px}
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
 <div class="sharing-info" id="sharingInfo">
 <strong>Mon accompagnement personnalisé</strong>
-<p>Dans le strict cadre de mon accompagnement, Vinasétan Ratheil Houndji, responsable du programme, peut consulter ma matrice 3?, mes semaines de 168 heures, mes fiches, mes objectifs, motivations, habitudes, défis, journées, notes et bilans. Si je fais le test de personnalité, il peut aussi lire mes réponses, mon profil et mes réflexions enregistrées.</p>
+<p>Je choisis ce que j’enregistre. Dans le strict cadre de mon accompagnement, Vinasétan Ratheil Houndji, responsable du programme, peut consulter ma matrice 3?, mes semaines de 168 heures, mes fiches, mes objectifs, motivations, habitudes, défis, journées, notes et bilans. Si je fais le test de personnalité, il peut aussi lire mes réponses, mon profil et mes réflexions enregistrées.</p>
 <p>Je peux retirer mon accord dans « Mon suivi personnalisé ». Le suivi et l’accès du responsable à ces informations dans mon espace s’arrêtent. Je peux lui demander leur suppression.</p>
 </div>
 <label class="sharing-choice"><input id="acceptSharing" type="checkbox" autocomplete="off" aria-describedby="sharingInfo" required>J’accepte ce partage pour participer au programme.</label>
@@ -782,7 +782,7 @@ function defiPlan_(previous,today,duration) {
   function journeyHome(){
     const j=life(),w=data.weeks[0],progress=questions3.flatMap((q,i)=>[j['m'+i+'0'],j['m'+i+'1']]).filter(Boolean).length;
     return `<div class="stack"><div class="jhero panel stack">${heading3('Qui ? Quoi ? Pourquoi ?','Ma matrice 3? en un coup d’œil')}
-      <p class="jtext">${j.subject?'<strong>'+esc(j.subject)+'</strong><br>':''}${progress?'Relis ce que tu vis et ce que tu souhaites. Tu peux ajuster ton premier pas à tout moment.':'Choisis un sujet qui compte pour toi. Pars de la dernière fois où tu as eu du mal à lui faire une place.'}</p>
+      <p class="jtext">${j.subject?'<strong>'+esc(j.subject)+'</strong><br>':''}${progress?'Relis ce que tu vis et ce que tu souhaites. Tu peux ajuster ton premier pas à tout moment.':'Choisis un sujet qui compte pour toi. Pars d’un fait, complète une case et choisis un geste. Tu peux commencer sans faire le test de personnalité.'}</p>
       <div class="jpair">${['Ma vie actuelle','Ma vie souhaitée'].map((title,c)=>`<div class="jbox"><h2>${title}</h2>${questions3.map(([q,...rest],i)=>`<p class="jtext"><strong>${q}</strong> ${j['m'+i+c]?esc(j['m'+i+c]):'<span class="quiet">'+esc(rest[c])+' À compléter.</span>'}</p>`).join('')}</div>`).join('')}</div>
       <div class="row">${jump('life',progress?'Revoir ma matrice':'Remplir ma matrice','main')}<span class="quiet">${progress} sur 6 cases renseignées</span></div></div>
       <div class="panel stack"><h2>${w?.review.next?'Mon dernier bilan':w?(elapsed(w)<0?'Défi programmé':elapsed(w)>=w.days.length?'Défi terminé':'Défi en cours'):'Geste envisagé'}</h2><p class="jtext">${esc(w?.what||j.step||'Quel petit geste peux-tu essayer cette semaine ?')}</p>
@@ -836,7 +836,7 @@ function defiPlan_(previous,today,duration) {
       <details class="jexample"><summary>Les deux semaines de Sika</summary><div class="jbudget"><strong>Activité</strong><b>Actuel</b><b>Souhaité</b><b>Écart</b>${activities.map((a,i)=>`<span>${a}</span><span>${sikaA[i]} h</span><span>${sikaB[i]} h</span><span>${diffText((sikaB[i]-sikaA[i])*60)}</span>`).join('')}<b>Total</b><b>168 h</b><b>168 h</b><b>=</b></div>
       <p>Sika souhaite passer de deux à huit heures de projet d’ici juin. Pour commencer, elle remplace deux moments de téléphone par vingt minutes de dessin chacun. Ses horaires de travail restent à négocier.</p></details>
       <form data-task="journey" class="panel stack" id="m168">
-        <p class="quiet">Pour 2 h 30, écris 2:30 ou 2,5. Attention, 2,30 vaut 2 h 18. L’écart indique combien tu souhaites ajouter (+) ou retirer (−). Il apparaît quand les deux cases sont remplies.</p>
+        <p class="quiet">Écris 2 h 30, 2:30 ou 2,5 pour deux heures et demie. Attention, 2,30 vaut 2 h 18. L’écart indique combien tu souhaites ajouter (+) ou retirer (−). Il apparaît quand les deux cases sont remplies. Ex. De 43 à 38 h, tu retires 5 h.</p>
         <div class="jpair jtotals" role="status" aria-live="polite">${['Actuel','Souhaité'].map((label,i)=>`<div class="jbox"><b>${label}</b><strong id="total${i}"></strong><progress aria-label="${label}" max="10080" value="0"></progress><span id="rest${i}"></span></div>`).join('')}</div>
         <div class="jbudget"><b>Activité</b><b>Actuel</b><b>Souhaité</b><b>Écart</b>
         ${activities.map((a,i)=>`<span>${a}</span>${['a','b'].map((c,k)=>`<input type="text" name="${c+i}" autocomplete="off" aria-label="${a}, ${k?'souhaité':'actuel'}" placeholder="—" maxlength="12" value="${clockText(j[c+i])}">`).join('')}<span id="delta${i}"></span>`).join('')}</div>
@@ -877,7 +877,7 @@ function defiPlan_(previous,today,duration) {
       const out=f.querySelector('#total'+i),rest=f.querySelector('#rest'+i);
       out.textContent=Number.isFinite(t)?minutesText(t):'À vérifier';
       out.parentElement.querySelector('progress').value=Math.min(10080,t||0);
-      rest.textContent=!Number.isFinite(t)?'Durée incorrecte':t>10080?minutesText(t-10080)+' en trop':t===10080?'168 h réparties':'Reste '+minutesText(10080-t);
+      rest.textContent=!Number.isFinite(t)?'Durée incorrecte':t>10080?minutesText(t-10080)+' en trop':t===10080?'168 h réparties':minutesText(10080-t)+' à répartir';
       rest.classList.toggle('jwarn',t>10080||!Number.isFinite(t));
     });
   }
@@ -943,7 +943,7 @@ function defiPlan_(previous,today,duration) {
   const participating=()=>data?.coachingConsent?.granted===true;
   function coachingConsentView(){
     const active=participating();
-    const info='<details><summary>Que devient mon suivi si je me retire ?</summary><p>Ton retrait interrompt ta participation et coupe l’accès du responsable à ton suivi dans l’espace. Tu peux toujours consulter tes informations et demander leur rectification ou leur suppression au responsable.</p></details>';
+    const info='<details><summary>Que devient mon suivi si je me retire ?</summary><p>Ton retrait interrompt ta participation et coupe l’accès du responsable à ton suivi dans l’espace. Tu peux toujours consulter tes informations et demander leur rectification ou leur suppression au <a href="/contact/" target="_blank" rel="noopener noreferrer">responsable du programme</a>.</p></details>';
     const panel='<div class="panel stack"><h1>Mon suivi personnalisé</h1>'+notice;
     if(active)return panel+'<p>Le suivi personnalisé est actif.</p>'+sharingInfo()+info+
       btn('revokeCoaching','Retirer mon accord et arrêter le suivi','main')+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
@@ -965,7 +965,7 @@ function defiPlan_(previous,today,duration) {
       profiles().map(r=>'<details><summary>Mon profil du '+esc(pdate(r))+'</summary>'+
         P.dimensions.map(a=>item(a[1],r.scores?.[a[0]])).join('')+P.order.map(n=>item(P.questions[n-1],P.response[r.answers?.[pid(n)]-1])).join('')+
         item('Ce qui me ressemble',r.reflection?.similar)+item('Ce qui me surprend',r.reflection?.surprise)+item('Mes pistes',r.reflection?.develop)+'</details>').join('')+
-      '<p>Pour faire rectifier ou supprimer tes données, contacte le responsable du programme.</p>'+btn('returnTracking','Revenir à mon compte','link')+'</div>';
+      '<p>Pour faire rectifier ou supprimer tes données, <a href="/contact/" target="_blank" rel="noopener noreferrer">contacte le responsable du programme</a>.</p>'+btn('returnTracking','Revenir à mon compte','link')+'</div>';
   }
   function personalityForm(){
     return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p>Pense à tes habitudes. Si la phrase dit « Je ne… », être d’accord signifie que la phrase entière te ressemble. Ces 30 affirmations inspirées de l’inventaire IPIP Big Five servent à la réflexion personnelle. Seul le bouton à la fin enregistre tes réponses.</p><form data-task="personality" class="stack">'+notice+
@@ -1927,7 +1927,7 @@ function progressList(rows,target,term){
       const grid=dailyGrid(info);if(grid)details.append(grid);
     }
     box.append(id,details);
-    if(!info.error&&!info.empty){
+    if(!info.error&&!info.empty&&!info.inactive){
       const read=elem('button','plain','Consulter les notes');
       read.type='button';read.onclick=()=>journal(r,0);
       box.append(read);
@@ -2062,7 +2062,7 @@ function ask(r,action){
   selection={key:r.key,recipient:r.email,expected:r.status,action};
   $('confirmTitle').textContent=send?'Confirmer l’invitation':'Suspendre l’accès';
   $('text').textContent=send?'Envoyer la brochure et les instructions de connexion à '+r.email+' ?':'Suspendre l’accès de '+r.email+' ?';
-  $('explain').textContent=send?'Cette personne pourra se connecter avec un code envoyé à cette adresse.':'La session sera fermée. Le suivi sera conservé et tu pourras réinviter cette personne.';
+  $('explain').textContent=send?(r.status==='uncertain'?'Vérifie le précédent envoi dans les messages envoyés avant de renvoyer cette invitation.':'Cette personne pourra se connecter avec un code envoyé à cette adresse.'):'La session sera fermée. Le suivi sera conservé et tu pourras réinviter cette personne.';
   $('accept').textContent=send?'Envoyer l’invitation':'Suspendre l’accès';$('confirm').showModal();
 }
 $('abort').onclick=()=>$('confirm').close();
