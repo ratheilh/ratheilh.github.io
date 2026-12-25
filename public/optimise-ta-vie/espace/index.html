@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-rJb67sR7BxkA8bhiPr2n5KpRLBMVLnRvISqqgRouIo0=' 'sha256-XzbdpIdzLkSwfg3paEXybd3AhCsyanpuoJZ+GB6ga3E='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-pJ5OcwnD3TB3ObvEdD7DM6SIndl1rU+SI0cPOSLeB+4=' 'sha256-JLjxVG6L1qSdyLCLF9UzWPrbAA0BSlPpJ1q+DUpnLOo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -489,6 +489,16 @@ dialog .line{margin-top:26px}
  #suivi fieldset:has([name=status]) .options{grid-template-columns:1fr 1fr}
 }
 @media(max-width:780px){#suivi .jnav{grid-template-columns:repeat(6,minmax(0,1fr))}#suivi .jnav button{grid-column:span 2;line-height:1.2;overflow-wrap:normal}#suivi .jnav button:nth-child(-n+2){grid-column:span 3}}
+#suivi .life-guide{border:1px solid #b6d4c5;border-radius:14px;padding:clamp(15px,2.5vw,24px);background:#edf5f0}
+#suivi .life-guide h2{font-size:1.32rem}
+#suivi .life-guide p{margin:9px 0}
+#suivi .life-guide .row{margin-top:15px}
+#suivi .life-guide button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#suivi .life-preview{filter:grayscale(1);color:#535e58}
+#suivi .life-preview :is(input,textarea,button):disabled{cursor:not-allowed;opacity:1;color:#535b56;-webkit-text-fill-color:currentColor;background:#eceeec;border-color:#cbd1cd;box-shadow:none}
+#suivi .life-preview :is(input,textarea)::placeholder{color:#626963;opacity:1}
+#suivi .life-preview .jexample{cursor:default;color:#58615b}
+@media(max-width:580px){#suivi .life-guide .row button{width:100%}}
 @media(max-width:380px){#suivi .jbudget b{font-size:.68rem}}
 #suivi .scaleKey{position:sticky;top:0;z-index:2;padding:9px;background:#e7f0e9;color:#004d46;border-radius:10px;font-size:.86rem;text-align:center}
 #suivi .extra-row{border-top:1px solid var(--line);padding:14px 0}
@@ -792,9 +802,38 @@ function defiPlan_(previous,today,duration) {
   const remember='<label class="snapshot"><input type="checkbox" data-snapshot>Garder aussi une copie datée de ma matrice et de mes heures dans « Mon bilan » (10 dernières copies).</label>';
   const savedCopies=()=> (data.versions||[]).map((j,i)=>'<details class="jexample"><summary>Copie du '+esc(j.updated.split('-').reverse().join('/'))+(j.subject?' / '+esc(j.subject):'')+'</summary>'+recordView(j)+'</details>').join('');
   const save3=(title,next)=>`${remember}<div class="row"><button type="submit" class="main">${title}</button>${next?`<button type="submit" data-next="${next[0]}">${next[1]}</button>`:''}</div>`;
+  function lifeAccess_(account,today){
+  const profile=Array.isArray(account.personality)&&account.personality.some(r=>{
+    if(!r||!r.answers)return false;
+    for(let n=1;n<=30;n++){
+      const value=r.answers['q'+String(n).padStart(2,'0')];
+      if(!/^[1-5]$/.test(String(value))||!['number','string'].includes(typeof value))return false;
+    }
+    return true;
+  });
+  const challenge=Array.isArray(account.weeks)&&account.weeks.some(w=>
+    w&&w.review&&['keep','adjust','new','pause','rethink'].includes(w.review.next)&&
+    Array.isArray(w.days)&&w.days.length>=7&&
+    Date.parse(today+'T00:00:00Z')-Date.parse(w.start+'T00:00:00Z')>=(w.days.length-1)*86400000);
+  return {profile,challenge,ready:profile&&challenge};
+}
+  const lifeReady=()=>participating()&&lifeAccess_(data,data.today).ready;
+  function lifeGuide(access){
+    const w=data.weeks[0],reviewDue=w&&elapsed(w)>=w.days.length-1;
+    const challengeLabel=!w?'Commencer mon premier défi':reviewDue?'Faire mon point d’étape':'Retrouver mon premier défi';
+    const todo=[];
+    if(!access.profile)todo.push('réponds aux 30 affirmations de « Ma personnalité » et enregistre ton profil');
+    if(!access.challenge)todo.push('termine ton premier défi en enregistrant son point d’étape');
+    return `<section class="life-guide" aria-labelledby="life-title">
+      <h2 id="life-title">Ma vie en lecture seule</h2>
+      <p>Pour accéder à la matrice, au simulateur et aux fiches, ${todo.join(', puis ')}.</p>
+      ${access.challenge?'':`<p>${w&&!reviewDue?'Le point d’étape sera disponible le '+esc(full(w,w.days.length-1))+'. ':''}Tu peux faire le bilan même si certains jours sont restés vides ou si tu n’as pas réalisé tous les gestes prévus.</p>`}
+      <div class="row">${access.profile?'':jump('personality','Découvrir ma personnalité','main')}${access.challenge?'':jump(reviewDue?'week0':'trial',challengeLabel,access.profile?'main':'')}</div>
+    </section>`;
+  }
   function matrixView(){
-    const j=life();
-    return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}<p>Choisis un sujet et garde-le pour les deux colonnes. Pars d’une scène précise, puis regarde ta semaine. Imagine ensuite la semaine que tu aimerais vivre. Une case suffit pour commencer.</p>
+    const j=life(),access=lifeAccess_(data,data.today);
+    return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}${access.ready?'':lifeGuide(access)+'<div class="stack life-preview" aria-disabled="true">'}<p>Choisis un sujet et garde-le pour les deux colonnes. Pars d’une scène précise, puis regarde ta semaine. Imagine ensuite la semaine que tu aimerais vivre. Une case suffit pour commencer.</p>
     ${nextTools()}
     <form data-task="journey" class="panel stack">
       ${field('subject','Qu’est-ce qui compte pour moi en ce moment ?',j.subject,'Ex. Retrouver le plaisir de dessiner')}
@@ -805,7 +844,7 @@ function defiPlan_(previous,today,duration) {
       ${questions3.map(([q,a,b],i)=>`<section class="jline"><h2>${q}</h2><div class="jpair">${[a,b].map((prompt,c)=>`<label class="field">${c?'Ma vie souhaitée':'Ma vie actuelle'}<small>${prompt}</small><textarea maxlength="240" rows="3" name="m${i}${c}" placeholder="Ex. ${esc(questions3[i][3+c])}">${esc(j['m'+i+c])}</textarea></label>`).join('')}</div></section>`).join('')}
       <section class="jbox stack"><h2>Mon premier pas</h2><p>Ton souhait donne une direction. Pour la semaine qui vient, choisis une action simple. Enregistrer cette idée ne lance aucun défi. Tu pourras encore la préciser avant de commencer.</p>
       ${field('step','Quel geste vais-je essayer ?',j.step,'Ex. Dessiner 2 fois 20 min')}${field('slot','Quand et où ?',j.slot,'Ex. Après dîner, à table')}${field('source','À la place de quoi ?',j.source,'Ex. De 20 min de téléphone')}</section>
-      ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer et voir mon défi':'Enregistrer et préparer mon défi'])}</form></div>`;
+      ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer et voir mon défi':'Enregistrer et préparer mon défi'])}</form>${access.ready?'':'</div>'}</div>`;
   }
   const fromClock=v=>{
     const s=v.trim().toLowerCase();
@@ -917,10 +956,12 @@ function defiPlan_(previous,today,duration) {
     }).join('')}${jump('life','Revoir ma matrice')}</div>`;
   }
   function journeyView(){
+    if((mode==='hours'||mode==='sheets')&&!lifeReady())mode='life';
     const views={home:journeyHome,life:matrixView,hours:hoursView,sheets:sheetView,report:reportView,start:startView,personality:personalityView,personalityForm,coachingConsent:coachingConsentView};
     return nav3()+(views[mode]||weekView)()+`<div class="jfoot">${btn('coachingConsent','Mon suivi personnalisé','link')}</div>`;
   }
   function navigate3(route){
+    if((route==='hours'||route==='sheets')&&!lifeReady())route='life';
     if(route==='personality')profileIndex=0;
     if(route==='trial'||route==='new'){
       openWeek(0);
@@ -998,6 +1039,14 @@ function defiPlan_(previous,today,duration) {
       <section id="nextVisit" class="next-visit" aria-label="Rendez-vous" aria-live="polite" hidden></section>
       ${!participating()?(mode==='myRecords'?myRecords():coachingConsentView()):journeyView()}`;
     if(!participating())host.querySelector('.appointment').remove();
+    const preview=host.querySelector('.life-preview');
+    if(preview){
+      preview.querySelectorAll('button,input,textarea,select').forEach(el=>{el.disabled=true});
+      preview.querySelectorAll('details').forEach(el=>{
+        const label=document.createElement('div');label.className=el.className;
+        label.textContent=el.querySelector('summary').textContent;el.replaceWith(label);
+      });
+    }
     measureHours();
     host.dispatchEvent(new Event("tracker-rendered"));
     if(message) say(message);
@@ -1027,6 +1076,7 @@ function defiPlan_(previous,today,duration) {
     });
   }
   async function save(task,payload,after){
+    if(task==='journey'&&!lifeReady())return;
     if(saving)return;
     const sid=sequence;
     disable(true);
@@ -1104,6 +1154,7 @@ function defiPlan_(previous,today,duration) {
   host.addEventListener('click',e=>{
     const b=e.target.closest('[data-go],[data-day]');
     if(!b||b.disabled||saving)return;
+    if(b.closest('.life-preview'))return;
     const go=b.dataset.go, w=data.weeks[weekIndex];
     if(go==='booking'){window.openBooking();return}
     if(go==='addActivity'||go==='removeActivity'){
@@ -1169,6 +1220,7 @@ function defiPlan_(previous,today,duration) {
     }
     if(!participating())return;
     if(task==='journey'){
+      if(!lifeReady())return;
       if(e.target.id==='m168'){
         measureHours();if(!e.target.reportValidity())return;
         for(const k of Object.keys(payload))if(/^[ab][0-9]$/.test(k))payload[k]=payload[k].trim()?String(fromClock(payload[k])):'';
@@ -1213,6 +1265,7 @@ function defiPlan_(previous,today,duration) {
     const delay=stamp(data.today)+oneDay-3600000-Date.now()+1000;
     if(delay>0 && delay<oneDay+2000)dateTimer=window.setTimeout(window.checkTrackerDate,delay);
   }
+  window.canEditLife=lifeReady;
   window.clearTracker=function(){
     window.clearTimeout?.(dateTimer);
     sequence++;profileIndex=0;sharingReminder=false;reminderKey='';data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
@@ -1538,6 +1591,7 @@ onSubmit('activate',async()=>{
   await show(state,full?'Ton compte est créé.':'Ton compte est créé. Le partage n’a pas été confirmé. Vérifie ton choix avant de participer.',full);
 },'Création du compte…');
 window.saveTracking=async(action,data)=>{
+  if(action==='journey'&&window.canEditLife?.()!==true)throw Error('Ma vie est en lecture seule. Termine ton profil et le point d’étape de ton premier défi.');
   const state=await rpc(action,{...data,rev});rev=state.rev;return state;
 };
 
