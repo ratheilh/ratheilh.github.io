@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-IPzFbAcbOiQKFd+mGqPMrM44xM5el6CTcT36KadQ/AA=' 'sha256-1Rq4LGW6Ywo3aluNsmvXmiFs38LuxYM+UNWFeahB9J8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-/AEX0pe2XyQpXmYzUBkDqPs63w3jnxOK8TiiMNXiaA8=' 'sha256-1Rq4LGW6Ywo3aluNsmvXmiFs38LuxYM+UNWFeahB9J8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -512,6 +512,35 @@ dialog .line{margin-top:26px}
 #suivi .matrix-table td+td{background:#f4f8f4;border-left:1px solid #c8d9d2}
 #suivi .matrix-table .empty-cell{color:#606d68;font-style:italic;font-size:.91em}
 #suivi .matrix-guide{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:15px 0;font-size:.96rem;line-height:1.5}
+#suivi .alignment-key{background:#f6f9f7;border:1px solid #c8d9d2;border-radius:12px;padding:13px clamp(9px,2vw,18px)}
+#suivi .alignment-key summary{color:var(--pin);font-weight:700;cursor:pointer;min-height:34px;line-height:1.5}
+#suivi .alignment-key summary:focus-visible{outline:3px solid #ac4226;outline-offset:3px}
+#suivi .align-map{display:grid;grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1fr) 20px;grid-template-rows:auto auto 27px auto 27px auto;max-width:680px;margin:16px auto 10px;line-height:1.32;color:#193632;text-align:center}
+#suivi .align-map strong{background:var(--pin);color:white;padding:9px 4px;margin-bottom:4px;display:grid;align-items:center}
+#suivi .align-map strong:first-child{grid-column:2}
+#suivi .align-map strong:nth-child(2){grid-column:4}
+#suivi .align-node{grid-column:2;text-wrap:balance;padding:10px 6px;background:#e0eee7;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+#suivi .align-node b{color:var(--pin);margin-bottom:4px}
+#suivi .align-node.wish{grid-column:4;background:#f7eddd}
+#suivi .align-map svg{align-self:center;justify-self:center;stroke:var(--pin);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;fill:none;width:21px;height:21px}
+#suivi .align-map .across{stroke:#a03c21}
+#suivi .align-rail{display:grid;grid-template-rows:subgrid;grid-row:2/7;grid-column:1;color:var(--pin);margin-right:3px}
+#suivi .align-rail:last-child{grid-column:5;transform:scaleX(-1);margin:0 0 0 3px}
+#suivi .align-rail i{border-left:2px solid;position:relative;margin-left:2px}
+#suivi .align-rail i:first-child{height:50%;align-self:end;border-top:2px solid;border-radius:9px 0 0}
+#suivi .align-rail i:nth-child(2){grid-row:2/5}
+#suivi .align-rail i:last-child{grid-row:5;height:50%;border-bottom:2px solid;border-radius:0 0 0 9px}
+#suivi .align-rail i:first-child:after,#suivi .align-rail i:last-child:after{content:"";position:absolute;right:0;width:7px;height:7px;transform:rotate(45deg);border-top:2px solid;border-right:2px solid}
+#suivi .align-rail i:first-child:after{top:-5.5px}
+#suivi .align-rail i:last-child:after{bottom:-5.5px}
+@supports not (grid-template-rows:subgrid){#suivi .align-rail{grid-template-rows:1fr 27px 1fr 27px 1fr}}
+@media(max-width:530px){
+ #suivi .align-map{font-size:.91rem;grid-template-columns:16px minmax(0,1fr) 23px minmax(0,1fr) 16px}
+ #suivi .align-map svg{width:17px}
+ #suivi .align-node{padding:9px 3px}
+ #suivi .align-map strong{padding:8px 3px;overflow-wrap:anywhere}
+ #suivi .align-rail i{margin-left:0}
+}
 #suivi .matrix-guide strong{display:block;color:var(--pin);margin-bottom:4px}
 @media(max-width:680px){
  #suivi .matrix-table,#suivi .matrix-table :is(thead,tbody){display:block}
@@ -854,9 +883,9 @@ function defiPlan_(previous,today,duration) {
     ['La semaine souhaitée','Que veux-tu préserver ? Que peux-tu déplacer seul ? Avec qui dois-tu en parler avant de changer tes horaires ?','En juin, huit heures pour mon projet. Je dois d’abord discuter de mes horaires et du trajet.'],
     ['L’enquête sur les raisons','Quelle intention explique ton choix ? Quel effet a-t-il réellement eu ?','Je voulais me détendre. Après avoir fait défiler mon écran, je me sentais toujours fatiguée.'],
     ['L’arbre des raisons','Demande-toi pourquoi ce changement compte. Reprends ta réponse et creuse une seconde fois.','Dessiner me permet de créer. Créer me donne un moment dont je choisis le rythme.'],
-    ['La matrice 3 × 2','Relis les six cases. Quel écart entre aujourd’hui et ton souhait te parle le plus ?','J’ai préparé mes crayons. Ce qui me manque, c’est le temps passé à dessiner.'],
-    ['L’alignement vertical','Lis de haut en bas. Tes gestes reflètent-ils ton rôle ? Servent-ils ton intention ? Cette intention rejoint-elle tes valeurs ?','Si je veux créer à mon rythme, il me faut du temps pour dessiner sans me presser.'],
-    ['L’alignement horizontal','Compare les deux colonnes ligne par ligne. Quel élément veux-tu préserver ?','Je veux garder le lien avec mes proches tout en demandant parfois un relais.'],
+    ['La matrice 3?','Décris une semaine récente, puis une semaine que tu souhaites vivre à la date de ton choix. Que retiens-tu pour chacune des six cases ?','J’ai préparé mes crayons. Ce qui me manque, c’est le temps passé à dessiner.'],
+    ['L’alignement vertical','Lis d’abord la colonne de ta vie actuelle, puis celle de ta vie souhaitée. Dans chacune, tes gestes reflètent-ils tes valeurs ? Servent-ils ton intention ? Cette intention rejoint-elle tes valeurs ?','Si je veux créer à mon rythme, il me faut du temps pour dessiner sans me presser.'],
+    ['L’alignement horizontal','Compare les deux colonnes ligne par ligne. Qu’aimerais-tu préserver ? Parmi les écarts que tu observes, lequel veux-tu travailler ?','Je veux garder le lien avec mes proches tout en demandant parfois un relais.'],
     ['La carte des compromis','Sépare les horaires imposés, les changements à discuter et ce que tu peux décider toi-même.','Je peux réduire mon temps d’écran sans toucher à mes nuits. Le rangement se discute à plusieurs.'],
     ['La boussole de décision','Compare deux gestes possibles. Qu’est-ce que chacun changerait pour toi ? Lequel est possible dès maintenant ?','Un cours demanderait un trajet de plus. Je commencerai à la table de la cuisine.'],
     ['Le contrat d’expérience','Quel geste précis testes-tu ? Quand, où et à la place de quoi ?','Lundi et mercredi après le dîner, je dessinerai vingt minutes à la place du téléphone.'],
@@ -943,6 +972,23 @@ function defiPlan_(previous,today,duration) {
   const matrixKeys=['subject','observed','fact','horizon','m00','m01','m10','m11','m20','m21','step','slot','source'];
   const hasMatrix=j=>!!j&&(j.gestures?.length>0||matrixKeys.some(k=>j[k]?.trim()));
   const gestureNotes=j=>stepsOf(j).flatMap((g,i)=>[['Geste '+(i+1),g.step],['Quand et où ?',g.slot],['Temps à dégager',g.source]]);
+  function alignmentKey(){
+    const prompts=[
+      ['Quelle valeur guide mes choix ?', 'Quelle valeur voudrais-je mieux incarner ?'],
+      ['Dans quels actes se voit-elle ?', 'Quelle place ces actes prendront-ils ?'],
+      ['Que me permettent ces actes ?', 'L’effet recherché est-il plausible ?']
+    ];
+    const rail='<span class="align-rail" aria-hidden="true"><i></i><i></i><i></i></span>';
+    const across='<svg class="across" aria-hidden="true" viewBox="0 0 22 22"><path d="M2 11h18M7 6l-5 5 5 5M15 6l5 5-5 5"/></svg>';
+    const down='<svg aria-hidden="true" viewBox="0 0 22 22"><path d="M11 2v18M6 7l5-5 5 5M6 15l5 5 5-5"/></svg>';
+    const rows=questions3.map(([q],i)=>{
+      const cell=c=>'<div class="align-node'+(c?' wish':'')+'"><b>'+q.replace(' ','&nbsp;')+'</b>'+prompts[i][c].replace(' ?','&nbsp;?')+'</div>';
+      return cell(0)+across+cell(1);
+    }).join(down+'<span aria-hidden="true"></span>'+down);
+    return '<details class="alignment-key"><summary>Voir les deux alignements</summary>'+
+      '<div class="align-map"><strong>Vie actuelle</strong><strong>Vie souhaitée</strong>'+rail+rows+rail+'</div>'+
+      '<p class="quiet">Les flèches vertes relient les trois questions deux à deux dans chaque colonne. Les flèches orange relient les deux réponses à une même question.</p></details>';
+  }
   function matrixTable(j,guide=false){
     const context=[['Sujet',j.subject],['Semaine observée',j.observed],['Horizon',j.horizon],['Fait observé',j.fact]];
     const step=gestureNotes(j);
@@ -957,9 +1003,9 @@ function defiPlan_(previous,today,duration) {
         }).join('')}</tr>`).join('')}</tbody>
       </table>
       ${guide?`<div class="matrix-guide">
-        <div><strong>De gauche à droite</strong>Sur une même ligne, qu’as-tu envie de garder ou de changer ?</div>
-        <div><strong>De haut en bas</strong>Dans chaque colonne, comment tes gestes traduisent-ils qui tu es et ce qui compte pour toi ?</div>
-      </div>`:''}
+        <div><strong>De haut en bas</strong>Lis chaque colonne à son tour. Tes actes reflètent-ils tes valeurs ? Qu’est-ce qui te pousse à agir ? Ces raisons rejoignent-elles tes valeurs ?</div>
+        <div><strong>De gauche à droite</strong>Compare tes réponses ligne par ligne. Qu’est-ce qui reste important pour toi ? Qu’aimerais-tu changer ? Choisis un écart à travailler.</div>
+      </div>${alignmentKey()}`:''}
       ${notes(step)}
     </div>`;
   }
