@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-JVgDc8yXo8YQ86u7L3W7XhjLZInileDt63hfHtSghYY=' 'sha256-6q4WZcdigdicvjeRiHoA4Arec8rMD0IYDj7sdPB2Bmo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-hSweOUmHQ/cMSA7X35rtiUTd7oEoYtAuwOaLC8ozKU8=' 'sha256-6q4WZcdigdicvjeRiHoA4Arec8rMD0IYDj7sdPB2Bmo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -478,6 +478,7 @@ dialog .line{margin-top:26px}
  #suivi .jpair:not(.jtotals),#suivi .jtools{grid-template-columns:1fr}
  #suivi .jnav{font-size:clamp(.77rem,3.5vw,.94rem);gap:0;padding:3px}
  #suivi .jpair small{min-height:0}
+ #suivi .jline textarea{min-height:7.5em}
  #suivi .jbudget{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));font-size:.8rem;line-height:1.28;gap:9px 4px;hyphens:auto}
  #suivi .jtotals{font-size:.83rem;gap:5px}
  #suivi .jtotals .jbox{padding:8px}
@@ -772,11 +773,11 @@ function defiPlan_(previous,today,duration) {
     return `<div class="stack">${heading3('Ma vie','Ma matrice 3?')}<p>Observe une semaine précise. Pour la vie souhaitée, imagine une semaine à l’horizon de ton choix. Tu peux commencer par une seule case.</p>
     ${nextTools()}
     <form data-task="journey" class="panel stack">
-      ${field('horizon','À quel horizon est-ce que je me projette ?',j.horizon,'Dans trois mois, par exemple')}
+      ${field('horizon','À quel horizon est-ce que je me projette ?',j.horizon,'Ex. Dans trois mois')}
       <details class="jexample"><summary>La matrice de Sika</summary>${questions3.map(([q,a,b,c,d])=>`<h3>${q}</h3><div class="jpair"><p><b>Aujourd’hui</b><br>${c}</p><p><b>En juin</b><br>${d}</p></div>`).join('')}</details>
-      ${questions3.map(([q,a,b],i)=>`<section class="jline"><h2>${q}</h2><div class="jpair">${[a,b].map((prompt,c)=>`<label class="field">${c?'Ma vie souhaitée':'Ma vie actuelle'}<small>${prompt}</small><textarea maxlength="240" rows="3" name="m${i}${c}">${esc(j['m'+i+c])}</textarea></label>`).join('')}</div></section>`).join('')}
+      ${questions3.map(([q,a,b],i)=>`<section class="jline"><h2>${q}</h2><div class="jpair">${[a,b].map((prompt,c)=>`<label class="field">${c?'Ma vie souhaitée':'Ma vie actuelle'}<small>${prompt}</small><textarea maxlength="240" rows="3" name="m${i}${c}" placeholder="Ex. ${esc(questions3[i][3+c])}">${esc(j['m'+i+c])}</textarea></label>`).join('')}</div></section>`).join('')}
       <section class="jbox stack"><h2>Mon premier pas</h2><p>Ton souhait donne une direction. Pour la semaine qui vient, choisis une action assez petite pour être essayée.</p>
-      ${field('step','Quel geste vais-je essayer ?',j.step,'Dessiner deux fois vingt minutes')}${field('slot','Quand et où ?',j.slot,'Lundi et mercredi après le dîner, dans la cuisine')}${field('source','À la place de quoi ?',j.source,'De vingt minutes de téléphone chaque soir choisi')}</section>
+      ${field('step','Quel geste vais-je essayer ?',j.step,'Ex. Dessiner 2 fois 20 min')}${field('slot','Quand et où ?',j.slot,'Ex. Après dîner, à table')}${field('source','À la place de quoi ?',j.source,'Ex. De 20 min de téléphone')}</section>
       ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer et voir mon essai':'Enregistrer et préparer mon essai'])}</form></div>`;
   }
   const fromClock=v=>{
