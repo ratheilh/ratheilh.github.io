@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-hSweOUmHQ/cMSA7X35rtiUTd7oEoYtAuwOaLC8ozKU8=' 'sha256-6q4WZcdigdicvjeRiHoA4Arec8rMD0IYDj7sdPB2Bmo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-g5k1jA7biikO7Kp4kuotPALSbMLqV7Iiu98TeWL7Igs=' 'sha256-CBOQIHO7ZxCHEJvRwaIaZXOQYwodYVhNuWlZ53dtogI='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -107,7 +107,7 @@ dialog .line{margin-top:26px}
 <p class="label">Mon espace personnel</p>
 <form id="request">
 <h1>Bienvenue</h1>
-<p>Tu as reçu une invitation ? Utilise l’adresse e-mail à laquelle tu l’as reçue pour créer ton compte ou retrouver ton suivi.</p>
+<p>Tu as déjà un compte ou une invitation ? Utilise la même adresse e-mail pour recevoir ton code. À la première connexion, tu pourras créer ton compte. Le questionnaire public seul ne crée pas de compte.</p>
 <label for="address">Adresse e-mail</label><input type="email" id="address" autocomplete="email" required maxlength="254" placeholder="prenom@exemple.com">
 <button>Recevoir mon code</button>
 <p class="note">L’accès est réservé aux personnes sélectionnées après le questionnaire.</p>
@@ -242,6 +242,7 @@ dialog .line{margin-top:26px}
 })();
 </script>
 
+<p class="note">L’import ajoute des candidatures. Inviter ou réinviter envoie un e-mail. Suspendre ferme l’accès en conservant le suivi. Dans la synthèse, les jours renseignés comprennent les jours sans séance prévue. Un suivi inactif ne donne pas accès aux réponses.</p>
 <div class="line"><input type="search" id="filter" aria-label="Rechercher par nom ou adresse e-mail" placeholder="Rechercher un nom ou une adresse"><div class="commands"><button id="progressToggle" hidden type="button" aria-pressed="false">Synthèse du suivi</button><button class="plain" id="reload">Actualiser</button></div></div>
 <p class="note" id="summary"></p>
 <p role="status" id="adminmsg" class="feedback"></p>
@@ -446,10 +447,10 @@ dialog .line{margin-top:26px}
 #coachBody li{margin:5px 0;overflow-wrap:anywhere}
 @media(max-width:780px){#suivi .profile-grid{grid-template-columns:1fr}}
 #suivi .jnav,#suivi .jtools,#suivi .jpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#suivi .jnav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;background:#e7f0e9;border-radius:14px;margin:0 0 22px}
+#suivi .jnav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;background:#e7f0e9;border-radius:14px;margin:0 0 22px}
 #suivi .jnav button{background:transparent;border-color:transparent;padding:8px 3px}
 #suivi .jnav [aria-current=page]{background:var(--pin);color:#fff}
-#suivi .jtools{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#suivi .jtools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #suivi .jbox,#suivi .jexample,#suivi .jsheet{padding:clamp(14px,2vw,22px);background:#edf5f0;border-radius:14px;overflow-wrap:anywhere}
 #suivi .jbox:nth-child(2),#suivi .jexample{background:#fbf4e9}
 #suivi .jbox p,#suivi .jline .jpair,#suivi .jexample>*+*,#suivi .jsheet>form{margin-top:13px}
@@ -487,7 +488,16 @@ dialog .line{margin-top:26px}
  #suivi .jbudget>:nth-child(4n){font-size:.74rem}
  #suivi fieldset:has([name=status]) .options{grid-template-columns:1fr 1fr}
 }
-@media(max-width:380px){#suivi .jbudget b{font-size:.68rem}#suivi .jnav{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){#suivi .jnav{grid-template-columns:repeat(6,minmax(0,1fr))}#suivi .jnav button{grid-column:span 2;line-height:1.2;overflow-wrap:normal}#suivi .jnav button:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:380px){#suivi .jbudget b{font-size:.68rem}}
+#suivi .scaleKey{position:sticky;top:0;z-index:2;padding:9px;background:#e7f0e9;color:#004d46;border-radius:10px;font-size:.86rem;text-align:center}
+#suivi .extra-row{border-top:1px solid var(--line);padding:14px 0}
+#suivi .extra-row .extra-label{grid-column:1/4;text-align:left;padding:8px}
+#suivi .extra-row button{font-size:.8rem;padding:4px}
+#suivi .extra-row .extra-a{text-align:center}
+#suivi .snapshot{display:flex;align-items:center;gap:9px;font-size:.93rem}
+#suivi .snapshot input{width:auto;flex-shrink:0}
+#suivi .dirty{display:block;font-size:.85rem;color:#8d361e;margin:5px 0}
 @media(max-height:520px){#suivi .jtotals{position:static}}
 </style>
 <script>
@@ -553,7 +563,7 @@ function defiPlan_(previous,today,duration) {
 }
   const oneDay = 86400000;
   const states = {done:'Fait',part:'En partie',miss:'Pas cette fois',moved:'Reporté',off:'Non prévu'};
-  const decisions = {keep:'Continuer',adjust:'Ajuster',new:'Changer de geste'};
+  const decisions = {keep:'Continuer',adjust:'Ajuster',new:'Changer de geste',pause:'Faire une pause',rethink:'Revoir ce que je souhaite'};
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stamp = date => Date.parse(date+'T00:00:00Z');
   const elapsed = w => Math.floor((stamp(data.today)-stamp(w.start))/oneDay);
@@ -591,30 +601,34 @@ function defiPlan_(previous,today,duration) {
       `<label class="choice"><input type="radio" name="${name}" value="${key}" ${key===selected?'checked':''} required>${label}</label>`
     ).join('')}</div></fieldset>`;
   function startView(){
-    const last=data.weeks[0], prior=last && last.review.next!=='new'?last:{who:life().m01,why:life().m21,what:last&&last.what===life().step?'':life().step,when:life().slot};
+    const last=data.weeks[0], prior=last && !['new','rethink'].includes(last.review.next)?last:{who:life().m01,why:life().m21,what:last&&last.what===life().step?'':life().step,when:life().slot};
     const plan=planFor('7'), tomorrow=plan.start>data.today;
     return `<div class="split">
       <div class="scene"><div>
         <p class="kicker">Qui ? Quoi ? Pourquoi ?</p>
-        <h1>${last?'Mon prochain défi':'Mon premier pas'}</h1>
+        <h1>${last?'Mon prochain défi':'Mon premier défi'}</h1>
         <p>${!last?'Choisis un geste à essayer cette semaine. Garde ton souhait à plus long terme dans ta matrice.':
+          last.review.next==='pause'?'Tu peux reprendre quand tu le souhaites. Rien ne démarre tant que tu n’as pas validé ce nouveau défi.':
+          last.review.next==='rethink'?'Relis ta matrice et choisis un geste adapté à ton souhait actuel.':
           last.review.next==='new'?'Tu as choisi de changer de geste. Quel petit pas as-tu envie de faire maintenant ?':
           last.review.next==='adjust'?'Tu as choisi d’ajuster ton geste. Essaie de modifier un seul détail pour qu’il trouve sa place dans tes journées.':
           'Tu as choisi de continuer. Garde ce qui a fonctionné et choisis la durée de ton prochain défi.'}</p>
         ${life().m11?'<p class="jtext"><b>Ma vie souhaitée</b><br>'+esc(life().m11)+'</p>':''}
         ${life().source?'<p class="jtext"><b>Le temps à dégager</b><br>'+esc(life().source)+'</p>':''}
-        <p>${tomorrow?'Ton nouveau défi commencera demain, à la fin du défi en cours.':'Ton défi commence aujourd’hui.'} Chaque jour, note ce que tu as pu faire.</p>
+        <p>${tomorrow?'Ton nouveau défi commencera demain, à la fin du défi en cours.':'Ton défi commence aujourd’hui.'} La période peut inclure une seule séance ou plusieurs. Si la première est demain, indique « Non prévu » aujourd’hui.</p>
       </div>${art}</div>
       <form data-task="start" class="panel stack">
         <h2 tabindex="-1">${last?'Mon engagement':'Mon engagement pour 7 jours'}</h2>
         ${notice}
-        ${last?choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
+        ${last?'<p>Sept jours pour essayer un changement, quatorze pour observer une régularité, un mois si les effets prennent du temps.</p>'+choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
         <p class="preview" aria-live="polite" id="otv-preview">${last?'Début le '+esc(full(plan,0))+'.':esc(preview(plan))}</p>
         <p class="quiet">${last?'Choisis une durée et précise ton geste.':'Seul le geste est obligatoire.'}</p>
-        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex : Une personne plus présente pour ses proches')}
-        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex : Appeler un proche pendant dix minutes',240,true)}
-        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex : Garder le contact malgré des journées chargées')}
-        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex : Après le dîner')}
+        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex. Une personne plus présente pour ses proches')}
+        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex. Appeler un proche pendant dix minutes',240,true)}
+        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex. Garder le contact malgré des journées chargées')}
+        ${field('when','À quel moment vais-je le faire ?',prior.when,'Ex. Après le dîner')}
+        ${field('sign','À quoi verrai-je que ce geste m’aide ?',prior.sign,'Ex. Une fois mon carnet fermé, j’ai envie de le rouvrir.')}
+        ${field('backup','Si un imprévu survient, que ferai-je ?',prior.backup,'Ex. Si mercredi est pris, je dessinerai jeudi.')}
         <div class="row"><button type="submit" class="main">${tomorrow?'Programmer pour demain':'Commencer mon défi'}</button>${last?btn('back','Revenir au point d’étape','link'):''}</div>
       </form></div>`;
   }
@@ -623,7 +637,8 @@ function defiPlan_(previous,today,duration) {
     return `<form data-task="day" class="stack">
       <h2>${dayIndex===n?'Aujourd’hui, ':''}${esc(selected)}</h2>
       ${choices('status','Ai-je fait le geste prévu ?',states,d.status)}
-      ${field('note','Ma note du jour',d.note,'Qu’est-ce qui m’a aidé ou gêné ?',500)}
+      <details class="jexample"><summary>Quel statut choisir ?</summary><p>« Non prévu » si aucune séance n’était prévue, même si tu veux noter une observation. « Pas cette fois » si la séance prévue n’a pas eu lieu. Sans saisie, la journée reste inconnue. Les jours à venir restent grisés.</p><p>Ex. Mercredi, choisis « Reporté ». Jeudi, choisis « En partie » et note « Séance du mercredi, 8 min sur 20 ». Un report déplace la séance sans en ajouter une.</p></details>
+      ${field('note','Que s’est-il passé ? Quel effet cela a-t-il eu sur moi ?',d.note,'Ex. Séance du mercredi, 8 min sur 20. J’ai envie de recommencer.',500)}
       <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
       ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
       ${notice}
@@ -638,13 +653,16 @@ function defiPlan_(previous,today,duration) {
       <p class="quiet">${weekIndex?'Tu peux relire ou compléter ce point d’étape.':'Prends un instant pour réfléchir aux '+w.days.length+' jours de ton défi.'} Seul le choix pour la suite est obligatoire.</p>
       <p class="jtext"><strong>Geste prévu</strong><br>${esc(w.what)}</p>
       ${w.baseline?.m11?'<p class="jtext"><strong>Souhait au départ</strong><br>'+esc(w.baseline.m11)+'</p>':''}
-      <p>Évalue le geste essayé. Tu pourras revoir ta vie souhaitée séparément dans ta matrice.</p>
-      ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Ex : Je me sens plus proche de ma famille.',800)}
-      ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Ex : Le rappel après le dîner m’a aidé.',800)}
+      ${w.sign?'<p class="jtext"><strong>Le signe que j’attendais</strong><br>'+esc(w.sign)+'</p>':''}
+      <details class="jexample"><summary>Relire mes journées</summary>${w.days.map((d,i)=>'<p class="jtext"><strong>'+esc(full(w,i))+'</strong> '+(states[d.status]||'Non renseigné')+'<br>'+esc(d.note)+'</p>').join('')}</details>
+      <p>Compare le geste prévu à ce que tu as fait et décris son effet. Ensuite, demande-toi si ton souhait a changé. Ex. Sika a dessiné 28 minutes sur les 40 prévues. Elle a envie de continuer. Les huit heures restent son souhait pour juin.</p>
+      ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Ex. Je me sens plus proche de ma famille.',800)}
+      ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Ex. Le rappel après le dîner m’a aidé.',800)}
       ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}
+      ${field('revisit','Quand et dans quelles circonstances vais-je y revenir ?',r.revisit,'Ex. Dimanche prochain, après avoir reçu mes horaires.')}
       <button type="submit" class="${r.next?'':'main'}">${r.next?'Mettre à jour mon point d’étape':'Enregistrer mon point d’étape'}</button>
       ${notice}
-      ${!weekIndex&&!r.next?'<p class="quiet">Tu pourras ensuite choisir un défi de 7 jours, de 14 jours ou d’un mois.</p>':''}
+      ${!weekIndex&&!r.next?'<p class="quiet">Le bilan ne lance aucun nouveau défi.</p>':''}
     </form>`;
   }
   function weekView(){
@@ -666,7 +684,7 @@ function defiPlan_(previous,today,duration) {
     const showNext=canStart(w);
     return `
       <div class="row lead">
-        <h1>${weekIndex?'Mes défis passés':future?'Mon prochain défi':n<length?'Mon défi':'Mon dernier défi'}</h1>
+        <h1>${weekIndex?'Mes défis passés':future?'Mon prochain défi':n<length?'Défi en cours':'Défi terminé'}</h1>
         ${data.weeks.length>1?`<select aria-label="Choisir un défi" id="otv-week">${data.weeks.map((v,i)=>`<option value="${i}" ${i===weekIndex?'selected':''}>${esc(range(v))} (${durationOf(v)})</option>`).join('')}</select>`:`<span class="quiet">${esc(range(w))}</span>`}
       </div>
       <div class="split">
@@ -674,6 +692,7 @@ function defiPlan_(previous,today,duration) {
           <div class="scene week"><div>
             <p class="kicker">Mon geste${!future&&n<length?' du jour':''}</p><h2>${esc(w.what)}</h2>
             ${w.when?`<p>${esc(w.when)}</p>`:''}
+            ${w.backup?'<p><b>Si un imprévu survient</b><br>'+esc(w.backup)+'</p>':''}
             ${w.who||w.why?`<details><summary>Ce qui me motive</summary>
               ${w.who?`<p><strong>Qui ai-je envie de devenir ?</strong><br>${esc(w.who)}</p>`:''}
               ${w.why?`<p><strong>Pourquoi ce geste ?</strong><br>${esc(w.why)}</p>`:''}
@@ -693,7 +712,7 @@ function defiPlan_(previous,today,duration) {
           <p class="recap">${Object.entries(states).map(([code,label])=>`<span>${marker(code)} ${label} (${count(code)})</span>`).join('')}</p>
           ${n>=last?`<div class="sub"><button type="button" data-go="day" aria-pressed="${mode==='day'}">Mes journées</button><button type="button" data-go="review" aria-pressed="${mode==='review'}">Point d’étape</button></div>`:'<div class="caption"></div>'}
           ${mode==='review'?reviewView(w):dayView(w,n)}
-          ${showNext?`<div class="resume"><p>Ton point d’étape est enregistré. Tu peux choisir la durée de ton prochain défi.</p>${btn('start','Choisir mon prochain défi','main')}</div>`:''}
+          ${showNext?`<div class="resume"><p>${w.review.next==='pause'?'Défi en pause. Tu peux revenir ici quand tu le souhaites.':'Ton point d’étape est enregistré.'}</p>${followUp(w.review.next)}</div>`:''}
         </div>`}
       </div>`;
   }
@@ -712,73 +731,81 @@ function defiPlan_(previous,today,duration) {
   const activities=['Sommeil','Travail rémunéré','Déplacements','Obligations domestiques et familiales','Repas et soins personnels','Moments choisis avec les proches','Repos, loisirs et écrans','Projet personnel','Marge et imprévus','Non estimé'];
   const worksheets=[
     ['La photographie de départ','Quelle semaine observes-tu ? Décris une scène où quelque chose qui compte pour toi a manqué de place.','Après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.'],
-    ['La cartographie de mes rôles','Quels rôles as-tu tenus dans cette scène ? Lequel a pris le dessus ?','Employée, proche aidante, dessinatrice. J’ai fait passer les dossiers avant le dessin.'],
-    ['La boussole des valeurs','Quelle valeur se voit dans tes actes ? Laquelle aimerais-tu exprimer davantage ?','Je tiens mes engagements envers les autres. Je veux aussi nourrir ma créativité.'],
+    ['La cartographie de mes rôles','Quels rôles as-tu tenus dans cette scène ? Lequel a pris le dessus ? Que veux-tu garder ou changer dans la place qu’il occupe ?','Employée, proche aidante, dessinatrice. J’ai fait passer les dossiers avant le dessin.'],
+    ['La boussole des valeurs','Choisis jusqu’à cinq valeurs, puis retiens les trois qui te guident le plus. Laquelle se voit dans tes actes ? Laquelle aimerais-tu exprimer davantage ?','Je tiens mes engagements envers les autres. Je veux aussi nourrir ma créativité.'],
     ['Le portrait en situation','Décris une demande, ta réaction et son effet sur le reste de ta journée.','J’ai accepté un second dossier avant de vérifier mon agenda. Le soir, je manquais de temps.'],
     ['L’identité en devenir','Qui souhaites-tu devenir ? À quel geste le remarquerais-tu ?','Je veux prendre mes envies au sérieux. Je consulterai mon agenda avant de dire oui.'],
     ['Le journal du réel','Pour une journée précise, note les horaires, les activités et les interruptions.','Lundi et mercredi, après le dîner, une demi-heure de téléphone chaque soir.'],
     ['Le budget des 168 heures','Où va ton temps sur sept jours ? Compte chaque minute une seule fois. Que remarques-tu ?','J’ai travaillé 43 heures. Sur mes deux heures de projet, aucune n’a servi à dessiner.'],
-    ['La semaine souhaitée','À ton horizon, où le temps irait-il ? Quels accords faudrait-il obtenir ?','En juin, huit heures pour mon projet. Je dois d’abord discuter de mes horaires et du trajet.'],
+    ['La semaine souhaitée','Que veux-tu préserver ? Que peux-tu déplacer seul ? Avec qui dois-tu en parler avant de changer tes horaires ?','En juin, huit heures pour mon projet. Je dois d’abord discuter de mes horaires et du trajet.'],
     ['L’enquête sur les raisons','Quelle intention explique ton choix ? Quel effet a-t-il réellement eu ?','Je voulais me détendre. Après avoir fait défiler mon écran, je me sentais toujours fatiguée.'],
     ['L’arbre des raisons','Demande-toi pourquoi ce changement compte. Reprends ta réponse et creuse une seconde fois.','Dessiner me permet de créer. Créer me donne un moment dont je choisis le rythme.'],
     ['La matrice 3 × 2','Relis les six cases. Quel écart entre aujourd’hui et ton souhait te parle le plus ?','J’ai préparé mes crayons. Ce qui me manque, c’est le temps passé à dessiner.'],
-    ['L’alignement vertical','Dans chaque colonne, comment tes gestes traduisent-ils tes valeurs et tes raisons ?','Si je veux créer à mon rythme, il me faut du temps pour dessiner sans me presser.'],
+    ['L’alignement vertical','Lis de haut en bas. Tes gestes reflètent-ils ton rôle ? Servent-ils ton intention ? Cette intention rejoint-elle tes valeurs ?','Si je veux créer à mon rythme, il me faut du temps pour dessiner sans me presser.'],
     ['L’alignement horizontal','Compare les deux colonnes ligne par ligne. Quel élément veux-tu préserver ?','Je veux garder le lien avec mes proches tout en demandant parfois un relais.'],
-    ['La carte des compromis','Que peux-tu déplacer ? Qui en subirait les conséquences ? Que protèges-tu ?','Je peux réduire mon temps d’écran sans toucher à mes nuits. Le rangement se discute à plusieurs.'],
-    ['La boussole de décision','Compare deux gestes possibles. Lequel respecte tes priorités et tes contraintes ?','Un cours demanderait un trajet de plus. Je commencerai à la table de la cuisine.'],
+    ['La carte des compromis','Sépare les horaires imposés, les changements à discuter et ce que tu peux décider toi-même.','Je peux réduire mon temps d’écran sans toucher à mes nuits. Le rangement se discute à plusieurs.'],
+    ['La boussole de décision','Compare deux gestes possibles. Qu’est-ce que chacun changerait pour toi ? Lequel est possible dès maintenant ?','Un cours demanderait un trajet de plus. Je commencerai à la table de la cuisine.'],
     ['Le contrat d’expérience','Quel geste précis testes-tu ? Quand, où et à la place de quoi ?','Lundi et mercredi après le dîner, je dessinerai vingt minutes à la place du téléphone.'],
     ['Le carnet d’expérience','Qu’avais-tu prévu ? Note les faits, même quand le geste est reporté.','Lundi, vingt minutes. Mercredi, report à jeudi. Jeudi, huit minutes avant une interruption.'],
     ['Le point d’étape','Qu’as-tu observé par rapport au geste prévu ? Que veux-tu garder ou ajuster ?','J’ai dessiné 28 minutes sur les 40 prévues. Les huit heures restent mon souhait pour juin.'],
-    ['La comparaison de scénarios','Imagine deux façons de poursuivre. Que se passe-t-il si la semaine se complique ?','Deux soirs fixes ou un lundi protégé avec un relais et un jeudi libre. Je choisis la seconde option.'],
-    ['Le rendez-vous avec soi','Quand reviendras-tu sur ta matrice ? Quel fait te fera réexaminer ton souhait ?','Le 9 juin ou dès que mon équipe me répondra sur mes horaires. Je comparerai deux semaines.']
+    ['La comparaison de scénarios','Pour les mêmes dates, décris deux façons de poursuivre. Compare leurs effets, puis choisis. Que se passe-t-il si la semaine se complique ?','Deux soirs fixes ou un lundi protégé avec un relais et un jeudi libre. Je choisis la seconde option.'],
+    ['Le rendez-vous avec soi','Réserve-toi un moment pour relire ta matrice, seul. Quand le feras-tu ? Quel fait te fera réexaminer ton souhait ?','Le 9 juin ou dès que mon équipe me répondra sur mes horaires. Je comparerai deux semaines.']
   ];
   const life=()=>data.journey||{};
   const minutesText=n=>n===0?'0 h':(n>=60?Math.floor(n/60)+' h':'')+(n%60?(n>=60?' ':'')+n%60+' min':'');
   const journeyRows=j=>{
     if(!j)return [];
-    const rows=[['Horizon',j.horizon]];
+    const rows=[['Sujet',j.subject],['Semaine observée',j.observed],['Ce qui s’est passé',j.fact],['Horizon',j.horizon]];
     questions3.forEach(([q],i)=>rows.push([q+' Actuellement',j['m'+i+'0']],[q+' Vie souhaitée',j['m'+i+'1']]));
     activities.forEach((label,i)=>{
       let value=['a','b'].map((c,k)=>j[c+i]?(k?'Souhaité ':'Actuel ')+minutesText(+j[c+i]):'').filter(Boolean).join(' / ');
       rows.push([label,value]);
     });
+    for(const x of j.extras||[])rows.push([x.label,[x.a!==''?'Actuel '+minutesText(+x.a):'',x.b!==''?'Souhaité '+minutesText(+x.b):''].filter(Boolean).join(' / ')||'À estimer']);
+    rows.push(['À préserver',j.protect],['Accords à trouver',j.agreement]);
     rows.push(['Compromis',j.trade],['Premier pas',j.step],['Quand',j.slot],['Temps à dégager',j.source]);
     worksheets.forEach(([title],i)=>rows.push([(i+1)+'. '+title,j['f'+(i+1)]]));
     return rows.filter(r=>r[1]);
   };
   window.otvJourneyRows=journeyRows;
   const recordView=j=>journeyRows(j).map(([k,v])=>`<p class="jtext"><strong>${esc(k)}</strong><br>${esc(v)}</p>`).join('');
-  const navItems={home:'Accueil',life:'Ma vie',trial:'Mon essai',report:'Mon bilan'};
+  const navItems={home:'Accueil',personality:'Ma personnalité',trial:'Mon premier défi',life:'Ma vie',report:'Mon bilan'};
   const nav3=()=>{
-    const current=mode==='home'?'home':['report','review'].includes(mode)?'report':['start','day'].includes(mode)?'trial':'life';
+    const current=mode.startsWith('personality')?'personality':mode==='home'?'home':['report','review'].includes(mode)?'report':['start','day'].includes(mode)?'trial':'life';
     return `<nav class="jnav" aria-label="Mon parcours">${Object.entries(navItems).map(([k,v])=>`<button type="button" data-go="j-${k}" ${k===current?'aria-current="page"':''}>${v}</button>`).join('')}</nav>`;
   };
   const jump=(key,label,cls='')=>btn('j-'+key,label,cls);
-  const startLink=()=>jump('trial',data.weeks.length?'Retrouver mon essai':'Préparer mon premier essai','main');
+  const followUp=next=>next==='rethink'?jump('life','Revoir ce que je souhaite','main')+jump('new','Préparer un nouveau défi','link'):jump('new',next==='pause'?'Reprendre quand je suis prêt':'Préparer la suite','main');
+  const startLink=()=>jump('trial',data.weeks.length?'Retrouver mon défi':'Préparer mon premier défi','main');
   const heading3=(k,t)=>`<p class="kicker">${k}</p><h1 tabindex="-1">${t}</h1>${notice}`;
-  const nextTools=()=>`<div class="jtools">${jump('hours','Simuler mes 168 heures')}${jump('sheets','Mes 20 fiches')}${btn('personality',profiles().length?'Voir mon profil':'Découvrir mon profil')}</div>`;
+  const nextTools=()=>`<div class="jtools">${jump('hours','Simuler mes 168 heures')}${jump('sheets','Mes 20 fiches')}</div>`;
   function journeyHome(){
     const j=life(),w=data.weeks[0],progress=questions3.flatMap((q,i)=>[j['m'+i+'0'],j['m'+i+'1']]).filter(Boolean).length;
-    return `<div class="stack"><div class="jhero panel stack">${heading3('Qui ? Quoi ? Pourquoi ?','Ma matrice 3?')}
-      <p>${progress?'Relis ce que tu vis et ce que tu souhaites. Tu peux ajuster ton premier pas à tout moment.':'Choisis un sujet qui compte pour toi. Pars de la dernière fois où tu as eu du mal à lui faire une place.'}</p>
-      <div class="jpair">${['Ma vie actuelle','Ma vie souhaitée'].map((title,c)=>`<div class="jbox"><h2>${title}</h2>${questions3.map(([q,...rest],i)=>`<p class="jtext"><strong>${q}</strong> ${esc(j['m'+i+c]||rest[c])}</p>`).join('')}</div>`).join('')}</div>
+    return `<div class="stack"><div class="jhero panel stack">${heading3('Qui ? Quoi ? Pourquoi ?','Ma matrice 3? en un coup d’œil')}
+      <p class="jtext">${j.subject?'<strong>'+esc(j.subject)+'</strong><br>':''}${progress?'Relis ce que tu vis et ce que tu souhaites. Tu peux ajuster ton premier pas à tout moment.':'Choisis un sujet qui compte pour toi. Pars de la dernière fois où tu as eu du mal à lui faire une place.'}</p>
+      <div class="jpair">${['Ma vie actuelle','Ma vie souhaitée'].map((title,c)=>`<div class="jbox"><h2>${title}</h2>${questions3.map(([q,...rest],i)=>`<p class="jtext"><strong>${q}</strong> ${j['m'+i+c]?esc(j['m'+i+c]):'<span class="quiet">'+esc(rest[c])+' À compléter.</span>'}</p>`).join('')}</div>`).join('')}</div>
       <div class="row">${jump('life',progress?'Revoir ma matrice':'Remplir ma matrice','main')}<span class="quiet">${progress} sur 6 cases renseignées</span></div></div>
-      <div class="panel stack"><h2>${w?.review.next?'Mon dernier bilan':w?'Mon essai':'Mon premier pas'}</h2><p class="jtext">${esc(w?.what||j.step||'Quel petit geste peux-tu essayer cette semaine ?')}</p>
+      <div class="panel stack"><h2>${w?.review.next?'Mon dernier bilan':w?(elapsed(w)<0?'Défi programmé':elapsed(w)>=w.days.length?'Défi terminé':'Défi en cours'):'Geste envisagé'}</h2><p class="jtext">${esc(w?.what||j.step||'Quel petit geste peux-tu essayer cette semaine ?')}</p>
       ${w?`<p class="quiet">${esc(range(w))}${w.review.next?' / '+decisions[w.review.next]:''}</p>`:''}
       <div class="row">${startLink()}${jump('report','Voir mon bilan','link')}</div></div>${nextTools()}</div>`;
   }
-  const save3=(title,next)=>`<div class="row"><button type="submit" class="main">${title}</button>${next?`<button type="submit" data-next="${next[0]}">${next[1]}</button>`:''}</div>`;
+  const remember='<label class="snapshot"><input type="checkbox" data-snapshot>Garder aussi une copie datée de ma matrice et de mes heures dans « Mon bilan » (10 dernières copies).</label>';
+  const savedCopies=()=> (data.versions||[]).map((j,i)=>'<details class="jexample"><summary>Copie du '+esc(j.updated.split('-').reverse().join('/'))+(j.subject?' / '+esc(j.subject):'')+'</summary>'+recordView(j)+'</details>').join('');
+  const save3=(title,next)=>`${remember}<div class="row"><button type="submit" class="main">${title}</button>${next?`<button type="submit" data-next="${next[0]}">${next[1]}</button>`:''}</div>`;
   function matrixView(){
     const j=life();
-    return `<div class="stack">${heading3('Ma vie','Ma matrice 3?')}<p>Observe une semaine précise. Pour la vie souhaitée, imagine une semaine à l’horizon de ton choix. Tu peux commencer par une seule case.</p>
+    return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}<p>Choisis un sujet et garde-le pour les deux colonnes. Pars d’une scène précise, puis regarde ta semaine. Imagine ensuite la semaine que tu aimerais vivre. Une case suffit pour commencer.</p>
     ${nextTools()}
     <form data-task="journey" class="panel stack">
-      ${field('horizon','À quel horizon est-ce que je me projette ?',j.horizon,'Ex. Dans trois mois')}
+      ${field('subject','Qu’est-ce qui compte pour moi en ce moment ?',j.subject,'Ex. Retrouver le plaisir de dessiner')}
+      ${field('observed','Quelle semaine ai-je observée ?',j.observed,'Ex. Du 3 au 9 mars')}
+      ${field('fact','La dernière fois, que s’est-il passé ?',j.fact,'Ex. Après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.')}
+      ${field('horizon','Quand voudrais-je vivre cette semaine ?',j.horizon,'Ex. Dans trois mois')}
       <details class="jexample"><summary>La matrice de Sika</summary>${questions3.map(([q,a,b,c,d])=>`<h3>${q}</h3><div class="jpair"><p><b>Aujourd’hui</b><br>${c}</p><p><b>En juin</b><br>${d}</p></div>`).join('')}</details>
       ${questions3.map(([q,a,b],i)=>`<section class="jline"><h2>${q}</h2><div class="jpair">${[a,b].map((prompt,c)=>`<label class="field">${c?'Ma vie souhaitée':'Ma vie actuelle'}<small>${prompt}</small><textarea maxlength="240" rows="3" name="m${i}${c}" placeholder="Ex. ${esc(questions3[i][3+c])}">${esc(j['m'+i+c])}</textarea></label>`).join('')}</div></section>`).join('')}
-      <section class="jbox stack"><h2>Mon premier pas</h2><p>Ton souhait donne une direction. Pour la semaine qui vient, choisis une action assez petite pour être essayée.</p>
+      <section class="jbox stack"><h2>Mon premier pas</h2><p>Ton souhait donne une direction. Pour la semaine qui vient, choisis une action simple. Enregistrer cette idée ne lance aucun défi. Tu pourras encore la préciser avant de commencer.</p>
       ${field('step','Quel geste vais-je essayer ?',j.step,'Ex. Dessiner 2 fois 20 min')}${field('slot','Quand et où ?',j.slot,'Ex. Après dîner, à table')}${field('source','À la place de quoi ?',j.source,'Ex. De 20 min de téléphone')}</section>
-      ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer et voir mon essai':'Enregistrer et préparer mon essai'])}</form></div>`;
+      ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer et voir mon défi':'Enregistrer et préparer mon défi'])}</form></div>`;
   }
   const fromClock=v=>{
     const s=v.trim().toLowerCase();
@@ -788,35 +815,64 @@ function defiPlan_(previous,today,duration) {
     const n=hm&&!s.endsWith(':')?+hm[1]*60+Number(hm[2]||0):/^\d{1,3}([.,]\d{1,3})?$/.test(s)?Math.round(Number(s.replace(',','.'))*60):/^\d{1,4}\s*min$/.test(s)?parseInt(s,10):NaN;
     return n<=10080?n:NaN;
   };
-  const clockText=n=>n==null?'':Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  const clockText=n=>n==null||n===''?'':Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
   const diffText=n=>n===0?'=':(n>0?'+':'−')+minutesText(Math.abs(n));
   const sikaA=[56,43,8,20,14,10,13,2,2,0],sikaB=[56,38,6,17,14,14,10,8,5,0];
+  const extraRow=(x={})=>`<div class="extra-row jbudget">
+    <input type="text" class="extra-label" aria-label="Nom de l’activité" placeholder="Ex. Spiritualité" maxlength="80" value="${esc(x.label)}"><button type="button" class="link" data-go="removeActivity">Retirer</button>
+    <b>Durée</b>${['a','b'].map((c,k)=>`<input type="text" class="extra-${c}" aria-label="${k?'Durée souhaitée':'Durée actuelle'}" placeholder="—" maxlength="12" value="${clockText(x[c])}">`).join('')}<span class="extra-delta"></span></div>`;
+  const markDraft=form=>{
+    changed=true;
+    if(form&&!form.querySelector('.dirty')){
+      const tip=document.createElement('span');tip.className='dirty';tip.setAttribute('role','status');tip.textContent='Modifications à enregistrer';
+      const b=form.querySelector('[type=submit]');if(b)b.before(tip);
+    }
+  };
   function hoursView(){
     const j=life();
     return `<div class="stack">${heading3('Ma vie','Mes 168 heures')}
-      <p>Sept jours font 168 heures. Répartis-les une seule fois par semaine, selon l’activité dominante. Tu peux enregistrer une estimation incomplète.</p>
+      <p>Commence par la semaine vécue. Ensuite, répartis les 168 heures d’une semaine telle que tu la souhaites${j.horizon?' ('+esc(j.horizon)+')':''}. Compte chaque moment une seule fois. Si tu écoutes un podcast dans le bus, choisis l’activité principale.</p>
+      <details class="jexample"><summary>Comment répartir mes heures ?</summary><p>Une case vide reste à estimer. Écris 0 si tu n’as consacré aucun temps à l’activité. « Non estimé » regroupe les heures dont tu ignores l’usage. « Marge et imprévus » inclut un retard ou du temps que tu veux garder libre.</p><p>S’il reste du temps, relis une journée. En cas de dépassement, cherche une durée comptée deux fois. Même à 168 h, vérifie que tes horaires sont compatibles et que les personnes concernées sont d’accord.</p></details>
       <details class="jexample"><summary>Les deux semaines de Sika</summary><div class="jbudget"><strong>Activité</strong><b>Actuel</b><b>Souhaité</b><b>Écart</b>${activities.map((a,i)=>`<span>${a}</span><span>${sikaA[i]} h</span><span>${sikaB[i]} h</span><span>${diffText((sikaB[i]-sikaA[i])*60)}</span>`).join('')}<b>Total</b><b>168 h</b><b>168 h</b><b>=</b></div>
       <p>Sika souhaite passer de deux à huit heures de projet d’ici juin. Pour commencer, elle remplace deux moments de téléphone par vingt minutes de dessin chacun. Ses horaires de travail restent à négocier.</p></details>
       <form data-task="journey" class="panel stack" id="m168">
-        <p class="quiet">Pour deux heures et demie, saisis 2:30 ou 2,5. Pour deux heures, saisis 2. Une case vide ne compte pas dans le total.</p>
+        <p class="quiet">Pour 2 h 30, écris 2:30 ou 2,5. Attention, 2,30 vaut 2 h 18. L’écart indique combien tu souhaites ajouter (+) ou retirer (−). Il apparaît quand les deux cases sont remplies.</p>
         <div class="jpair jtotals" role="status" aria-live="polite">${['Actuel','Souhaité'].map((label,i)=>`<div class="jbox"><b>${label}</b><strong id="total${i}"></strong><progress aria-label="${label}" max="10080" value="0"></progress><span id="rest${i}"></span></div>`).join('')}</div>
         <div class="jbudget"><b>Activité</b><b>Actuel</b><b>Souhaité</b><b>Écart</b>
-        ${activities.map((a,i)=>`<span>${a}</span>${['a','b'].map((c,k)=>`<input type="text" name="${c+i}" autocomplete="off" aria-label="${a}, ${k?'souhaité':'actuel'}" placeholder="0" maxlength="12" value="${clockText(j[c+i])}">`).join('')}<span id="delta${i}"></span>`).join('')}</div>
+        ${activities.map((a,i)=>`<span>${a}</span>${['a','b'].map((c,k)=>`<input type="text" name="${c+i}" autocomplete="off" aria-label="${a}, ${k?'souhaité':'actuel'}" placeholder="—" maxlength="12" value="${clockText(j[c+i])}">`).join('')}<span id="delta${i}"></span>`).join('')}</div>
+        <div id="extraRows">${(j.extras||[]).map(extraRow).join('')}</div>
+        <button type="button" data-go="addActivity">+ Ajouter une activité</button>
         <button type="button" data-go="copyHours">Copier l’actuel dans les cases souhaitées vides</button>
-        ${field('trade','Quels compromis et accords cette semaine suppose-t-elle ?',j.trade,'Qu’est-ce que je veux protéger ? Avec qui en parler ?')}
+        <h2>Comment faire de la place ?</h2>
+        ${field('protect','Qu’est-ce que je veux garder tel quel ?',j.protect,'Ex. Mes huit heures de sommeil par nuit.')}
+        ${field('trade','Que puis-je réduire ou déplacer moi-même ?',j.trade,'Ex. Poser mon téléphone vingt minutes plus tôt deux soirs.')}
+        ${field('agreement','De quel changement dois-je discuter, et avec qui ?',j.agreement,'Ex. Demander à mon équipe si je peux finir plus tôt le lundi.')}
         ${save3('Enregistrer mes semaines',['life','Enregistrer et revoir ma matrice'])}</form></div>`;
   }
   function measureHours(){
     const f=host.querySelector('#m168');if(!f)return;
     const totals=[0,0];
-    activities.forEach((a,i)=>{
-      const times=['a','b'].map((c,k)=>{
-        const input=f.elements[c+i],n=fromClock(input.value);
-        input.setCustomValidity(Number.isFinite(n)?'':'Indique entre 0 et 168 heures. Exemple : 2:40.');
+    function countPair(inputs,delta){
+      const times=inputs.map((input,k)=>{
+        const n=fromClock(input.value);
+        input.setCustomValidity(Number.isFinite(n)?'':'Indique une durée de 0 à 168 heures. Ex. 2:40.');
         totals[k]+=n;return n;
       });
-      f.querySelector('#delta'+i).textContent=Number.isFinite(times[1]-times[0])&&(f.elements['a'+i].value.trim()||f.elements['b'+i].value.trim())?diffText(times[1]-times[0]):'—';
-    });
+      delta.textContent=Number.isFinite(times[1]-times[0])&&inputs.every(input=>input.value.trim())?diffText(times[1]-times[0]):'—';
+    }
+    activities.forEach((a,i)=>countPair(['a','b'].map(c=>f.elements[c+i]),f.querySelector('#delta'+i)));
+    for(const row of f.querySelectorAll('.extra-row')){
+      const [label,a,b]=row.querySelectorAll('input');
+      label.setCustomValidity(!label.value.trim()&&(a.value.trim()||b.value.trim())?'Nomme cette activité pour l’enregistrer.':'');
+      countPair([a,b],row.querySelector('.extra-delta'));
+    }
+
+
+
+
+
+
+
     totals.forEach((t,i)=>{
       const out=f.querySelector('#total'+i),rest=f.querySelector('#rest'+i);
       out.textContent=Number.isFinite(t)?minutesText(t):'À vérifier';
@@ -826,11 +882,17 @@ function defiPlan_(previous,today,duration) {
     });
   }
   host.addEventListener('input',e=>{if(e.target.closest('#m168'))measureHours()});
+  host.addEventListener('change',e=>{
+    const el=e.target;
+    if(el.matches('#m168 .jbudget input:not(.extra-label)')&&el.value.trim()&&Number.isFinite(fromClock(el.value))){
+      el.value=clockText(fromClock(el.value));measureHours();
+    }
+  });
   function sheetView(){
     const j=life(),count=worksheets.filter((_,i)=>j['f'+(i+1)]).length;
-    return `<div class="stack">${heading3('Ma vie','Mes 20 fiches')}<p>Choisis une fiche et enregistre-la à ton rythme. ${count} sur 20 renseignées.</p>
+    return `<div class="stack">${heading3('Ma vie','Mes 20 fiches')}<p>Chaque fiche conserve sa propre note. Les liens ouvrent les outils du parcours. Pour suivre tes journées, commence ton défi dans « Mon premier défi ». ${count} sur 20 renseignées.</p>
     ${worksheets.map(([name,prompt,example],i)=>{
-      const n=i+1,key='f'+n,link=n===4?['personality','Découvrir mon profil']:[7,8,19].includes(n)?['j-hours','Simuler mes 168 heures']:[16,17].includes(n)?['j-trial','Mon essai']:[18,20].includes(n)?['j-report','Mon bilan']:['j-life','Ma matrice'];
+      const n=i+1,key='f'+n,link=n===4?['j-personality','Découvrir mon profil']:[7,8,19].includes(n)?['j-hours','Simuler mes 168 heures']:[16,17].includes(n)?['j-trial','Mon premier défi']:[18,20].includes(n)?['j-report','Mon bilan']:['j-life','Ma matrice'];
       const group=({1:'Observer',2:'Qui ?',6:'Quoi ?',9:'Pourquoi ?',11:'Relier les réponses',16:'Essayer et apprendre'})[n];
       return `${group?`<h2>${group}</h2>`:''}<details class="jsheet"><summary>${String(n).padStart(2,'0')} &nbsp; ${name}${j[key]?' <span aria-label="renseignée">✓</span>':''}</summary><form class="stack" data-task="journey">
       <p>${prompt}</p><details class="jexample"><summary>L’exemple de Sika</summary><p>${example}</p></details>
@@ -839,16 +901,19 @@ function defiPlan_(previous,today,duration) {
   }
   function reportView(){
     const weeks=data.weeks;
-    return `<div class="stack">${heading3('Mon parcours','Mon bilan')}<p>Compare ce que tu as fait au geste prévu pour cet essai. Reviens ensuite à ta matrice pour décider si ton souhait a changé.</p>
-    ${weeks.length?'':`<div class="panel stack"><p>Ton premier point d’étape s’ouvrira le dernier jour de ton essai.</p>${startLink()}</div>`}
+    return `<div class="stack">${heading3('Mon parcours','Mon bilan')}<p>Compare ce que tu as fait au geste prévu pour ce défi. Reviens ensuite à ta matrice pour décider si ton souhait a changé.</p>
+    <details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>${recordView(life())||'<p>Commence par une case dans « Ma vie ».</p>'}</details>${savedCopies()}
+    ${weeks.length?'':`<div class="panel stack"><p>Ton premier point d’étape s’ouvrira le dernier jour de ton défi.</p>${startLink()}</div>`}
     ${weeks.map((w,i)=>{
       const ready=elapsed(w)>=w.days.length-1,r=w.review;
       return `<article class="panel stack"><p class="kicker">${esc(range(w))}</p><h2>${esc(w.what)}</h2>
         <p>${Object.entries(states).map(([s,label])=>label+' ('+w.days.filter(d=>d.status===s).length+')').join(' / ')}</p>
+        <p class="quiet">Ces nombres comptent les journées renseignées, même sans séance prévue. Une journée sans réponse reste inconnue.</p>
         ${w.baseline?`<details class="jexample"><summary>Ma matrice et mes heures au départ</summary>${recordView(w.baseline)||'<p>Aucune case remplie au départ.</p>'}</details>`:''}
         ${r.change?`<p class="jtext"><b>Ce qui a changé</b><br>${esc(r.change)}</p>`:''}
         ${r.next?`<p>Suite choisie <strong>${decisions[r.next]}</strong></p>`:ready?'':`<p>Point d’étape le ${esc(full(w,w.days.length-1))}.</p>`}
-        <div class="row">${jump('week'+i,ready?r.next?'Revoir mon point d’étape':'Faire mon point d’étape':'Consulter mes journées')}${i===0&&ready&&r.next?jump('new','Préparer la suite','main'):''}</div></article>`;
+        ${r.revisit?'<p class="jtext"><strong>Quand y revenir ?</strong><br>'+esc(r.revisit)+'</p>':''}
+        <div class="row">${jump('week'+i,ready?r.next?'Revoir mon point d’étape':'Faire mon point d’étape':'Consulter mes journées')}${i===0&&ready&&r.next?followUp(r.next):''}</div></article>`;
     }).join('')}${jump('life','Revoir ma matrice')}</div>`;
   }
   function journeyView(){
@@ -856,6 +921,7 @@ function defiPlan_(previous,today,duration) {
     return nav3()+(views[mode]||weekView)()+`<div class="jfoot">${btn('coachingConsent','Mon suivi personnalisé','link')}</div>`;
   }
   function navigate3(route){
+    if(route==='personality')profileIndex=0;
     if(route==='trial'||route==='new'){
       openWeek(0);
       if(route==='new'&&data.weeks[0]&&canStart(data.weeks[0]))mode='start';
@@ -893,7 +959,7 @@ function defiPlan_(previous,today,duration) {
     const item=(label,value)=>value?'<p><strong>'+esc(label)+'</strong> '+esc(String(value))+'</p>':'';
     return '<div class="panel stack"><h1>Mes informations</h1>'+notice+item('Mon compte',data.email)+item('Mon nom',data.name)+
       (journeyRows(life()).length?'<details><summary>Ma matrice, mes semaines et mes fiches</summary>'+recordView(life())+'</details>':'')+
-      data.weeks.map(w=>'<details><summary>'+esc(range(w))+'</summary>'+(w.baseline?recordView(w.baseline):'')+item('Qui ?',w.who)+item('Quoi ?',w.what)+item('Pourquoi ?',w.why)+item('Quand ?',w.when)+
+      savedCopies()+data.weeks.map(w=>'<details><summary>'+esc(range(w))+'</summary>'+(w.baseline?recordView(w.baseline):'')+item('Qui ?',w.who)+item('Quoi ?',w.what)+item('Pourquoi ?',w.why)+item('Quand ?',w.when)+item('Signe attendu',w.sign)+item('En cas d’imprévu',w.backup)+item('Quand y revenir ?',w.review?.revisit)+
         w.days.map((d,i)=>item(full(w,i),[states[d.status],d.note].filter(Boolean).join(' '))).join('')+
         item('Changements',w.review?.change)+item('Ce qui m’a aidé ou freiné',w.review?.obstacle)+item('Suite',decisions[w.review?.next])+'</details>').join('')+
       profiles().map(r=>'<details><summary>Mon profil du '+esc(pdate(r))+'</summary>'+
@@ -902,22 +968,23 @@ function defiPlan_(previous,today,duration) {
       '<p>Pour faire rectifier ou supprimer tes données, contacte le responsable du programme.</p>'+btn('returnTracking','Revenir à mon compte','link')+'</div>';
   }
   function personalityForm(){
-    return '<div class="panel stack"><div class="row"><h1>Mon profil de personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p>Décris ton comportement habituel, et non la personne que tu aimerais être. Les 30 affirmations sont inspirées de l’inventaire IPIP Big Five ; cette adaptation sert à la réflexion personnelle, pas à un diagnostic.</p><form data-task="personality" class="stack">'+notice+
+    return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p>Pense à tes habitudes. Si la phrase dit « Je ne… », être d’accord signifie que la phrase entière te ressemble. Ces 30 affirmations inspirées de l’inventaire IPIP Big Five servent à la réflexion personnelle. Seul le bouton à la fin enregistre tes réponses.</p><form data-task="personality" class="stack">'+notice+
       '<ol class="quiet person-scale">'+P.response.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol>'+
+      '<div class="scaleKey">1 = Pas du tout d’accord<br>5 = Tout à fait d’accord</div>'+
       P.order.map((n,j)=>'<fieldset class="person-question"><legend>'+(j+1)+'. '+esc(P.questions[n-1])+'</legend><div class="options person-options">'+P.response.map((r,i)=>'<label class="choice"><input type="radio" name="'+pid(n)+'" value="'+(i+1)+'" aria-label="'+esc(r)+'" required>'+(i+1)+'</label>').join('')+'</div></fieldset>').join('')+
       '<button type="submit" class="main" name="shareProfile" value="yes">Enregistrer et partager mon profil et mes réponses</button>'+btn('returnTracking','Quitter sans enregistrer','link')+'</form></div>';
   }
   function personalityView(){
     const list=profiles(), r=list[profileIndex]||list[0];
-    if(!r)return '<div class="panel stack"><h1>Découvrir mon profil</h1><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+btn('personalityForm','Commencer le questionnaire','main')+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
+    if(!r)return '<div class="panel stack"><h1>Ma personnalité</h1><h2>Découvrir mon profil</h2><p>Tu peux faire le test maintenant ou passer directement à ton défi. Pour obtenir ton profil, réponds aux 30 affirmations puis enregistre tes réponses en une fois.</p><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+btn('personalityForm','Commencer le questionnaire','main')+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
     const values=P.dimensions.every(a=>Number.isFinite(r.scores[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
     if(!values)return '<div class="panel"><h2>Profil indisponible</h2>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
     const d=r.reflection||{};
-    return '<div class="panel stack"><div class="row"><h1>Mon profil de personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p class="quiet">Réponses du '+esc(pdate(r))+'. Les scores sont indiqués sur 5, sans norme ni classement.</p>'+
+    return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p class="quiet">Réponses du '+esc(pdate(r))+'. Les scores sont indiqués sur 5, sans norme ni classement. Un 4 indique que tes réponses tendent vers le pôle de droite. Les deux extrémités décrivent des façons d’agir.</p>'+
     (list.length>1?'<label class="field">Bilan consulté <select id="personality-history">'+list.map((v,i)=>'<option value="'+i+'" '+(i===profileIndex?'selected':'')+'>'+esc(pdate(v))+'</option>').join('')+'</select></label>':'')+
     '<div class="profile-grid"><section><h2>Les cinq dimensions</h2>'+P.dimensions.map(a=>{const v=r.scores[a[0]];return '<div class="profile-dim"><div class="score-head"><strong title="'+esc(a[2])+'">'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" role="img" aria-label="'+esc(a[1]+': '+scoreText(v))+'"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></div>'}).join('')+'</section><section class="profile-radar"><h2>Vue radar</h2>'+P.radar(r.scores)+'</section></div>'+
     '<h2>Mes pistes de réflexion</h2><div class="profile-cards">'+P.dimensions.map(a=>'<article><strong>'+esc(a[1])+'</strong><p>'+esc(a[5])+'</p></article>').join('')+'</div>'+
-    '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2>'+notice+
+    '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2><p>Pense à une situation où ce résultat te ressemble et à une autre où tu agis autrement. Si tu refais le test, précise ce qui a changé dans tes journées depuis la dernière fois.</p>'+notice+
     field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'',800)+
     '<button type="submit" class="main">Enregistrer et partager mes réflexions</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+btn('personalityForm','Refaire le questionnaire','link')+'</div>';
   }
@@ -949,7 +1016,7 @@ function defiPlan_(previous,today,duration) {
       (elapsed(w)===w.days.length-1 && (w.review.next || w.days[dayIndex].status))?'review':'day';
   }
   function allowChange(){
-    return !changed || window.confirm('Quitter sans enregistrer tes modifications ?');
+    return !changed || window.confirm('Quitter sans enregistrer tes modifications ? Pour les garder, choisis « Annuler » puis enregistre.');
   }
   function disable(busy){
     saving=busy;
@@ -981,7 +1048,7 @@ function defiPlan_(previous,today,duration) {
         move=true;
       }else if(task==='journey'){
         if(!data.journey)throw Error('Sauvegarde non confirmée. Vérifie ta connexion puis réessaie.');
-        message=mode==='hours'?'Tes semaines sont enregistrées.':mode==='sheets'?'Ta fiche est enregistrée.':'Ta matrice est enregistrée.';
+        message=payload.snapshot?'Modifications enregistrées et copie conservée dans « Mon bilan ».':mode==='hours'?'Tes semaines sont enregistrées.':mode==='sheets'?'Ta fiche est enregistrée.':'Ta matrice est enregistrée.';
         if(after)navigate3(after);
         move=true;
       }else if(task==='personality'||task==='personalityReview'){
@@ -1005,7 +1072,7 @@ function defiPlan_(previous,today,duration) {
       const drafts=task==='journey'&&mode==='sheets'?Array.from(host.querySelectorAll('.jsheet textarea')).filter(t=>!Object.hasOwn(payload.patch,t.name)&&t.value!==t.defaultValue).map(t=>[t.name,t.value]):[];
       render(message);
       for(const [key,value] of drafts){
-        const t=host.querySelector('[name="'+key+'"]');t.value=value;t.closest('.jsheet').open=true;changed=true;
+        const t=host.querySelector('[name="'+key+'"]');t.value=value;t.closest('.jsheet').open=true;markDraft(t.form);
       }
       if(task==='journey'&&mode==='sheets'){
         const key=Object.keys(payload.patch)[0],sheet=host.querySelector('[name="'+key+'"]')?.closest('.jsheet');
@@ -1022,7 +1089,7 @@ function defiPlan_(previous,today,duration) {
       if(sequence===sid)disable(false);
     }
   }
-  host.addEventListener('input',e=>{if(e.target.closest('form'))changed=true});
+  host.addEventListener('input',e=>{if(e.target.closest('form'))markDraft(e.target.closest('form'))});
   host.addEventListener('change',e=>{
     if(e.target.id==='personality-history'&&!saving){if(!allowChange()){e.target.value=String(profileIndex);return}profileIndex=Number(e.target.value);render();return}
     if(e.target.name==='duration'&&!saving){
@@ -1039,10 +1106,25 @@ function defiPlan_(previous,today,duration) {
     if(!b||b.disabled||saving)return;
     const go=b.dataset.go, w=data.weeks[weekIndex];
     if(go==='booking'){window.openBooking();return}
+    if(go==='addActivity'||go==='removeActivity'){
+      const f=b.closest('form'),rows=f.querySelector('#extraRows');
+      if(go==='addActivity'){
+        if(rows.children.length>=40){window.alert('Tu peux ajouter jusqu’à 40 activités.');return}
+        rows.insertAdjacentHTML('beforeend',extraRow());rows.lastElementChild.querySelector('input').focus();
+      }else{
+        const row=b.closest('.extra-row');
+        if([...row.querySelectorAll('input')].some(i=>i.value.trim())&&!window.confirm('Retirer cette ligne et ses heures ? Enregistre ensuite pour confirmer.'))return;
+        row.remove();f.querySelector('[data-go=addActivity]').focus();
+      }
+      markDraft(f);measureHours();return
+    }
     if(go==='copyHours'){
       const f=b.closest('form');
       activities.forEach((a,i)=>{if(!f.elements['b'+i].value.trim())f.elements['b'+i].value=f.elements['a'+i].value});
-      changed=true;measureHours();return;
+      for(const row of f.querySelectorAll('.extra-row')){
+        const [,cur,wish]=row.querySelectorAll('input');if(!wish.value.trim())wish.value=cur.value;
+      }
+      markDraft(f);measureHours();return;
     }
     if(go==='declineSharing'){
       if(sharingReminder)save('coachingConsent',{granted:false});
@@ -1090,8 +1172,12 @@ function defiPlan_(previous,today,duration) {
       if(e.target.id==='m168'){
         measureHours();if(!e.target.reportValidity())return;
         for(const k of Object.keys(payload))if(/^[ab][0-9]$/.test(k))payload[k]=payload[k].trim()?String(fromClock(payload[k])):'';
+        const duration=input=>input.value.trim()?String(fromClock(input.value)):'';
+        payload.extras=Array.from(e.target.querySelectorAll('.extra-row'),row=>{
+          const [label,a,b]=row.querySelectorAll('input');return {label:label.value.trim(),a:duration(a),b:duration(b)};
+        }).filter(x=>x.label);
       }
-      save(task,{patch:payload},e.submitter?.dataset.next);return;
+      save(task,{patch:payload,snapshot:!!e.target.querySelector('[data-snapshot]:checked')},e.submitter?.dataset.next);return;
     }
     if(task==='personality'){
       const share=e.submitter?.name==='shareProfile' && e.submitter.value==='yes';
@@ -1537,12 +1623,12 @@ async function refreshVisit(){
 function bookingText(start,mode){
   const day=bookingDate(start,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const where=mode==='online'?'En ligne sur Google Meet':mode==='onsite'?'En présentiel\n'+$('bookingPlace').textContent:'';
-  return day.charAt(0).toUpperCase()+day.slice(1)+'\n'+bookingRange(start)+(where?'\n'+where:'');
+  return day.charAt(0).toUpperCase()+day.slice(1)+'\n'+bookingRange(start)+' (Cotonou)'+(new Date(start).getTimezoneOffset()===-60?'':'\nHeure locale du même rendez-vous — '+new Date(start).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))+(where?'\n'+where:'');
 }
 function reviewBooking(){
   const mode=bookingMode();
   $('bookingConfirm').disabled=bookingBusy||!chosenSlot||!mode;
-  $('bookingSummary').textContent=chosenSlot?bookingText(chosenSlot,mode):'';
+  $('bookingSummary').textContent=chosenSlot?'Créneau sélectionné, à confirmer.\n'+bookingText(chosenSlot,mode):'';
 }
 function bookingPage(index){
   if(bookingBusy||!bookingWeeks[index])return;
@@ -1679,6 +1765,7 @@ async function openCoach(r){
       rows.forEach(([key,value])=>add(part,key,value));root.append(part);
     };
     appendJourney(target,result.journey,'Matrice 3?, semaines et fiches');
+    (result.versions||[]).forEach(j=>appendJourney(target,j,'Copie du '+j.updated));
     target.append(elem('h3','','Bilans de personnalité'));
     const profiles=result.personality||[];
     if(!profiles.length)target.append(elem('p','','Aucun test enregistré.'));
@@ -1708,12 +1795,12 @@ async function openCoach(r){
     target.append(elem('h3','','Défis et points d’étape'));
 
     if(!result.weeks.length)target.append(elem('p','','Aucun défi commencé.'));
-    const labels={done:'Fait',part:'En partie',miss:'Pas cette fois',moved:'Reporté',off:'Non prévu','':'Non renseigné'},next={keep:'Continuer',adjust:'Ajuster',new:'Changer de geste'};
+    const labels={done:'Fait',part:'En partie',miss:'Pas cette fois',moved:'Reporté',off:'Non prévu','':'Non renseigné'},next={keep:'Continuer',adjust:'Ajuster',new:'Changer de geste',pause:'Faire une pause',rethink:'Revoir ce que je souhaite'};
     result.weeks.forEach(w=>{
       const section=elem('section','',''),details=elem('details','','');
       section.append(elem('strong','',w.start+' ('+w.days.length+' jours)'));
-      add(section,'Qui ?',w.who);add(section,'Quoi ?',w.what);add(section,'Pourquoi ?',w.why);add(section,'Quand ?',w.when);
-      appendJourney(section,w.baseline,'Situation au début de cet essai');
+      add(section,'Qui ?',w.who);add(section,'Quoi ?',w.what);add(section,'Pourquoi ?',w.why);add(section,'Quand ?',w.when);add(section,'Signe attendu',w.sign);add(section,'En cas d’imprévu',w.backup);add(section,'Quand y revenir ?',w.review?.revisit);
+      appendJourney(section,w.baseline,'Situation au début de ce défi');
       details.append(elem('summary','','Voir les journées et notes'));
       w.days.forEach((d,i)=>{
         const date=new Date(Date.parse(w.start+'T00:00:00Z')+i*86400000).toISOString().slice(0,10);
