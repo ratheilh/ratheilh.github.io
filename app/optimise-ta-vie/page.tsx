@@ -63,7 +63,7 @@ export default function OptimiseTaVie() {
               <li><strong>Pourquoi</strong> ai-je fait ces choix ?</li>
             </ul>
             <a className={styles.action} href="#questionnaire">
-              Commencer le questionnaire <span aria-hidden="true">↓</span>
+              Découvrir la démarche <span aria-hidden="true">↓</span>
             </a>
           </div>
           <Image src={illustration} alt="Une femme sur un sentier au bord de la lagune regarde le soleil couchant." width={1536} height={1024} preload className={styles.picture} />
@@ -71,14 +71,18 @@ export default function OptimiseTaVie() {
 
         <section id="questionnaire" className={styles.questionnaire} aria-labelledby="titre-questionnaire">
           <div className={styles.heading}>
-            <h2 id="titre-questionnaire">Le questionnaire</h2>
+            <h2 id="titre-questionnaire">Questionnaire de découverte et de candidature</h2>
             <a href={formUrl} target="_blank" rel="noopener noreferrer">
               Ouvrir dans Google Forms <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <p className={styles.invitation}>
-            Si tu souhaites participer au programme, indique ton adresse e-mail à la fin du questionnaire.
-            Les personnes retenues recevront par e-mail la brochure et les instructions pour créer leur compte et suivre leurs progrès.
+          <p className={styles.invitation} style={{ textAlign: "justify" }}>
+            Pense à un moment où ce qui compte pour toi a manqué de place. Par exemple, « Mardi, j’ai continué à travailler pendant le repas. »
+            Quel geste pourrais-tu essayer la prochaine fois ? À quoi verras-tu qu’il t’aide ?
+          </p>
+          <p className={styles.invitation} style={{ textAlign: "justify" }}>
+            <strong>Pour demander à participer</strong>, laisse ton adresse e-mail à la fin. Si ta candidature est retenue,
+            tu recevras la brochure et une invitation à créer ton compte. Tu pourras alors explorer les 30 affirmations de « Ma personnalité » ou commencer directement ton premier défi.
           </p>
           <iframe
             className={styles.form}
