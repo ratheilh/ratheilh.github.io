@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-y9V9NxN1wI5vwtOu0c1FsTa/55EvLVGtOLMKe3FRZ60=' 'sha256-95d+/7AMb9t2fZ7WjGoGxNHDYEnYyT/fXxFMGU7v+no='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-D4SRF8NtpwIZMBWUwKtFf7RJ4T6G7Aa5DLrXeFODoqs=' 'sha256-exYmqw+0l0qpBY0sLE2y74rKeh0rSWDlVhFQ8Np0OlY='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -107,7 +107,7 @@ dialog .line{margin-top:26px}
 <p class="label">Mon espace personnel</p>
 <form id="request">
 <h1>Bienvenue</h1>
-<p>Tu as déjà un compte ou une invitation ? Utilise la même adresse e-mail pour recevoir ton code. À la première connexion, tu pourras créer ton compte. Le questionnaire public seul ne crée pas de compte.</p>
+<p>Tu as déjà un compte ou une invitation ? Pour recevoir ton code, saisis l’adresse à laquelle tu as reçu ton invitation, même si tu utilises une autre adresse pour Google. À la première connexion, tu pourras créer ton compte. Le questionnaire public seul ne crée pas de compte.</p>
 <label for="address">Adresse e-mail</label><input type="email" id="address" autocomplete="email" required maxlength="254" placeholder="prenom@exemple.com">
 <button>Recevoir mon code</button>
 <p class="note">L’accès est réservé aux personnes sélectionnées après le questionnaire de découverte et de candidature.</p>
@@ -128,7 +128,7 @@ dialog .line{margin-top:26px}
 <label for="nickname">Prénom ou pseudonyme</label><input id="nickname" autocomplete="nickname" maxlength="60" required>
 <div class="sharing-info" id="sharingInfo">
 <strong>Mon accompagnement personnalisé</strong>
-<p>Je choisis ce que j’enregistre. Dans le strict cadre de mon accompagnement, Vinasétan Ratheil Houndji, responsable du programme, peut consulter ma matrice 3?, mes semaines de 168 heures, mes fiches, mes objectifs, motivations, habitudes, défis, journées, notes et bilans. Si je fais le test de personnalité, il peut aussi lire mes réponses, mon profil et mes réflexions enregistrées.</p>
+<p>Je choisis ce que je renseigne. Mes brouillons restent privés sur mon appareil. Vinasétan Ratheil Houndji, responsable du programme, peut consulter les informations que j’enregistre dans le strict cadre de mon accompagnement. Cela comprend ma matrice 3?, mes semaines de 168 heures, mes fiches, mes objectifs, motivations, habitudes, défis, journées, notes et bilans. Si je fais le test de personnalité, il peut aussi lire mes réponses, mon profil et mes réflexions enregistrées.</p>
 <p>Je peux retirer mon accord dans « Mon suivi personnalisé ». Le suivi et l’accès du responsable à ces informations dans mon espace s’arrêtent. Je peux lui demander leur suppression.</p>
 </div>
 <label class="sharing-choice"><input id="acceptSharing" type="checkbox" autocomplete="off" aria-describedby="sharingInfo" required>J’accepte ce partage pour participer au programme.</label>
@@ -468,7 +468,7 @@ dialog .line{margin-top:26px}
 #suivi .jnav,#suivi .jtools,#suivi .jpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #suivi .jnav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;background:#e7f0e9;border-radius:14px;margin:0 0 22px}
 #suivi .jnav button{background:transparent;border-color:transparent;padding:8px 3px}
-#suivi .jnav [aria-current=page]{background:var(--pin);color:#fff}
+#suivi .jnav [aria-current=page],#suivi .jnav button[aria-current=page]:enabled:hover{background:var(--pin);color:#fff}
 #suivi .jtools{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #suivi .challenge-card{overflow-wrap:anywhere}
 #suivi .challenge-card h3{font-size:1.22rem;color:var(--pin);line-height:1.3}
@@ -707,7 +707,7 @@ function defiPlan_(previous,today,duration) {
   const elapsed = w => Math.floor((stamp(data.today)-stamp(w.start))/oneDay);
   const fmt = (w,i,options) => new Date(stamp(w.start)+i*oneDay).toLocaleDateString('fr-FR',{...options,timeZone:'UTC'});
   const full = (w,i) => fmt(w,i,{weekday:'long',day:'numeric',month:'long'});
-  const durationName = {7:'7 jours',14:'14 jours',month:'1 mois'};
+  const durationName = {7:'7 jours',14:'14 jours',month:'Un mois calendaire'};
   const range = (w,length=w.days.length) => {
     const last=length-1;
     const crossYear=w.start.slice(0,4)!==new Date(stamp(w.start)+last*oneDay).toISOString().slice(0,4);
@@ -788,7 +788,7 @@ function defiPlan_(previous,today,duration) {
       <div class="scene"><div>
         <p class="kicker">Qui ? Quoi ? Pourquoi ?</p>
         <h1>${last?'Mon prochain défi':'Mon premier défi'}</h1>
-        <p>${!last?'Choisis un geste à essayer cette semaine. Garde ton souhait à plus long terme dans ta matrice.':
+        <p>${!last?'Choisis un geste pour les sept prochains jours. Tu pourras préciser ton souhait à plus long terme quand « Ma vie » sera accessible.':
           last.review.next==='pause'?'Tu peux reprendre quand tu le souhaites. Rien ne démarre tant que tu n’as pas validé ce nouveau défi.':
           last.review.next==='rethink'?'Relis ta matrice et choisis un geste adapté à ton souhait actuel.':
           last.review.next==='new'?'Tu as choisi de changer de geste. Quel petit pas as-tu envie de faire maintenant ?':
@@ -802,7 +802,7 @@ function defiPlan_(previous,today,duration) {
         <h2 tabindex="-1">${last?'Mon engagement':'Mon engagement pour 7 jours'}</h2>
         ${notice}
         ${last&&availableSteps().length?'<p class="quiet">Ton nouveau défi aura ses propres dates, ses journées et son bilan.</p>':''}
-        ${last?'<p>Sept jours pour essayer un changement, quatorze pour observer une régularité, un mois si les effets prennent du temps.</p>'+choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
+        ${last?'<p>Sept jours pour essayer un changement, quatorze pour observer une régularité, un mois calendaire si les effets prennent du temps. Pour un mois, le nombre de jours dépend de la date de départ. Vérifie les dates ci-dessous.</p>'+choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
         <p class="preview" aria-live="polite" id="otv-preview">${last?'Début le '+esc(full(plan,0))+'.':esc(preview(plan))}</p>
         <p class="quiet">${last?'Choisis une durée et précise ton geste.':'Seul le geste est obligatoire.'}</p>
         ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex. Une personne plus présente pour ses proches')}
@@ -821,7 +821,7 @@ function defiPlan_(previous,today,duration) {
     return `<form data-task="day" class="stack">
       <h2>${dayIndex===n?'Aujourd’hui, ':''}${esc(selected)}</h2>
       ${choices('status','Ai-je fait le geste prévu ?',states,d.status)}
-      <details class="jexample"><summary>Quel statut choisir ?</summary><p>« Non prévu » si aucune séance n’était prévue, même si tu veux noter une observation. « Pas cette fois » si la séance prévue n’a pas eu lieu. Sans saisie, la journée reste inconnue. Les jours à venir restent grisés.</p><p>Ex. Mercredi, choisis « Reporté ». Jeudi, choisis « En partie » et note « Séance du mercredi, 8 min sur 20 ». Un report déplace la séance sans en ajouter une.</p></details>
+      <details class="jexample"><summary>Quel statut choisir ?</summary><p>Pas de séance prévue ce jour-là ? Choisis « Non prévu ». Séance prévue mais non faite ? Choisis « Pas cette fois ». Si tu la déplaces à un autre jour, choisis « Reporté », puis note ce qui se passe ce jour-là. Sans saisie, la journée reste inconnue. Les jours à venir restent grisés.</p><p>Ex. Mercredi, choisis « Reporté ». Jeudi, choisis « En partie » et note « Séance du mercredi, 8 min sur 20 ». Un report déplace la séance sans en ajouter une.</p></details>
       ${field('note','Que s’est-il passé ? Quel effet cela a-t-il eu sur moi ?',d.note,'Ex. Séance du mercredi, 8 min sur 20. J’ai envie de recommencer.',500)}
       <div class="row"><button type="submit" class="main">${d.status?'Mettre à jour':'Enregistrer ma journée'}</button>
       ${d.status?btn('erase','Effacer cette saisie','link'):''}</div>
@@ -843,6 +843,7 @@ function defiPlan_(previous,today,duration) {
       <p>Compare le geste prévu à ce que tu as fait et décris son effet. Ensuite, demande-toi si ton souhait a changé. Ex. Sika a dessiné 28 minutes sur les 40 prévues. Elle a envie de continuer. Les huit heures restent son souhait pour juin.</p>
       ${field('change','Qu’est-ce qui a changé pour moi ?',r.change,'Ex. Je me sens plus proche de ma famille.',800)}
       ${field('obstacle','Qu’est-ce qui m’a aidé ou freiné ?',r.obstacle,'Ex. Le rappel après le dîner m’a aidé.',800)}
+      <p class="quiet">Tu peux garder le même geste, ajuster sa durée ou son horaire, ou en essayer un autre. Tu peux aussi faire une pause ou revoir ton souhait.</p>
       ${choices('next','Que veux-tu faire de ce geste ?',decisions,r.next)}
       ${field('revisit','Quand et dans quelles circonstances vais-je y revenir ?',r.revisit,'Ex. Dimanche prochain, après avoir reçu mes horaires.')}
       <button type="submit" class="${r.next?'':'main'}">${r.next?'Mettre à jour mon point d’étape':'Enregistrer mon point d’étape'}</button>
@@ -910,31 +911,31 @@ function defiPlan_(previous,today,duration) {
   const scoreText=v=>Number(v).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' / 5';
   let profileIndex=0;
   const questions3=[
-    ['Qui ?','Quel rôle ai-je tenu ?','Quelle personne ai-je envie d’être ?','Je suis celle qui dit oui dès qu’on lui demande de l’aide.','Je veux être présente pour les autres et faire une place à mes envies.'],
+    ['Qui ?','Quel rôle ai-je pris et quelles valeurs ai-je voulu respecter ?','Quelle personne ai-je envie d’être ?','Je suis celle sur qui on peut compter. L’entraide et la fiabilité comptent pour moi.','Je veux être présente pour les autres et faire une place à mes envies.'],
     ['Quoi ?','Qu’ai-je fait ou reporté ?','Que voudrais-je vivre régulièrement ?','J’ai consacré deux heures à préparer mon matériel, sans dessiner.','Je voudrais huit heures par semaine pour mon projet, dont une bonne partie à dessiner.'],
-    ['Pourquoi ?','Qu’est-ce qui a guidé mes choix ?','Que voudrais-je rendre possible ?','J’avais peur de décevoir en disant non.','J’aimerais retrouver le plaisir de créer à mon rythme.']
+    ['Pourquoi ?','Qu’est-ce qui m’a poussé à agir ainsi ? Qu’est-ce que cela m’a apporté ?','Que voudrais-je rendre possible ?','J’avais peur de décevoir en disant non. J’ai rassuré mes proches, mais j’ai manqué de temps pour moi.','J’aimerais retrouver le plaisir de créer à mon rythme.']
   ];
   const activities=['Sommeil','Travail rémunéré','Déplacements','Obligations domestiques et familiales','Repas et soins personnels','Moments choisis avec les proches','Repos, loisirs et écrans','Projet personnel','Marge et imprévus','Non estimé'];
   const worksheets=[
-    ['La photographie de départ','Quelle semaine observes-tu ? Décris une scène où quelque chose qui compte pour toi a manqué de place.','Après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.'],
-    ['La cartographie de mes rôles','Quels rôles as-tu tenus dans cette scène ? Lequel a pris le dessus ? Que veux-tu garder ou changer dans la place qu’il occupe ?','Employée, proche aidante, dessinatrice. J’ai fait passer les dossiers avant le dessin.'],
-    ['La boussole des valeurs','Choisis jusqu’à cinq valeurs, puis retiens les trois qui te guident le plus. Laquelle se voit dans tes actes ? Laquelle aimerais-tu exprimer davantage ?','Je tiens mes engagements envers les autres. Je veux aussi nourrir ma créativité.'],
+    ['La photographie de départ','Du lundi … au dimanche …, que s’est-il passé à un moment où tu aurais aimé faire autre chose ?','Du lundi 3 au dimanche 9 mars, je voulais dessiner. Le lundi après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.'],
+    ['La cartographie de mes rôles','Reprends la scène de la fiche 1. Quels rôles as-tu tenus ? Lequel a pris le dessus ? Que veux-tu garder ou changer ?','Après avoir aidé mes proches, j’ai pris mon téléphone pour souffler. J’aimerais aussi faire une place à la dessinatrice que je suis.'],
+    ['La boussole des valeurs','Note de une à cinq valeurs. Si tu en as plus de trois, garde les trois plus importantes pour toi. Laquelle se voit dans tes actes ? Laquelle aimerais-tu exprimer davantage ?','Je tiens mes engagements envers les autres. Je veux aussi nourrir ma créativité.'],
     ['Le portrait en situation','Décris une demande, ta réaction et son effet sur le reste de ta journée.','J’ai accepté un second dossier avant de vérifier mon agenda. Le soir, je manquais de temps.'],
     ['L’identité en devenir','Qui souhaites-tu devenir ? À quel geste le remarquerais-tu ?','Je veux prendre mes envies au sérieux. Je consulterai mon agenda avant de dire oui.'],
-    ['Le journal du réel','Pour une journée précise, note les horaires, les activités et les interruptions.','Lundi et mercredi, après le dîner, une demi-heure de téléphone chaque soir.'],
-    ['Le budget des 168 heures','Où va ton temps sur sept jours ? Compte chaque minute une seule fois. Que remarques-tu ?','J’ai travaillé 43 heures. Sur mes deux heures de projet, aucune n’a servi à dessiner.'],
-    ['La semaine souhaitée','Que veux-tu préserver ? Que peux-tu déplacer seul ? Avec qui dois-tu en parler avant de changer tes horaires ?','En juin, huit heures pour mon projet. Je dois d’abord discuter de mes horaires et du trajet.'],
+    ['Le journal du réel','Pour une journée précise, note les horaires, les activités et les interruptions.','Lundi, de 20 h à 20 h 30, j’ai regardé mon téléphone après le dîner, sans interruption.'],
+    ['Le budget des 168 heures','Où va ton temps sur sept jours ? Compte chaque moment dans une seule activité. Une estimation suffit. Que remarques-tu ?','J’ai travaillé 43 heures. Sur mes deux heures de projet, aucune n’a servi à dessiner.'],
+    ['La semaine souhaitée','Que veux-tu préserver ? Que peux-tu déplacer seul ? Avec qui dois-tu en parler avant de changer tes horaires ?','En juin, je voudrais consacrer huit heures par semaine à mon projet. Je dois d’abord discuter de mes horaires et du trajet.'],
     ['L’enquête sur les raisons','Quelle intention explique ton choix ? Quel effet a-t-il réellement eu ?','Je voulais me détendre. Après avoir fait défiler mon écran, je me sentais toujours fatiguée.'],
-    ['L’arbre des raisons','Demande-toi pourquoi ce changement compte. Reprends ta réponse et creuse une seconde fois.','Dessiner me permet de créer. Créer me donne un moment dont je choisis le rythme.'],
-    ['La matrice 3?','Décris une semaine récente, puis une semaine que tu souhaites vivre à la date de ton choix. Que retiens-tu pour chacune des six cases ?','J’ai préparé mes crayons. Ce qui me manque, c’est le temps passé à dessiner.'],
+    ['L’arbre des raisons','Demande-toi pourquoi ce changement compte. Relis ta réponse et demande-toi ce que cela te permettrait de vivre.','Dessiner me permet de créer. Créer me donne un moment dont je choisis le rythme.'],
+    ['La matrice 3?','Dans « Ma vie », complète les six cases de ta matrice. Le bouton « Ma matrice » ci-dessous t’y conduit. Si elle est déjà enregistrée, choisis « Modifier ma matrice ». Note ici ce que tu retiens en comparant les deux colonnes.','J’ai préparé mes crayons. Ce qui me manque, c’est le temps passé à dessiner.'],
     ['L’alignement vertical','Lis d’abord la colonne de ta vie actuelle, puis celle de ta vie souhaitée. Dans chacune, tes gestes reflètent-ils tes valeurs ? Servent-ils ton intention ? Cette intention rejoint-elle tes valeurs ?','Si je veux créer à mon rythme, il me faut du temps pour dessiner sans me presser.'],
-    ['L’alignement horizontal','Compare les deux colonnes ligne par ligne. Qu’aimerais-tu préserver ? Parmi les écarts que tu observes, lequel veux-tu travailler ?','Je veux garder le lien avec mes proches tout en demandant parfois un relais.'],
-    ['La carte des compromis','Sépare les horaires imposés, les changements à discuter et ce que tu peux décider toi-même.','Je peux réduire mon temps d’écran sans toucher à mes nuits. Le rangement se discute à plusieurs.'],
-    ['La boussole de décision','Compare deux gestes possibles. Qu’est-ce que chacun changerait pour toi ? Lequel est possible dès maintenant ?','Un cours demanderait un trajet de plus. Je commencerai à la table de la cuisine.'],
-    ['Le contrat d’expérience','Quel geste précis testes-tu ? Quand, où et à la place de quoi ?','Lundi et mercredi après le dîner, je dessinerai vingt minutes à la place du téléphone.'],
-    ['Le carnet d’expérience','Qu’avais-tu prévu ? Note les faits, même quand le geste est reporté.','Lundi, vingt minutes. Mercredi, report à jeudi. Jeudi, huit minutes avant une interruption.'],
-    ['Le point d’étape','Qu’as-tu observé par rapport au geste prévu ? Que veux-tu garder ou ajuster ?','J’ai dessiné 28 minutes sur les 40 prévues. Les huit heures restent mon souhait pour juin.'],
-    ['La comparaison de scénarios','Pour les mêmes dates, décris deux façons de poursuivre. Compare leurs effets, puis choisis. Que se passe-t-il si la semaine se complique ?','Deux soirs fixes ou un lundi protégé avec un relais et un jeudi libre. Je choisis la seconde option.'],
+    ['L’alignement horizontal','Pour chaque ligne, qu’est-ce qui reste et qu’est-ce qui change ? Choisis ensuite un seul écart à travailler.','Je veux garder le lien avec mes proches tout en demandant parfois un relais.'],
+    ['La carte des compromis','Qu’est-ce qui est imposé aujourd’hui ? Que peux-tu décider seul ? Que faut-il négocier et avec qui ?','Je peux réduire mon temps d’écran sans toucher à mes nuits. Le rangement se discute à plusieurs.'],
+    ['La boussole de décision','Compare deux gestes possibles. Que gagnes-tu et à quoi renonces-tu avec chacun ? Lequel peux-tu essayer maintenant ?','Un cours demanderait un trajet de plus. Je commencerai à la table de la cuisine.'],
+    ['Le contrat d’expérience','Quel geste précis veux-tu tester ? Quand, où et à la place de quoi ? Note ton idée ici. Pour la lancer, ouvre « Mes défis », puis « Préparer un nouveau défi » quand ce choix est disponible. Choisis une durée, précise ton geste et confirme le démarrage.','Lundi et mercredi après le dîner, je dessinerai vingt minutes à la place du téléphone.'],
+    ['Le carnet d’expérience','Dans « Mes défis », renseigne chaque journée, même si le geste est reporté. Ici, note ce que tu remarques en relisant tes journées.','Lundi, vingt minutes. Mercredi, report à jeudi. Jeudi, huit minutes avant une interruption.'],
+    ['Le point d’étape','Qu’as-tu observé par rapport au geste prévu ? Note ici ce que tu veux garder ou ajuster. Dans « Mon bilan », choisis « Faire mon point d’étape » dès le dernier jour du défi, décide de la suite et enregistre ton point d’étape.','J’ai dessiné 28 minutes sur les 40 prévues. Les huit heures restent mon souhait pour juin.'],
+    ['La comparaison de scénarios','Pour les mêmes dates, décris deux façons de poursuivre et compare leurs effets. Si tes trajets prennent deux heures de plus dans la semaine, quelle option reste possible sans réduire ton sommeil ? Laquelle choisis-tu ?','Deux soirs fixes ou un lundi protégé avec un relais et un jeudi libre. Je choisis la seconde option.'],
     ['Le rendez-vous avec soi','Réserve-toi un moment pour relire ta matrice, seul. Quand le feras-tu ? Quel fait te fera réexaminer ton souhait ?','Le 9 juin ou dès que mon équipe me répondra sur mes horaires. Je comparerai deux semaines.']
   ];
   const life=()=>data.journey||{};
@@ -981,9 +982,9 @@ function defiPlan_(previous,today,duration) {
       detail=esc(w.what)+'<br>'+esc(range(w))+'<br>'+(due?'Qu’as-tu appris, même les jours où tu n’as pas fait le geste ?':n<0?'Relis ton engagement avant de commencer.':today?'Tu peux relire ta note et retrouver les autres jours du défi.':'Jour '+(n+1)+' sur '+w.days.length+'. Comment cela s’est-il passé ?');
       action=due?jump('week0','Faire mon point d’étape','main'):jump('trial',n<0?'Voir mon défi':today?'Poursuivre mon défi':'Renseigner ma journée','main');
     }else if(!a.profile){
-      title=q?'Reprends ton questionnaire':'Découvre ta personnalité';
-      detail=(q?count+' réponses sur 30. ':'')+'Réponds à cinq affirmations à la fois. Tu pourras faire une pause entre deux réponses.'+(a.challenge?' Enregistre ton profil pour ouvrir « Ma vie ».':'');
-      action=questionnaireButton();
+      title=count===30?'Valide ton questionnaire':q?'Reprends ton questionnaire':'Découvre ta personnalité';
+      detail=count===30?'Tes 30 réponses sont prêtes. Rouvre ton questionnaire pour les relire et les valider. Ton profil sera alors calculé.':(q?count+(count===1?' réponse':' réponses')+' sur 30. ':'')+'Réponds à cinq affirmations à la fois. Tu pourras faire une pause entre deux réponses.'+(a.challenge?' Enregistre ton profil pour ouvrir « Ma vie ».':'');
+      action=count===30?btn('personalityForm','Relire mes réponses','main'):questionnaireButton();
     }else if(!a.challenge){
       title='Ton premier défi';detail='Choisis un seul geste à essayer pendant sept jours. Quand et où pourras-tu le faire ?';
       action=jump('trial',draftFor('start/first')?'Reprendre la préparation':'Préparer mon premier défi','main');
@@ -1102,10 +1103,10 @@ function defiPlan_(previous,today,duration) {
       ${field('subject','Qu’est-ce qui compte pour moi en ce moment ?',j.subject,'Ex. Retrouver le plaisir de dessiner')}
       ${field('observed','Quelle semaine ai-je observée ?',j.observed,'Ex. Du 3 au 9 mars')}
       ${field('fact','La dernière fois, que s’est-il passé ?',j.fact,'Ex. Après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.')}
-      ${field('horizon','Quand voudrais-je vivre cette semaine ?',j.horizon,'Ex. Dans trois mois')}
+      ${field('horizon','À quel horizon imagines-tu ta semaine souhaitée ?',j.horizon,'Ex. En juin ou après un changement d’horaires')}
       <details class="jexample"><summary>La matrice de Sika</summary>${questions3.map(([q,a,b,c,d])=>`<h3>${q}</h3><div class="jpair"><p><b>Aujourd’hui</b><br>${c}</p><p><b>En juin</b><br>${d}</p></div>`).join('')}</details>
       ${questions3.map(([q,a,b],i)=>`<section class="jline"><h2>${q}</h2><div class="jpair">${[a,b].map((prompt,c)=>`<label class="field">${c?'Ma vie souhaitée':'Ma vie actuelle'}<small>${prompt}</small><textarea maxlength="240" rows="3" name="m${i}${c}" placeholder="Ex. ${esc(questions3[i][3+c])}">${esc(j['m'+i+c])}</textarea></label>`).join('')}</div></section>`).join('')}
-      <section class="jbox stack"><h2>Mes gestes</h2><p>Quel petit pas te rapprocherait de ta vie souhaitée ? Tu peux garder plusieurs idées. Tu en choisiras une seule au moment de préparer un défi.</p>
+      <section class="jbox stack"><h2>Mes gestes</h2><p>Quel petit pas te rapprocherait de ta vie souhaitée ? Tu peux garder plusieurs idées. Retrouve-les dans « Mes défis » en ouvrant « Gérer mes gestes ». Tu choisiras un seul geste en préparant ton défi. Enregistrer ta matrice ne lance aucun défi.</p>
       <div class="gestures">${gestureRows(stepsOf(j))}</div>${btn('addGesture','Ajouter un geste')}</section>
       ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer et voir mon défi':'Enregistrer et préparer mon défi'])}</form>${access.ready?'':'</div>'}</div>`;
   }
@@ -1181,7 +1182,7 @@ function defiPlan_(previous,today,duration) {
       const at=f.querySelector('.groupTitle')?.parentElement||f.querySelector('button[type=submit]')?.closest('.row')||f.querySelector('button[type=submit]');
       if(at)at.before(box);else f.append(box);
     }
-    box.querySelector('.dirty').textContent=d.pending?'Copie locale en cours…':d.failed?'Brouillon en mémoire seulement. Enregistre avant de quitter cet appareil.':'Brouillon sur cet appareil à '+localTime(d.at)+'. Non envoyé.';
+    box.querySelector('.dirty').textContent=d.pending?'Copie locale en cours…':d.failed?'Ce brouillon risque de disparaître si tu fermes ou actualises cette page. Enregistre-le maintenant ou copie ton texte.':'Brouillon sur cet appareil à '+localTime(d.at)+'. Non envoyé.';
   }
   async function storeDraft(v,d){
     try{
@@ -1259,7 +1260,7 @@ function defiPlan_(previous,today,duration) {
       <p>Commence par la semaine vécue. Ensuite, répartis les 168 heures d’une semaine telle que tu la souhaites${j.horizon?' ('+esc(j.horizon)+')':''}. Compte chaque moment une seule fois. Si tu écoutes un podcast dans le bus, choisis l’activité principale.</p>
       <details class="jexample"><summary>Comment répartir mes heures ?</summary><p>Une case vide reste à estimer. Écris 0 si tu n’as consacré aucun temps à l’activité. « Non estimé » regroupe les heures dont tu ignores l’usage. « Marge et imprévus » inclut un retard ou du temps que tu veux garder libre.</p><p>S’il reste du temps, relis une journée. En cas de dépassement, cherche une durée comptée deux fois. Même à 168 h, vérifie que tes horaires sont compatibles et que les personnes concernées sont d’accord.</p></details>
       <details class="jexample"><summary>Les deux semaines de Sika</summary><div class="jbudget"><strong>Activité</strong><b>Actuel</b><b>Souhaité</b><b>Écart</b>${activities.map((a,i)=>`<span>${a}</span><span>${sikaA[i]} h</span><span>${sikaB[i]} h</span><span>${diffText((sikaB[i]-sikaA[i])*60)}</span>`).join('')}<b>Total</b><b>168 h</b><b>168 h</b><b>=</b></div>
-      <p>Sika souhaite passer de deux à huit heures de projet d’ici juin. Pour commencer, elle remplace deux moments de téléphone par vingt minutes de dessin chacun. Ses horaires de travail restent à négocier.</p></details>
+      <p>Sika souhaite passer de deux à huit heures de projet d’ici juin. Pour commencer, elle remplace deux moments de téléphone par vingt minutes de dessin chacun. Ses horaires de travail restent à négocier.</p><p>Si les trajets de Sika restent à huit heures au lieu de six et que rien d’autre ne change, il lui reste six heures pour son projet. Dans ta semaine, que voudrais-tu préserver si tes trajets prenaient deux heures de plus ?</p></details>
       <form data-task="journey" class="panel stack" id="m168">
         <p class="quiet">Écris 2 h 30, 2:30 ou 2,5 pour deux heures et demie. Attention, 2,30 vaut 2 h 18. L’écart indique combien tu souhaites ajouter (+) ou retirer (−). Il apparaît quand les deux cases sont remplies. Ex. De 43 à 38 h, tu retires 5 h.</p>
         <div class="jpair jtotals" role="status" aria-live="polite">${['Actuel','Souhaité'].map((label,i)=>`<div class="jbox"><b>${label}</b><strong id="total${i}"></strong><progress aria-label="${label}" max="10080" value="0"></progress><span id="rest${i}"></span></div>`).join('')}</div>
@@ -1397,7 +1398,7 @@ function defiPlan_(previous,today,duration) {
     return `<div class="stack">${heading3('Ma vie','Mes défis')}
       <p>Ton défi d’initiation reste dans « Mon premier défi ». Ici, chaque nouveau défi a son propre geste, ses dates, ses journées et son bilan.</p>
       <div class="panel stack">
-        ${ready?'<p>Choisis un geste de ta matrice ou écris-en un nouveau. Tu pourras choisir 7 jours, 14 jours ou un mois et vérifier les dates avant de commencer.</p>':'<p>Tu peux ajouter des idées de gestes dans ta matrice. Pour démarrer un autre défi, termine celui en cours et enregistre son point d’étape.</p>'}
+        ${ready?'<p>Choisis un geste de ta matrice ou écris-en un nouveau. Tu pourras choisir 7 jours, 14 jours ou un mois calendaire et vérifier les dates avant de commencer.</p>':'<p>Tu peux ajouter des idées de gestes dans ta matrice. Pour démarrer un autre défi, termine celui en cours et enregistre son point d’étape.</p>'}
         <div class="row">${ready?jump('new','Préparer un nouveau défi','main'):''}${jump('myGestures','Gérer mes gestes')}${jump('life','Ma matrice','link')}</div>
       </div>
       ${current.length?'<h2>À suivre</h2>'+current.join(''):''}
@@ -1492,7 +1493,7 @@ function defiPlan_(previous,today,duration) {
     showGroup(f,+f.dataset.page+direction,true);markDraft(f);
   }
   function personalityForm(){
-    return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p>Pense à tes habitudes. Ton brouillon reste privé sur cet appareil. Valide les 30 réponses pour les partager et obtenir ton profil.</p><details><summary>Comment répondre ?</summary><p>Si la phrase dit « Je ne… », être d’accord signifie que la phrase entière te ressemble. Ces affirmations s’inspirent de l’inventaire IPIP Big Five.</p></details><form data-task="personality" class="stack" autocomplete="off">'+notice+
+    return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div><p>Pense à tes habitudes. Ton brouillon reste privé sur cet appareil. Valide les 30 réponses pour les partager et obtenir ton profil.</p><details><summary>Comment répondre ?</summary><p>Lis toute la phrase, surtout les mots « peu » et « rarement ». Par exemple, si tu parles peu avec des inconnus, choisis « Plutôt d’accord » ou « Tout à fait d’accord » pour l’affirmation « En présence de personnes que je ne connais pas, je parle peu. » Ces affirmations s’inspirent de l’inventaire IPIP Big Five.</p></details><form data-task="personality" class="stack" autocomplete="off">'+notice+
       '<div class="row"><h2 tabindex="-1" class="groupTitle"></h2><strong class="answered" aria-live="polite"></strong></div><progress max="30" value="0" aria-label="Réponses données"></progress>'+
       '<details><summary>Voir les cinq choix de réponse</summary><ol class="quiet person-scale">'+P.response.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol></details>'+
       '<div class="scaleKey legendScale">1 = Pas du tout d’accord<br>5 = Tout à fait d’accord</div>'+
@@ -1501,9 +1502,9 @@ function defiPlan_(previous,today,duration) {
   }
   function personalityView(){
     const list=profiles(), r=list[profileIndex]||list[0];
-    if(!r)return '<div class="panel stack"><h1>Ma personnalité</h1><h2>Découvrir mon profil</h2><p>Tu peux faire le test maintenant ou passer directement à ton défi. Avance à ton rythme, par groupes de cinq affirmations. Pour ouvrir « Ma vie », termine le questionnaire et le premier défi, puis enregistre ton bilan.</p><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+questionnaireButton()+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
-    const values=P.dimensions.every(a=>Number.isFinite(r.scores[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
-    if(!values)return '<div class="panel"><h2>Profil indisponible</h2>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
+    if(!r)return '<div class="panel stack"><h1>Ma personnalité</h1><h2>Découvrir mon profil</h2><p>Je te conseille de commencer par ces 30 affirmations, par groupes de cinq. Tu peux aussi commencer par « Mon premier défi ». Pour ouvrir « Ma vie », valide tes 30 réponses, termine ton premier défi de sept jours et enregistre son point d’étape.</p><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+questionnaireButton()+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
+    const values=P.dimensions.every(a=>Number.isFinite(r.scores?.[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
+    if(!values)return '<div class="panel stack"><h2>Profil indisponible</h2><p>Tes résultats ne sont pas disponibles pour le moment. Reviens à l’accueil et réessaie plus tard.</p>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
     const d=r.reflection||{};
     return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>'+notice+'<p class="quiet">Réponses du '+esc(pdate(r))+'. Les scores sont indiqués sur 5, sans norme ni classement. Un 4 indique que tes réponses tendent vers le pôle de droite. Les deux extrémités décrivent des façons d’agir.</p>'+
     (list.length>1?'<label class="field">Bilan consulté <select id="personality-history">'+list.map((v,i)=>'<option value="'+i+'" '+(i===profileIndex?'selected':'')+'>'+esc(pdate(v))+'</option>').join('')+'</select></label>':'')+
@@ -2157,6 +2158,9 @@ function confirmedVisit(record,place){
   const location=[record.place,record.location,place].find(s=>typeof s==='string'&&s.trim());
   return {start,end,mode:record.mode,place:location?.trim().replace(/^Lieu à convenir après la réservation\.?$/i,'Lieu à convenir')||'',meet:meetURL(record.meet)};
 }
+function confirmedPlace(place){
+  return !place||/^Lieu à convenir(?: après la réservation)?\.?$/i.test(place.trim())?'Ton horaire est confirmé. Le lieu reste à convenir.':place;
+}
 function paintVisit(){
   clearTimeout(visitTimer);
   const box=$('nextVisit'),label=$('suivi').querySelector('.appointment span');
@@ -2178,7 +2182,7 @@ function paintVisit(){
     elem('p','',local+(sameTime?' (heure de Cotonou)':' (heure locale)')));
   if(!sameTime)details.append(elem('p','quiet','À Cotonou, le '+bookingDate(start,{day:'numeric',month:'long'})+' de '+bookingTime(start)+' à '+bookingTime(end)));
   details.append(elem('p','quiet',mode==='online'?'En ligne sur Google Meet':'En présentiel'));
-  if(mode==='onsite'&&place)details.append(elem('p','quiet',place));
+  if(mode==='onsite')details.append(elem('p','quiet',confirmedPlace(place)));
   box.append(details);
   if(mode==='online'&&meet){
     const link=elem('a','','Rejoindre sur Google Meet');
@@ -2242,7 +2246,7 @@ function bookingPage(index){
   }
 }
 function showBooked(result,confirmed){
-  if(visit?.place)$('bookingPlace').textContent=visit.place;
+  if(visit?.mode==='onsite')$('bookingPlace').textContent=confirmedPlace(visit.place);
   $('bookingPicker').hidden=$('bookingRetry').hidden=true;
   $('bookingTitle').textContent=confirmed?'Rendez-vous confirmé':'Ton prochain rendez-vous';
   $('bookingStatus').className='summary';
@@ -2391,7 +2395,7 @@ function carnetPrive(target,r,dialog,request){
       const bar=actions();
       if(!n.uncertain){
         bar.append(button('Modifier',()=>write(n)));
-        if(!n.sent?.same)bar.append(button('Envoyer au participant',()=>query('preview',{id:n.id})));
+        if(!n.sent?.same)bar.append(button('Préparer l’envoi',()=>query('preview',{id:n.id})));
       }
       bar.append(button('Supprimer',()=>{
         if(confirm('Supprimer cette note du carnet ? Un e-mail déjà envoyé restera chez le destinataire.'))query('delete',{id:n.id,confirm:true});
