@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-D4SRF8NtpwIZMBWUwKtFf7RJ4T6G7Aa5DLrXeFODoqs=' 'sha256-exYmqw+0l0qpBY0sLE2y74rKeh0rSWDlVhFQ8Np0OlY='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-RcdobF8pYb61c4NLPzXvxKM5z0rziyyBkzhY8yS67bM='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -645,6 +645,11 @@ questions:["Lorsque je rencontre de nouvelles personnes, j’engage spontanémen
 dimensions:[["social", "Aisance sociale", "Extraversion", "Réservé", "Expressif", "Dans quelles situations les échanges me donnent-ils de l’énergie ?"], ["empathy", "Coopération et empathie", "Agréabilité", "Plus critique", "Plus conciliant", "Est-ce que j’arrive à exprimer mes désaccords tout en écoutant ?"], ["order", "Organisation et rigueur", "Conscienciosité", "Plus spontané", "Plus organisé", "Quelles routines m’aident déjà à tenir mes engagements ?"], ["stability", "Stabilité émotionnelle", "Stabilité émotionnelle", "Plus sensible au stress", "Plus stable face au stress", "Quelles situations me demandent le plus d’effort pour rester calme ?"], ["curiosity", "Curiosité et imagination", "Ouverture / imagination", "Plus concret", "Plus imaginatif", "Quelle idée ou activité nouvelle aimerais-je explorer ?"]],
 order:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,25,27,29,22,24,26,28,30],
 response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en désaccord','Plutôt d’accord','Tout à fait d’accord'],
+  answerKey:'1 = Pas du tout d’accord, 5 = Tout à fait d’accord.',
+  rawAnswer(answers,n){
+    const v=answers?.['q'+String(n).padStart(2,'0')];
+    return (typeof v==='number'||typeof v==='string')&&/^[1-5]$/.test(v)?v+'/5':'Non renseigné';
+  },
   radar(scores){
     const P=this;
     const cx=150,cy=143,R=92;
@@ -1464,7 +1469,7 @@ function defiPlan_(previous,today,duration) {
         w.days.map((d,i)=>item(full(w,i),[states[d.status],d.note].filter(Boolean).join(' '))).join('')+
         item('Changements',w.review?.change)+item('Ce qui m’a aidé ou freiné',w.review?.obstacle)+item('Suite',decisions[w.review?.next])+'</details>').join('')+
       profiles().map(r=>'<details><summary>Mon profil du '+esc(pdate(r))+'</summary>'+
-        P.dimensions.map(a=>item(a[1],r.scores?.[a[0]])).join('')+P.order.map(n=>item(P.questions[n-1],P.response[r.answers?.[pid(n)]-1])).join('')+
+        P.dimensions.map(a=>item(a[1],r.scores?.[a[0]])).join('')+'<p class="quiet"><small>'+esc(P.answerKey)+'</small></p>'+P.order.map(n=>item(P.questions[n-1],P.rawAnswer(r.answers,n))).join('')+
         item('Ce qui me ressemble',r.reflection?.similar)+item('Ce qui me surprend',r.reflection?.surprise)+item('Mes pistes',r.reflection?.develop)+'</details>').join('')+
       '<p>Pour faire rectifier ou supprimer tes données, <a href="/contact/" target="_blank" rel="noopener noreferrer">contacte le responsable du programme</a>.</p>'+btn('returnTracking','Revenir à mon compte','link')+'</div>';
   }
@@ -1513,7 +1518,7 @@ function defiPlan_(previous,today,duration) {
     '<h2>Mes pistes de réflexion</h2><div class="profile-cards">'+P.dimensions.map(a=>'<article><strong>'+esc(a[1])+'</strong><p>'+esc(a[5])+'</p></article>').join('')+'</div>'+
     '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2><p>Pense à une situation où ce résultat te ressemble et à une autre où tu agis autrement. Si tu refais le test, précise ce qui a changé dans tes journées depuis la dernière fois.</p>'+
     field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'',800)+
-    '<button type="submit" class="main">Enregistrer</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire')+'</div>';
+    '<button type="submit" class="main">Enregistrer</button></form><details><summary>Relire les réponses enregistrées</summary><p class="quiet"><small>'+esc(P.answerKey)+'</small></p>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.rawAnswer(r.answers,n))+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire')+'</div>';
   }
 
   function render(message=''){
@@ -2478,8 +2483,8 @@ async function openCoach(r){
           profile.append(chart);
         }
         section.append(profile);
-        details.append(elem('summary','','Consulter les 30 réponses'));
-        P.order.forEach((n,j)=>add(details,(j+1)+'. '+P.questions[n-1],P.response[r.answers?.['q'+String(n).padStart(2,'0')]-1]||'Non renseigné'));
+        details.append(elem('summary','','Consulter les 30 réponses'),elem('small','quiet',P.answerKey));
+        P.order.forEach((n,j)=>add(details,(j+1)+'. '+P.questions[n-1],P.rawAnswer(r.answers,n)));
         section.append(details);
       }else section.append(elem('p','','Version de questionnaire différente.'));
       const f=r.reflection||{};add(section,'Ce qui me ressemble',f.similar);add(section,'Ce qui me surprend',f.surprise);add(section,'Aspect à développer',f.develop);

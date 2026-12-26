@@ -81,7 +81,7 @@ export default function OptimiseTaVie() {
             Quel geste pourrais-tu essayer la prochaine fois ? À quoi verras-tu qu’il t’aide ?
           </p>
           <p className={styles.invitation} style={{ textAlign: "justify" }}>
-            <strong>Pour demander à participer</strong>, laisse ton adresse e-mail dans la rubrique « Faisons connaissance ».
+            <strong>Pour demander à participer</strong>, laisse ton adresse e-mail dans la rubrique « Faisons connaissance » du formulaire ci-dessous.
             Si ta candidature est retenue, tu recevras la brochure et une invitation à créer ton compte.
           </p>
           <p className={styles.invitation} style={{ textAlign: "justify" }}>
