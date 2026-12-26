@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-jf4OGjLupMv5sevthSptK65Dgp/bu7I5mmcZh5JLYuQ=' 'sha256-1Rq4LGW6Ywo3aluNsmvXmiFs38LuxYM+UNWFeahB9J8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-duCFrsQsHaVHSVfuGzfMqKfd3cvnNG7d4x0gK6mPzpY=' 'sha256-O+YonOC1mMT1QlqjtLS4gs0urUvMQyW1e8dNLH85mdM=' 'sha256-95d+/7AMb9t2fZ7WjGoGxNHDYEnYyT/fXxFMGU7v+no='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -440,6 +440,25 @@ dialog .line{margin-top:26px}
 #suivi .profile-cards article{border-radius:14px;border:1px solid #dfe6e1;padding:14px}
 #suivi .profile-cards p{margin-top:8px}
 #coaching{width:min(95%,760px);max-width:none;max-height:90svh;overflow:auto}
+
+#coachName,.cn{overflow-wrap:anywhere}
+#coaching .cn{border:1px solid #ccdfd7;border-radius:15px;padding:12px 15px;background:#f6faf7;margin:1rem 0}
+#coaching .cn summary{color:#004d46;cursor:pointer;font-weight:700;font-size:1.06rem;padding:5px 0}
+#coaching .cn small{display:block;color:#49645f;font-size:.9rem}
+#coaching .cn textarea{display:block;min-height:112px;resize:vertical;font:inherit;width:100%;padding:.65rem;margin:.45rem 0;border-radius:10px;border:1px solid #8daea0;background:white;color:#193632}
+#coaching .cn label{display:block;margin-top:12px;font-weight:700}
+#coaching .cn .cnText{text-align:start;white-space:pre-wrap;padding:.4rem 0}
+#coaching .cn .cnActions{display:flex;gap:8px;flex-wrap:wrap;margin:.5rem 0}
+#coaching .cn button{padding:.58rem .85rem;min-height:44px;width:auto;max-width:100%;white-space:normal;font-size:.95rem;line-height:1.35}
+#coaching .cn .remove{color:#97361d}
+#coaching .cn .cnStatus{color:#075b49;font-weight:700;text-align:start}
+#coaching .cn .cnStatus.error{color:#96381c}
+#coaching .cn article{background:#fff;border:1px solid #d8e4db;padding:14px;border-radius:12px;margin:10px 0}
+#coaching .cn .cnPreview{border-left:4px solid #00745a}
+#coaching .cn .cnPreview p{text-align:start}
+@media(max-width:520px){#coaching{padding:15px}#coaching .line h2{margin:.35rem 0}#coaching .line{gap:6px}#coachName{margin-top:.55rem}#coaching .cn{padding:10px}#coaching .cn article{padding:10px}#coaching .cn .cnActions button{flex:1 1 auto}}
+
+
 #coachBody section{padding:12px 0;border-top:1px solid #dfe6e1}
 #coachBody p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}
 #coachBody .coach-profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:center;gap:12px}
@@ -455,6 +474,24 @@ dialog .line{margin-top:26px}
 #suivi .jbox:nth-child(2),#suivi .jexample{background:#fbf4e9}
 #suivi .jbox p,#suivi .jline .jpair,#suivi .jexample>*+*,#suivi .jsheet>form{margin-top:13px}
 #suivi .jtext{white-space:pre-line;overflow-wrap:anywhere}
+#suivi .week-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:0;margin:16px 0 0;font-variant-numeric:tabular-nums}
+#suivi .week-counts>div{display:flex;flex-direction:column;align-items:center;text-align:center;background:#f3f5f3;border-radius:13px;padding:12px 4px 11px;color:#324e49}
+#suivi .week-counts .wc-done{background:#e1f1e6;color:#10563e}
+#suivi .week-counts .wc-part{background:#eef5ef}
+#suivi .week-counts .wc-moved{background:#fbf2df;color:#6a4a22}
+#suivi .week-counts .wc-off{background:#edf2f6;color:#365468}
+#suivi .week-counts dd{order:-1;margin:0 0 4px;font-size:1.65rem;line-height:1.15;font-weight:750}
+#suivi .week-counts dt{font-size:.9rem;line-height:1.25;font-weight:600;text-wrap:balance}
+#suivi .week-date{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:12px 16px;background:#f1f7f4;border-radius:12px;border-left:4px solid #2b8058;color:#164c40}
+#suivi .week-date span{font-size:.92rem}
+#suivi .week-date strong{font-size:1.05rem}
+@media(max-width:680px){
+ #suivi .week-counts{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ #suivi .week-counts>div{grid-column:span 2}
+ #suivi .week-counts>div:nth-last-child(-n+2){grid-column:span 3}
+ #suivi .week-counts dt{font-size:.86rem}
+ #suivi .week-date{flex-direction:column}
+}
 #suivi .jtext strong{color:var(--pin)}
 #suivi .jpair small{display:block;margin-top:5px;min-height:2.8em}
 #suivi .jline{border-top:1px solid var(--line);padding-top:18px}
@@ -1053,7 +1090,7 @@ function defiPlan_(previous,today,duration) {
   }
   function matrixView(){
     const j=life(),access=lifeAccess_(data,data.today);
-    return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}${access.ready?'':lifeGuide(access)+'<div class="stack life-preview" aria-disabled="true">'}<p>Choisis un sujet et garde-le pour les deux colonnes. Pars d’une scène précise, puis regarde ta semaine. Imagine ensuite la semaine que tu aimerais vivre. Une case suffit pour commencer.</p>
+    return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}${access.ready?'':lifeGuide(access)+'<div class="stack life-preview" aria-disabled="true">'}<p>Choisis un aspect concret de ta vie que tu souhaites améliorer, par exemple ton sommeil, ton temps en famille ou ton organisation au travail. Garde ce même aspect pour les deux colonnes. Pars d’une situation vécue récemment, observe ta semaine actuelle, puis imagine celle que tu aimerais vivre. Une case suffit pour commencer.</p>
     ${nextTools()}
     <form data-task="journey" class="panel stack">
       ${field('subject','Qu’est-ce qui compte pour moi en ce moment ?',j.subject,'Ex. Retrouver le plaisir de dessiner')}
@@ -1327,11 +1364,11 @@ function defiPlan_(previous,today,duration) {
       const ready=elapsed(w)>=w.days.length-1,r=w.review;
       return `<article class="panel stack"><p class="kicker">${esc(range(w))}</p><h2>${esc(w.what)}</h2>
           ${w.source?'<p class="jtext"><b>Temps à dégager</b><br>'+esc(w.source)+'</p>':''}
-        <p>${Object.entries(states).map(([s,label])=>label+' ('+w.days.filter(d=>d.status===s).length+')').join(' / ')}</p>
-        <p class="quiet">Ces nombres comptent les journées renseignées, même sans séance prévue. Une journée sans réponse reste inconnue.</p>
+        <dl class="week-counts" aria-label="Journées renseignées">${Object.entries(states).map(([s,label])=>'<div class="wc-'+s+'"><dt>'+label+'</dt><dd>'+w.days.filter(d=>d.status===s).length+'</dd></div>').join('')}</dl>
+        <p class="quiet">Seules les journées renseignées comptent, même sans séance prévue. Sans réponse, la journée reste inconnue.</p>
         ${w.baseline?`<details class="jexample"><summary>Ma matrice et mes heures au départ</summary>${matrixRecord(w.baseline)||'<p>Aucune case remplie au départ.</p>'}</details>`:''}
         ${r.change?`<p class="jtext"><b>Ce qui a changé</b><br>${esc(r.change)}</p>`:''}
-        ${r.next?`<p>Suite choisie <strong>${decisions[r.next]}</strong></p>`:ready?'':`<p>Point d’étape le ${esc(full(w,w.days.length-1))}.</p>`}
+        ${r.next?`<p>Suite choisie <strong>${decisions[r.next]}</strong></p>`:ready?'':`<div class="week-date"><span>Prochain point d’étape</span><strong>${esc(full(w,w.days.length-1))}</strong></div>`}
         ${r.revisit?'<p class="jtext"><strong>Quand y revenir ?</strong><br>'+esc(r.revisit)+'</p>':''}
         <div class="row">${jump('week'+i,ready?r.next?'Revoir mon point d’étape':'Faire mon point d’étape':'Consulter mes journées')}${i===0&&ready&&r.next?followUp(r.next):''}</div></article>`;
     }).join('')}${jump('life','Revoir ma matrice')}</div>`;
@@ -1434,7 +1471,7 @@ function defiPlan_(previous,today,duration) {
     '<h2>Mes pistes de réflexion</h2><div class="profile-cards">'+P.dimensions.map(a=>'<article><strong>'+esc(a[1])+'</strong><p>'+esc(a[5])+'</p></article>').join('')+'</div>'+
     '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2><p>Pense à une situation où ce résultat te ressemble et à une autre où tu agis autrement. Si tu refais le test, précise ce qui a changé dans tes journées depuis la dernière fois.</p>'+
     field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'',800)+
-    '<button type="submit" class="main">Enregistrer et partager mes réflexions</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire')+'</div>';
+    '<button type="submit" class="main">Enregistrer</button></form><details><summary>Relire les réponses enregistrées</summary>'+P.order.map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.response[r.answers[pid(n)]-1]||'')+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire')+'</div>';
   }
 
   function render(message=''){
@@ -2240,11 +2277,114 @@ $('bookingConfirm').onclick=async()=>{
   }
 };
 
+function carnetPrive(target,r,dialog,request){
+  const panel=elem('details','cn',''),head=elem('summary','','Carnet de suivi privé');
+  const state=elem('div','cnStatus',''),body=elem('div','','');
+  state.setAttribute('role','status');state.tabIndex=-1;
+  panel.append(head,elem('small','','Seul l’administrateur peut lire ce carnet. Tu choisis les notes à envoyer par e-mail.'),state,body);
+  target.append(panel);
+  let data,busy=false,dirty=false;
+  const active=()=>role==='admin'&&dialog.open&&coachRequest===request&&panel.isConnected;
+  const date=at=>new Date(at).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
+  function msg(text,error=false){state.classList.toggle('error',error);state.textContent=text}
+  function button(label,fn,cls='plain'){
+    const b=elem('button',cls,label);b.type='button';b.onclick=()=>{if(!busy&&active()&&b.isConnected)fn()};return b;
+  }
+  function actions(...buttons){const nav=elem('div','cnActions','');nav.append(...buttons);return nav}
+  function focus(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})}
+  const mark=()=>{panel.dataset.dirty=dirty?'yes':''};
+  const reload=()=>{if(!dirty||confirm('Recharger le carnet et abandonner la saisie en cours ?'))query('list')};
+  async function query(op,params={}){
+    if(!active()||busy)return;
+    busy=true;
+    const fields=[...body.querySelectorAll('button,textarea')].filter(el=>!el.disabled);
+    fields.forEach(el=>el.disabled=true);
+    msg(op==='list'?'Lecture du carnet…':op==='send'?'Envoi en cours…':op==='preview'?'Préparation de l’aperçu…':'Enregistrement…');
+    try{
+      const res=await rpc('carnet',{op,key:r.key,version:data?.version,scope:data?.scope,...params});
+      if(!active())return;
+      if(op==='preview'){preview(res,params.id);return}
+      data=res;
+      if(op==='send'&&Number.isInteger(res.quota)){
+        adminData.quota=res.quota;
+        if(!progress)list();
+      }
+      listing();
+      const note=data.items.find(n=>n.id===params.id)||data.items[0];
+      msg(op==='send'?'E-mail envoyé le '+date(note.sent.at):op==='create'?'Note enregistrée le '+date(note.at):op==='edit'?'Note modifiée le '+date(note.edited):op==='delete'?'Note supprimée.':'');
+      if(op!=='list')focus(state);
+    }catch(e){
+      if(!active())return;
+      const err=e.message||'Accès au carnet indisponible.';
+      if(err.includes('inactif')||err.includes('Compte indisponible')||err.includes('Accès refusé')){
+        clearCoach();$('coachStatus').textContent=err;return;
+      }
+      if(op==='send'||op==='preview'||op==='list'||op==='delete'){
+        data=null;body.replaceChildren(button('Recharger le carnet',reload));
+      }else if(!body.querySelector('.cnReload'))body.append(button('Recharger le carnet',reload,'plain cnReload'));
+      msg((op==='send'&&!err.includes('Quota')?'Vérifie le statut avant tout nouvel envoi. ':'')+err,true);
+      focus(state);
+    }finally{
+      fields.forEach(el=>el.disabled=false);busy=false;
+    }
+  }
+  function listing(){
+    dirty=false;mark();msg('');body.replaceChildren();
+    head.textContent='Carnet de suivi privé ('+data.items.length+')';
+    body.append(actions(button('Ajouter une note',()=>write(),''),button('Actualiser',reload)));
+    if(!data.items.length)body.append(elem('p','','Aucune note pour le moment.'));
+    for(const n of data.items){
+      const post=elem('article','','');
+      post.append(elem('strong','',date(n.at)));
+      if(n.edited)post.append(elem('small','','Modifiée le '+date(n.edited)));
+      post.append(elem('p','cnText',n.text));
+      if(n.sent)post.append(elem('small','',(n.sent.same?'Envoyée le ':'Version précédente envoyée le ')+date(n.sent.at)));
+      if(n.uncertain)post.append(elem('strong','','Envoi non confirmé. Vérifie la messagerie. Un second envoi est bloqué.'));
+      else if(!n.sent?.same)post.append(elem('small','','Version privée'));
+      const bar=actions();
+      if(!n.uncertain){
+        bar.append(button('Modifier',()=>write(n)));
+        if(!n.sent?.same)bar.append(button('Envoyer au participant',()=>query('preview',{id:n.id})));
+      }
+      bar.append(button('Supprimer',()=>{
+        if(confirm('Supprimer cette note du carnet ? Un e-mail déjà envoyé restera chez le destinataire.'))query('delete',{id:n.id,confirm:true});
+      },'plain remove'));
+      post.append(bar);body.append(post);
+    }
+  }
+  function write(n){
+    msg('');const input=elem('textarea','',''),label=elem('label','',n?'Modifier cette note':'Nouvelle note privée'),count=elem('small','','');
+    input.id='cnText';input.maxLength=2000;label.htmlFor=input.id;input.autocomplete='off';input.spellcheck=false;
+    input.value=n?.text||'';
+    const save=button('Enregistrer',()=>query(n?'edit':'create',{text:input.value,id:n?.id}),'');
+    input.oninput=()=>{dirty=input.value!==(n?.text||'');mark();save.disabled=!input.value.trim()||input.value.trim()===n?.text;count.textContent=input.value.length+' / 2 000 caractères'};
+    input.oninput();
+    body.replaceChildren(label,input,count,actions(save,button('Annuler',()=>{listing();focus(head)})));
+    focus(input);
+  }
+  function preview(m,id){
+    msg('');const post=elem('article','cnPreview',''),title=elem('strong','','Aperçu avant envoi');
+    title.tabIndex=-1;
+    const recipient=elem('p','','');recipient.append(elem('small','','Destinataire'),elem('strong','',m.name),elem('small','',m.to));
+    post.append(title,recipient,elem('p','','Objet : '+m.subject),elem('p','cnText',m.body),
+      elem('small','','Seule cette note sera envoyée. L’envoi est définitif.'),
+      actions(button('Annuler',()=>{listing();focus(head)}),button('Confirmer l’envoi',()=>query('send',{id,ticket:m.ticket,confirm:true}),'')));
+    body.replaceChildren(post);focus(title);post.scrollIntoView({block:'start'});
+  }
+  panel.ontoggle=()=>{if(panel.open&&!data&&!busy)query('list')};
+  dialog.scrollTop=0;
+}
+
+
 let coachRequest=0;
 function clearCoach(){
   coachRequest++;$('coachName').textContent='';$('coachStatus').textContent='';$('coachBody').replaceChildren();
 }
-$('coachClose').onclick=()=>$('coaching').close();
+function quitterCarnet(){
+  return !$('coachBody').querySelector('.cn[data-dirty="yes"]')||confirm('Fermer et perdre les modifications non enregistrées de cette note ?');
+}
+$('coachClose').onclick=()=>{if(quitterCarnet())$('coaching').close()};
+$('coaching').oncancel=e=>{if(!quitterCarnet())e.preventDefault()};
 $('coaching').onclose=()=>{if(!$('coaching').open)clearCoach()};
 async function openCoach(r){
   if(!progress||role!=='admin'||r.status!=='active')return;
@@ -2259,6 +2399,7 @@ async function openCoach(r){
     const target=$('coachBody'),P=window.personality3q;
     const add=(node,label,value)=>{if(value){node.append(elem('p','',label+' : '+value))}};
     if(!result.fullAccess){target.append(elem('p','','Suivi personnalisé inactif.'));return}
+    carnetPrive(target,r,dialog,request);
     const appendJourney=(root,j,label)=>{
       const rows=window.otvJourneyRows(j);
       if(!rows.length)return;
@@ -2442,7 +2583,7 @@ function list(){
   const rows=adminData.rows.filter(r=>(r.email+' '+r.name).toLowerCase().includes(term));
   if(progress)return progressList(rows.filter(r=>r.status==='active'),target,term);
   const count=adminData.rows.length;
-  $('summary').textContent=count+' adresse'+(count===1?'':'s')+' distincte'+(count===1?'':'s')+' dans la liste. '+(adminData.missing?adminData.missing+' réponse(s) sans adresse utilisable pour une invitation. ':'')+'Quota d’envoi restant pour les invitations et les codes de connexion : '+adminData.quota+'.';
+  $('summary').textContent=count+' adresse'+(count===1?'':'s')+' distincte'+(count===1?'':'s')+' dans la liste. '+(adminData.missing?adminData.missing+' réponse(s) sans adresse utilisable pour une invitation. ':'')+'Quota d’envoi restant pour les invitations, les notes et les codes de connexion : '+adminData.quota+'.';
   if(!rows.length)target.append(elem('p','note',term?'Aucun résultat.':'Aucune candidature avec adresse e-mail pour le moment.'));
   rows.forEach(r=>{
     const box=elem('article','card',''),id=elem('div','id',''),cmd=elem('div','commands','');
