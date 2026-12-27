@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-M+FrupQ8q06/e+xWQ7UVUkwJt+530FSns4M3rFTiec8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-t1w4lgOA3ZgCmA2NT/WTdaZKbNcN2J8xJAQaFRz/5Gg='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -57,6 +57,15 @@
 #office .id .profile-name{display:block;max-width:100%;min-height:44px;margin:-8px 0;padding:8px 0;border:0;background:transparent;color:#004d46;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #office .id .profile-name:hover{color:#003c36;text-decoration-thickness:2px}
 #office .address{display:block}
+#answerPanel{padding:16px 20px;border:1px solid #dce5df;border-radius:14px;background:white;margin:12px 0}
+#answerPanel summary,#application summary{color:#004d46;cursor:pointer;font-weight:700}
+#answerPanel input,#answerPanel button{margin:6px 0;max-width:100%}
+#office .application-link,dialog .application-link{display:block;background:transparent;border:0;color:#004d46;font-size:.95rem;text-align:left;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+#office .application-link:hover,dialog .application-link:hover{background:#eef7ef}
+#application{width:min(92%,700px);max-width:none;max-height:85svh}
+#application details{padding:14px 0;border-top:1px solid #dce5df}
+#application strong{display:block;margin-top:1.2rem}
+#applicationData p{white-space:pre-wrap;margin:.25rem 0 0}
 #office .tracking{flex:1.4;min-width:min(100%,270px);overflow-wrap:anywhere}
 #office .tracking strong{display:block;margin:.25rem 0}
 #office .tracking .state{display:block;font-size:.94rem}
@@ -146,8 +155,18 @@ dialog .line{margin-top:26px}
 <main id="office" hidden>
 <header><span class="wordmark">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></span><button class="exit plain">Déconnexion</button></header>
 <p class="label">Administration</p><h1>Les candidatures</h1>
-<p>Consulte les réponses complètes dans <a id="formResponses" target="_blank" rel="noopener noreferrer">Google Forms</a>, puis choisis ici qui inviter. Seules les personnes que tu invites reçoivent la brochure et les instructions pour créer leur compte.</p>
+<p>Consulte les candidatures et choisis qui inviter. Seules les personnes invitées reçoivent la brochure et les instructions pour créer leur compte. <a id="formResponses" target="_blank" rel="noopener noreferrer">Ouvrir Google Forms</a></p>
 <p id="syncState" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+<details id="answerPanel" hidden>
+<summary>Charger les réponses de candidature</summary>
+<p>Dans Google Forms, ouvre « Réponses » puis télécharge les réponses au format CSV. Si tu obtiens une archive ZIP, extrais le fichier CSV.</p>
+<p>La lecture est réservée à l’administrateur. Les réponses sont associées par adresse e-mail et restent en mémoire dans cet onglet jusqu’au rechargement ou à la déconnexion. Cette action ne crée aucun compte et n’envoie aucune invitation.</p>
+<label for="answerFile">Fichier CSV du formulaire de candidature</label>
+<input type="file" id="answerFile" accept=".csv,.tsv,text/csv">
+<button type="button" id="loadAnswers">Charger les réponses</button>
+<button type="button" class="plain" id="forgetAnswers" hidden>Effacer de cet onglet</button>
+<p role="status" id="answerMessage"></p>
+</details>
 <details id="brochurePanel" style="margin:12px 0;padding:16px 20px;border-radius:14px;border:1px solid #dce5df;background:white">
 <summary style="color:#004d46;font-weight:700;cursor:pointer" id="docStatus">Brochure à ajouter</summary>
 <p class="note">Choisis un PDF de 5 Mo maximum. Après vérification, il sera conservé dans le dossier privé du programme et joint aux prochaines invitations. Tu pourras le remplacer ici.</p>
@@ -181,8 +200,9 @@ dialog .line{margin-top:26px}
     if(m)s=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')+'T'+(m[4]||'00:00').replace(/^(\d):/,'0$1:');
     return Date.parse(s)||Date.now();
   }
-  function readCSV(raw){
+  function readCSV(raw,answersOnly=false){
     const contacts=new Map(), separators=',;\t';
+    const documents=new Map();let headings;
     let columns, sep, cell='', row=[], quoted=false, invalid=0, duplicates=0;
     raw=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
     for(let i=0;i<raw.length;i++){
@@ -197,12 +217,21 @@ dialog .line{margin-top:26px}
         if(!columns){
           columns=row.map(h=>h.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s-]/g,''));
           if(!columns.includes('adresseemail'))throw Error('Colonne « Adresse e-mail » introuvable. Vérifie le fichier CSV.');
+          if(answersOnly){
+            if(columns.filter(t=>t==='adresseemail').length!==1||!columns.some(t=>['horodateur','timestamp'].includes(t))||!columns.some(t=>!['adresseemail','horodateur','timestamp','nom','prenoms'].includes(t)))throw Error('Vérifie le CSV du formulaire de candidature et ses en-têtes.');
+            headings=row.slice();
+          }
         }else{
           const get=k=>row[columns.indexOf(k)]||'';
           const email=get('adresseemail').toLowerCase();
           if(row.length!==columns.length||email.length>254||!/^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(email))invalid++;
           else{
             const time=dateOf(get('horodateur')||get('timestamp')), prev=contacts.get(email);
+            if(answersOnly){
+              const answers=headings.flatMap((label,n)=>!label||['horodateur','timestamp','adresseemail'].includes(columns[n])?[]:[[label,row[n]]]);
+              if(!documents.has(email))documents.set(email,[]);
+              documents.get(email).push({time,date:get('horodateur')||get('timestamp'),answers});
+            }
             if(prev)duplicates++;
             if(!prev||time>=prev.time)contacts.set(email,{name:(get('prenoms')+' '+get('nom')).trim().slice(0,120),email,time});
           }
@@ -211,8 +240,13 @@ dialog .line{margin-top:26px}
       }else cell+=c;
     }
     if(quoted||!columns)throw Error('Ce fichier est vide ou incomplet.');
+    if(answersOnly){
+      for(const entries of documents.values())entries.sort((a,b)=>b.time-a.time);
+      return documents;
+    }
     return {rows:[...contacts.values()],invalid,duplicates};
   }
+  window.readApplicationCSV=raw=>readCSV(raw,true);
   window.clearImport=function(){
     revision++;working=false;box.open=false;out.textContent='';
     box.querySelectorAll('form').forEach(f=>f.reset());
@@ -259,6 +293,10 @@ dialog .line{margin-top:26px}
 <div id="journalEntries"></div>
 </dialog>
 
+<dialog id="application" aria-labelledby="applicationTitle">
+<div class="line"><h2 id="applicationTitle">Réponses de candidature</h2><button type="button" class="plain" id="applicationClose" autofocus>Fermer</button></div>
+<p id="applicationName"></p><div id="applicationData" aria-live="polite"></div>
+</dialog>
 <dialog id="coaching" aria-labelledby="coachTitle">
 <div class="line"><h2 id="coachTitle">Profil et suivi individuel</h2><button id="coachClose" type="button" class="plain" autofocus>Fermer</button></div>
 <p id="coachName"></p><p id="coachStatus" role="status"></p><div id="coachBody"></div>
@@ -1838,6 +1876,7 @@ function reset(){
   resetVisit();
   clearProgress();
   generation++;device=null;renewal=null;deadline=0;$('deviceAlert').hidden=true;
+    forgetApplications();
   $('formResponses').removeAttribute('href');window.clearImport();$('pdfForm').reset();$('brochurePanel').open=false;
   $('pdfInfo').textContent='';pdfMessage('');$('pdf').disabled=false;$('docStatus').textContent='Brochure à ajouter';
   clearTimeout(timer);window.clearTracker();token='';email='';role='';rev=0;adminData=null;selection=null;
@@ -2461,6 +2500,86 @@ function quitterCarnet(){
 $('coachClose').onclick=()=>{if(quitterCarnet())$('coaching').close()};
 $('coaching').oncancel=e=>{if(!quitterCarnet())e.preventDefault()};
 $('coaching').onclose=()=>{if(!$('coaching').open)clearCoach()};
+// Réponses de candidature : consultation réservée à la session d’administration.
+let applicationDocs=new Map(),applicationLoad=0,applicationView=0;
+function forgetApplications(){
+  applicationLoad++;applicationView++;applicationDocs.clear();
+  $('answerFile').value='';$('answerMessage').textContent='';$('forgetAnswers').hidden=true;
+  $('loadAnswers').disabled=false;$('answerPanel').open=false;
+  if($('application').open)$('application').close();
+  $('applicationData').replaceChildren();$('applicationName').textContent='';
+}
+function adminSession(){return role==='admin'&&!!token&&!!adminData&&!$('office').hidden&&Date.now()<deadline}
+$('forgetAnswers').onclick=()=>{forgetApplications();if(adminData)list()};
+$('loadAnswers').onclick=async()=>{
+  if(!adminSession()||pending)return;
+  const file=$('answerFile').files[0],out=$('answerMessage');
+  if(!file){out.textContent='Choisis le CSV téléchargé depuis Google Forms.';return}
+  const id=++applicationLoad,g=generation;
+  $('loadAnswers').disabled=true;
+  try{
+    if(file.size>10485760)throw Error('Le fichier dépasse 10 Mo.');
+    const raw=await file.text();
+    if(id!==applicationLoad||g!==generation||!adminSession())return;
+    const docs=window.readApplicationCSV(raw),fresh=await rpc('list');
+    if(id!==applicationLoad||g!==generation||!adminSession())return;
+    const next=new Map();
+    for(const r of fresh.rows){
+      const email=r.email.trim().toLowerCase();
+      if(r.key&&docs.has(email))next.set(r.key,{email,entries:docs.get(email)});
+    }
+    applicationDocs=next;
+    out.textContent=next.size?'Réponses chargées pour '+next.size+(next.size===1?' candidature.':' candidatures.')+' Utilise « Réponses de candidature » dans la liste.':'Aucune adresse du fichier ne correspond à la liste.';
+    $('forgetAnswers').hidden=!next.size;
+    list();
+  }catch(e){if(id===applicationLoad)out.textContent=e.message||'Lecture impossible.'}
+  finally{if(id===applicationLoad){$('loadAnswers').disabled=false;$('answerFile').value=''}}
+};
+function answerButton(r,node){
+  if(role!=='admin'||!r.key||!adminData)return;
+  const direct=adminData.formAnswersAvailable===true;
+  if(!direct&&applicationDocs.get(r.key)?.email!==r.email.trim().toLowerCase())return;
+  const b=elem('button','link application-link','Réponses de candidature');
+  b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','application');
+  b.onclick=async()=>{
+    if(!adminSession()||!adminData.rows.includes(r)||!b.isConnected||$('application').open)return;
+    const dialog=$('application'),body=$('applicationData'),id=++applicationView;
+    const current=()=>id===applicationView&&dialog.open&&adminSession();
+    $('applicationName').textContent=(r.name||'Nom non renseigné')+' ('+r.email+')';
+    body.textContent='Vérification de l’accès…';dialog.showModal();
+    try{
+      let entries;
+      if(direct){
+        const data=await rpc('applicationAnswers',{key:r.key});
+        if(data.key!==r.key||data.email!==r.email)throw Error('Candidature à actualiser.');
+        entries=data.entries;
+      }else{
+        const local=applicationDocs.get(r.key),fresh=await rpc('list');
+        if(!local||local.email!==r.email.trim().toLowerCase()||!fresh.rows.some(a=>a.key===r.key&&a.email===r.email)||applicationDocs.get(r.key)!==local)throw Error('Candidature à actualiser.');
+        entries=local.entries;
+      }
+      if(!current())return;
+      body.replaceChildren();
+      if(!entries.length)body.textContent='Aucune réponse trouvée pour cette adresse.';
+      entries.forEach((entry,i)=>{
+        const panel=elem('details','',''),label=entry.date||('Réponse '+(i+1));
+        panel.append(elem('summary','',label));panel.open=i===0;
+        for(const [title,value] of entry.answers){
+          panel.append(elem('strong','',title),elem('p','',value||'Sans réponse'));
+        }
+        body.append(panel);
+      });
+    }catch(e){if(current())body.textContent=e.message||'Lecture impossible.'}
+  };
+  node.append(b);
+}
+$('applicationClose').onclick=()=>$('application').close();
+$('application').onclose=()=>{if(!$('application').open){applicationView++;$('applicationData').replaceChildren();$('applicationName').textContent=''}};
+window.addEventListener('pagehide',()=>{
+  forgetApplications();
+  document.querySelectorAll('.application-link').forEach(el=>el.remove());
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&adminSession())list()});
 function canOpenCoach(r){
   return role==='admin'&&adminData?.progressAvailable===true&&r.status==='active'&&!!r.key;
 }
@@ -2477,6 +2596,7 @@ async function openCoach(r){
     const target=$('coachBody'),P=window.personality3q;
     const add=(node,label,value)=>{if(value){node.append(elem('p','',label+' : '+value))}};
     if(!result.fullAccess){target.append(elem('p','','Suivi personnalisé inactif.'));return}
+    answerButton(r,target);
     carnetPrive(target,r,dialog,request);
     const appendJourney=(root,j,label)=>{
       const rows=window.otvJourneyRows(j);
@@ -2662,6 +2782,7 @@ function list(){
   if(progress)return progressList(rows.filter(r=>r.status==='active'),target,term);
   // Tri stable de la liste filtrée. Conserver l’ordre d’origine dans chaque groupe.
   rows.sort((a,b)=>Number(b.status==='active')-Number(a.status==='active'));
+  $('answerPanel').hidden=adminData.formAnswersAvailable===true;
   const count=adminData.rows.length;
   $('summary').textContent=count+' adresse'+(count===1?'':'s')+' distincte'+(count===1?'':'s')+' dans la liste. '+(adminData.missing?adminData.missing+' réponse(s) sans adresse utilisable pour une invitation. ':'')+'Quota d’envoi restant pour les invitations, les notes et les codes de connexion : '+adminData.quota+'.';
   if(!rows.length)target.append(elem('p','note',term?'Aucun résultat.':'Aucune candidature avec adresse e-mail pour le moment.'));
@@ -2679,6 +2800,7 @@ function list(){
       id.append(profile);
     }else id.append(elem('strong','',name));
     id.append(elem('span','address',r.email),elem('small','','Candidature du '+new Date(r.time).toLocaleDateString('fr-FR')));
+    answerButton(r,id);
     box.append(id,elem('span','state '+r.status,status[r.status]),cmd);
     function button(title,act,cls=''){const b=elem('button',cls,title);b.onclick=()=>ask(r,act);cmd.append(b)}
     if(r.status!=='active')button(r.status==='pending'?'Inviter':r.status==='paused'?'Réinviter':'Renvoyer','send');
