@@ -106,6 +106,20 @@
 .steps p { margin-top: 10px; }
 .form { display: block; width: 100%; height: 780px; height: clamp(560px, 79svh, 920px); border: 0; }
 
+/* Fondre les bords dans les marges blanches des écrans larges. */
+@media (min-width: 1321px) {
+  .page, .header, .intro {
+    background-image:
+      linear-gradient(to right, white, transparent 100px),
+      linear-gradient(to left, white, transparent 100px);
+  }
+  .art {
+    mask-image:
+      linear-gradient(to right, transparent, black 14%, black calc(100% - 72px), transparent),
+      linear-gradient(to bottom, transparent, black 25%);
+  }
+}
+
 @media (max-width: 1000px) {
   .page { font-size: 16px; }
   .intro { padding-top: 20px; }
