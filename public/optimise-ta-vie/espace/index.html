@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-DD+2aUhPOJ9Lag92LUcYs377L9O91Eai7mAhQpVmK3M='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-M+FrupQ8q06/e+xWQ7UVUkwJt+530FSns4M3rFTiec8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -54,6 +54,8 @@
 #office input{max-width:440px}
 #office .card{display:flex;gap:16px;align-items:center;background:white;flex-wrap:wrap;margin:12px 0;padding:20px;border:1px solid #dce5df;border-radius:16px}
 #office .id{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}
+#office .id .profile-name{display:block;max-width:100%;min-height:44px;margin:-8px 0;padding:8px 0;border:0;background:transparent;color:#004d46;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#office .id .profile-name:hover{color:#003c36;text-decoration-thickness:2px}
 #office .address{display:block}
 #office .tracking{flex:1.4;min-width:min(100%,270px);overflow-wrap:anywhere}
 #office .tracking strong{display:block;margin:.25rem 0}
@@ -2459,8 +2461,11 @@ function quitterCarnet(){
 $('coachClose').onclick=()=>{if(quitterCarnet())$('coaching').close()};
 $('coaching').oncancel=e=>{if(!quitterCarnet())e.preventDefault()};
 $('coaching').onclose=()=>{if(!$('coaching').open)clearCoach()};
+function canOpenCoach(r){
+  return role==='admin'&&adminData?.progressAvailable===true&&r.status==='active'&&!!r.key;
+}
 async function openCoach(r){
-  if(!progress||role!=='admin'||r.status!=='active')return;
+  if(!canOpenCoach(r)||!adminData.rows.includes(r))return;
   clearCoach();const request=coachRequest,dialog=$('coaching');
   $('coachName').textContent=r.name?r.name+' ('+r.email+')':r.email;
   $('coachStatus').textContent='Chargement du suivi…';
@@ -2655,12 +2660,25 @@ function list(){
   const term=$('filter').value.trim().toLowerCase(), target=$('candidates');target.replaceChildren();
   const rows=adminData.rows.filter(r=>(r.email+' '+r.name).toLowerCase().includes(term));
   if(progress)return progressList(rows.filter(r=>r.status==='active'),target,term);
+  // Tri stable de la liste filtrée. Conserver l’ordre d’origine dans chaque groupe.
+  rows.sort((a,b)=>Number(b.status==='active')-Number(a.status==='active'));
   const count=adminData.rows.length;
   $('summary').textContent=count+' adresse'+(count===1?'':'s')+' distincte'+(count===1?'':'s')+' dans la liste. '+(adminData.missing?adminData.missing+' réponse(s) sans adresse utilisable pour une invitation. ':'')+'Quota d’envoi restant pour les invitations, les notes et les codes de connexion : '+adminData.quota+'.';
   if(!rows.length)target.append(elem('p','note',term?'Aucun résultat.':'Aucune candidature avec adresse e-mail pour le moment.'));
   rows.forEach(r=>{
     const box=elem('article','card',''),id=elem('div','id',''),cmd=elem('div','commands','');
-    id.append(elem('strong','',r.name||'Nom non renseigné'),elem('span','address',r.email),elem('small','','Candidature du '+new Date(r.time).toLocaleDateString('fr-FR')));
+    const name=r.name?.trim()||'Nom non renseigné';
+    if(canOpenCoach(r)){
+      const profile=elem('button','profile-name',name);
+      profile.type='button';
+      profile.setAttribute('aria-haspopup','dialog');
+      profile.setAttribute('aria-controls','coaching');
+      profile.setAttribute('aria-label',name+' – Profil et suivi de '+r.email);
+      profile.title='Ouvrir le profil et le suivi';
+      profile.onclick=()=>openCoach(r);
+      id.append(profile);
+    }else id.append(elem('strong','',name));
+    id.append(elem('span','address',r.email),elem('small','','Candidature du '+new Date(r.time).toLocaleDateString('fr-FR')));
     box.append(id,elem('span','state '+r.status,status[r.status]),cmd);
     function button(title,act,cls=''){const b=elem('button',cls,title);b.onclick=()=>ask(r,act);cmd.append(b)}
     if(r.status!=='active')button(r.status==='pending'?'Inviter':r.status==='paused'?'Réinviter':'Renvoyer','send');
