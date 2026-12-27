@@ -85,9 +85,9 @@ export default function OptimiseTaVie() {
             Si ta candidature est retenue, tu recevras la brochure et une invitation à créer ton compte.
           </p>
           <p className={styles.invitation} style={{ textAlign: "justify" }}>
-            Dans ton espace personnel, je te conseille de commencer par les 30 affirmations de « Ma personnalité ».
+            Dans ton espace personnel, je te conseille de commencer par les 50 affirmations de « Ma personnalité ».
             Tu peux aussi commencer par « Mon premier défi » et essayer un geste pendant sept jours.
-            Pour ouvrir « Ma vie » et construire ta matrice 3?, valide tes 30 réponses, termine ton premier défi et enregistre son point d’étape.
+            Pour ouvrir « Ma vie » et construire ta matrice 3?, valide tes réponses, termine ton premier défi et enregistre son point d’étape.
             Tu peux faire ce bilan même si tu n’as pas réalisé tous les gestes prévus.
           </p>
           <iframe
