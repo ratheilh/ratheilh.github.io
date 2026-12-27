@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-t1w4lgOA3ZgCmA2NT/WTdaZKbNcN2J8xJAQaFRz/5Gg='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-00Yl8wuGG0uHnTFOqIWMI+I5+ctd9ECUugJca7+0QOk='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -2480,7 +2480,10 @@ function carnetPrive(target,r,dialog,request){
       };
       label.append(input);post.append(label,hint,update);
     }
-    post.append(elem('p','','Objet : '+m.subject),elem('p','cnText',m.body),
+    const mark=document.querySelector('header .wordmark .otv-mark').cloneNode(true);
+    mark.setAttribute('width','38');mark.setAttribute('height','30');
+    mark.setAttribute('class','cnMailMark');
+    post.append(elem('p','','Objet : '+m.subject),mark,elem('p','cnText',m.body),
       elem('small','','Seule cette note sera envoyée. L’envoi est définitif.'),
       actions(button('Annuler',()=>{listing();focus(head)}),send));
     body.replaceChildren(post);focus(title);post.scrollIntoView({block:'start'});
