@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-RcdobF8pYb61c4NLPzXvxKM5z0rziyyBkzhY8yS67bM='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pecb5ZDXm2Vxso+JcIhPMdyrcBEKemlGq84fr6dNNXA=' 'sha256-1wVAE5L/X0cZ/MEwEFyywwApE8O0qK1YSJhoTqmrDkA=' 'sha256-qAgB2gz8r5iyDWfM1xpgaSdMh23YI8QGCMDoHtcajKI=' 'sha256-DD+2aUhPOJ9Lag92LUcYs377L9O91Eai7mAhQpVmK3M='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -2353,7 +2353,7 @@ function carnetPrive(target,r,dialog,request){
   async function query(op,params={}){
     if(!active()||busy)return;
     busy=true;
-    const fields=[...body.querySelectorAll('button,textarea')].filter(el=>!el.disabled);
+    const fields=[...body.querySelectorAll('button,textarea,input')].filter(el=>!el.disabled);
     fields.forEach(el=>el.disabled=true);
     msg(op==='list'?'Lecture du carnet…':op==='send'?'Envoi en cours…':op==='preview'?'Préparation de l’aperçu…':'Enregistrement…');
     try{
@@ -2422,9 +2422,26 @@ function carnetPrive(target,r,dialog,request){
     msg('');const post=elem('article','cnPreview',''),title=elem('strong','','Aperçu avant envoi');
     title.tabIndex=-1;
     const recipient=elem('p','','');recipient.append(elem('small','','Destinataire'),elem('strong','',m.name),elem('small','',m.to));
-    post.append(title,recipient,elem('p','','Objet : '+m.subject),elem('p','cnText',m.body),
+    const send=button('Confirmer l’envoi',()=>{
+      if(!send.disabled)query('send',{id,ticket:m.ticket,confirm:true,...(m.customGreeting?{greetingName:m.given}:{})});
+    },'');
+    post.append(title,recipient);
+    if(typeof m.given==='string'){
+      const label=elem('label','','Prénom pour ce message'),input=elem('input','','');
+      input.type='text';input.autocomplete='off';input.maxLength=60;input.value=m.given;
+      input.style.cssText='display:block;box-sizing:border-box;width:100%;min-width:0;padding:10px;margin:5px 0;border:1px solid #8daea0;border-radius:10px;font:inherit;font-weight:400';
+      const hint=elem('small','','Sans prénom, le message commence par « Bonjour, ».');
+      const update=button('Actualiser l’aperçu',()=>query('preview',{id,greetingName:input.value.trim()}));
+      update.hidden=true;input.oninput=()=>{
+        const changed=input.value.trim()!==m.given;
+        send.disabled=changed;update.hidden=!changed;
+        hint.textContent=changed?'Actualise l’aperçu pour vérifier la salutation avant l’envoi.':'Sans prénom, le message commence par « Bonjour, ».';
+      };
+      label.append(input);post.append(label,hint,update);
+    }
+    post.append(elem('p','','Objet : '+m.subject),elem('p','cnText',m.body),
       elem('small','','Seule cette note sera envoyée. L’envoi est définitif.'),
-      actions(button('Annuler',()=>{listing();focus(head)}),button('Confirmer l’envoi',()=>query('send',{id,ticket:m.ticket,confirm:true}),'')));
+      actions(button('Annuler',()=>{listing();focus(head)}),send));
     body.replaceChildren(post);focus(title);post.scrollIntoView({block:'start'});
   }
   panel.ontoggle=()=>{if(panel.open&&!data&&!busy)query('list')};
