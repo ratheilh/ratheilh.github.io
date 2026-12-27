@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { absoluteUrl, createPageMetadata, routes } from "../seo";
 import { AcademicPage } from "../site-components";
 import styles from "./page.module.css";
@@ -26,7 +25,13 @@ export default function OptimiseTaVie() {
       <article className={styles.page}>
         <header className={styles.header}>
           <div className={styles.brand}>
-            <Image src="/optimise-ta-vie/symbole-3q.svg" width={42} height={49} alt="" unoptimized />
+            <svg width="42" height="49" aria-hidden="true" focusable="false" viewBox="179 12 62 73">
+              <path stroke="#2b8058" fill="none" strokeWidth="8.486" strokeLinecap="round" d="M207.070 72.292C207.407 63.469 218.856 55.725 233.672 46.700"/>
+              <path stroke="#153d31" fill="none" strokeWidth="8.486" strokeLinecap="round" d="M185.452 52.222C193.264 57.678 207.339 59.967 207.339 71.955L207.339 78.353"/>
+              <path fill="#153d31" d="M197.843 27.776C196.900 26.967 197.305 25.284 199.056 24.071C202.558 21.512 208.349 18.347 211.515 19.492C214.007 20.435 214.478 23.667 212.054 26.294C210.639 27.843 208.754 29.459 207.339 30.469C212.525 28.988 215.758 34.173 213.468 38.753C210.303 45.218 201.749 51.482 195.284 49.933C190.368 48.788 191.580 41.649 197.641 38.955C198.854 38.416 198.786 39.022 198.180 39.898C196.564 42.390 194.745 46.027 197.911 45.016C203.770 43.265 210.505 35.251 208.282 34.039C206.464 32.827 204.309 34.645 202.288 35.251C200.403 36.059 198.921 33.702 200.537 31.614C203.231 28.382 207.743 25.014 209.158 23.061C205.386 23.869 201.682 26.361 199.864 27.641C199.190 28.180 198.382 28.247 197.843 27.776"/>
+              <path fill="#153d31" d="M214.747 23.869C212.794 21.849 216.229 18.549 220.607 17.471C224.580 16.461 229.025 18.684 227.207 24.004C225.927 27.641 220.539 31.345 219.260 36.935C218.788 38.955 216.431 38.551 216.498 36.396C216.431 31.412 219.798 27.910 222.088 24.610C224.647 20.839 221.886 19.424 217.845 23.061C216.701 24.341 215.690 24.812 214.747 23.869"/>
+              <path fill="#2b8058" d="M220.405 44.006C220.405 45.866 218.897 47.373 217.037 47.373C215.178 47.373 213.670 45.866 213.670 44.006C213.670 42.146 215.178 40.639 217.037 40.639C218.897 40.639 220.405 42.146 220.405 44.006"/>
+            </svg>
             La méthode 3?
           </div>
           <a href="/optimise-ta-vie/espace/">
@@ -62,7 +67,16 @@ export default function OptimiseTaVie() {
             </a>
           </div>
           <div className={styles.art}>
-            <Image src={illustration} alt="Une jeune fille sur un sentier au bord de la lagune regarde le soleil couchant." width={1536} height={1024} preload />
+            <img
+              src="/optimise-ta-vie/lagune-960.webp"
+              srcSet="/optimise-ta-vie/lagune-600.webp 600w, /optimise-ta-vie/lagune-960.webp 960w, /optimise-ta-vie/lagune-1440.webp 1440w"
+              sizes="(max-width: 780px) 100vw, (max-width: 1000px) 50vw, (max-width: 1320px) 60vw, 792px"
+              width={1536}
+              height={1024}
+              alt="Une jeune fille sur un sentier au bord de la lagune regarde le soleil couchant."
+              fetchPriority="high"
+              loading="eager"
+            />
           </div>
         </div>
 
@@ -89,6 +103,7 @@ export default function OptimiseTaVie() {
             </p>
           </details>
           <iframe
+            loading="lazy"
             className={styles.form}
             title="Optimise ta vie – De l’introspection au premier pas"
             src={`${formUrl}?embedded=true&hl=fr`}
