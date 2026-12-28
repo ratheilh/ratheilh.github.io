@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-AgAVLwzPQVFr+oFgXty/ilt/ejA3drD9czcjaFayGRU=' 'sha256-s4dgawfDEr6At4M4p6P/IXyHpQCwZ1STMXI7j/xFmYo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-AgAVLwzPQVFr+oFgXty/ilt/ejA3drD9czcjaFayGRU=' 'sha256-t+lAUONDT3DMgLtIjGWptOvHR6pefd6Dd7KnzpqcxbI='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -108,6 +108,45 @@ dialog .line{margin-top:26px}
  #office .commands{width:100%}
 }
 </style>
+<style>
+#prefPanel{width:min(94vw,580px);max-width:94vw;max-height:90vh;max-height:90dvh;background:#fff;border:1px solid #c9dcd6;color:#193632;border-radius:18px;padding:0 18px 14px;overscroll-behavior:contain;overflow-y:auto;overflow-wrap:anywhere}
+#prefPanel::backdrop{background:#0c2926a6}
+#prefPanel [hidden],.pfbanner[hidden]{display:none!important}
+#prefPanel .pfhead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;padding:10px 0;background:#fff;z-index:2}
+#prefPanel h2{font-size:clamp(1.35rem,5vw,1.8rem);color:#004d46;margin:0}
+#prefPanel h3{font-size:1.15rem;color:#004d46;margin:0 0 10px}
+#prefPanel p,.pfbanner p{font-size:1rem;line-height:1.5;margin:10px 0}
+#prefPanel section,#pfReminder{padding:18px 0;border-top:1px solid #d4e5df}
+#prefPanel label{display:block;font-weight:600;margin-bottom:12px}
+#prefPanel :is(input:not([type=checkbox]),select){display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:16px;min-height:46px;border:1px solid #91b4a8;border-radius:9px;padding:8px;margin:5px 0;background:white;color:#193632}
+#prefPanel .pfswitch{display:flex;align-items:center;gap:10px;background:#edf5f1;padding:12px;border-radius:10px}
+#pfOn{width:22px;height:22px;accent-color:#004d46;flex:none}
+#prefPanel .pfrow{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#prefPanel .pfrow label{min-width:0}
+#prefPanel .pfactions,.pfbanner{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#pfAvatar,#suivi .pfmini{border-radius:50%;display:block;margin:10px auto}
+#suivi .pfmini{margin:0;width:38px;height:38px}
+.pfbanner,#pfNotice:not(:empty){background:#edf5f1;padding:12px 16px;border-radius:12px;margin:8px 0}
+#pfNotice:not(:empty){position:sticky;top:68px;z-index:1;box-shadow:0 0 0 3px #fff}
+#pfNotice[data-error="true"]{color:#8b320f;background:#fff2e7}
+.pfbanner p{flex:1 1 100%}
+#prefPanel button,.pfbanner button,#suivi #pfOpen{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.3;min-height:44px;max-width:100%;border-radius:10px;white-space:normal;padding:10px 13px;cursor:pointer;background:#004d46;color:white;border:1px solid #004d46}
+#prefPanel button.plain,.pfbanner button.plain,#suivi #pfOpen{background:white;color:#004d46;border-color:#a7c2ba}
+#prefPanel :is(button,input,select):focus-visible,#suivi #pfOpen:focus-visible,.pfbanner button:focus-visible{outline:3px solid #b64420;outline-offset:2px}
+#prefPanel button:disabled{opacity:.6}
+@media(max-width:480px){#prefPanel .pfrow{grid-template-columns:1fr}#prefPanel{padding-inline:13px}}
+#suivi #pfOpen{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#prefPanel #pfFile{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;margin:0;overflow:hidden;border:0}
+#pfPick{border:1px solid #91b4a8;display:inline-block;padding:10px 14px;color:#004d46;border-radius:9px;cursor:pointer}
+#prefPanel label:focus-within #pfPick{outline:3px solid #b64420;outline-offset:2px}
+@media(max-width:780px){
+ #suivi .row.head:has(#pfOpen){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #suivi .row.head:has(#pfOpen) .appointment{grid-row:3;grid-column:1/-1}
+ #suivi .row.head #pfOpen{grid-row:2;grid-column:1/-1;width:100%}
+ #suivi .row.head .brand{white-space:normal}
+}
+#prefPanel :is(label,button,input,select){scroll-margin-block-start:135px}
+</style>
 </head><body>
 <p id="deviceAlert" role="status" hidden></p>
 <main id="auth">
@@ -143,6 +182,7 @@ dialog .line{margin-top:26px}
 <p>Je peux retirer mon accord dans « Mon suivi personnalisé ». Le suivi et l’accès du responsable à ces informations dans mon espace s’arrêtent. Je peux lui demander leur suppression.</p>
 </div>
 <label class="sharing-choice"><input id="acceptSharing" type="checkbox" autocomplete="off" aria-describedby="sharingInfo" required>J’accepte ce partage pour participer au programme.</label>
+<p class="help">Les rappels de défis sont activés par défaut vers 19 h, heure du Bénin. Tu pourras les désactiver ou choisir ton heure dans « Mes paramètres » dès la création de ton compte.</p>
 <button type="submit">Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
@@ -750,6 +790,40 @@ response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en
 });
 </script>
 <div id="suivi" hidden></div>
+<dialog id="prefPanel" aria-labelledby="prefTitle">
+  <div class="pfhead"><h2 id="prefTitle">Mes paramètres</h2><button id="pfClose" type="button" class="plain" autofocus>Fermer</button></div>
+  <div id="pfNotice" role="status" aria-live="polite"></div>
+  <div id="pfBody" hidden>
+    <form id="pfReminder">
+      <h3>Rappels par e-mail</h3>
+      <label class="pfswitch"><input type="checkbox" id="pfOn"> Recevoir les rappels de mes défis</label>
+      <p>Un seul e-mail par jour au maximum pour tous tes défis, dans l’heure choisie selon les disponibilités du service. Il te rappelle de renseigner une journée restée vide ou de faire ton bilan. Si tu as choisi « Non prévu », ta journée est déjà renseignée.</p>
+      <div class="pfrow"><label>Heure locale<select id="pfHour"></select></label><label>Fuseau horaire<select id="pfZone"></select></label></div>
+      <p id="pfPending">Les envois n’ont pas encore commencé. Tu peux déjà choisir tes préférences.</p>
+      <button>Enregistrer</button>
+    </form>
+    <section>
+      <h3>Photo privée</h3>
+      <p>Visible seulement dans ton espace. Choisis une photo JPEG ou PNG de 3 Mo maximum, jusqu’à 4 096 pixels par côté. Seule une miniature carrée est envoyée.</p>
+      <canvas width="128" height="128" id="pfAvatar" aria-label="Aperçu de ta photo" hidden></canvas>
+      <label><span id="pfPick">Choisir une photo</span><input type="file" id="pfFile" accept="image/jpeg,image/png"></label>
+      <div class="pfactions"><button id="pfUpload" hidden>Enregistrer ma photo</button><button id="pfUndo" class="plain" hidden>Annuler</button><button id="pfDrop" class="plain" hidden>Supprimer ma photo</button></div>
+    </section>
+    <section>
+      <h3>Adresse de connexion</h3>
+      <p id="pfCurrent"></p>
+      <p id="pfUnavailable">Le changement en ligne est indisponible pour le moment.</p>
+      <form id="pfIdentity" hidden>
+        <p>Confirme d’abord ton identité avec le code reçu à ton adresse actuelle, puis valide ta nouvelle adresse avec un second code. Ton historique reste associé à ton compte. Tu devras ensuite te reconnecter.</p>
+        <label>Nouvelle adresse e-mail<input id="pfAddress" required type="email" autocomplete="off" maxlength="254"></label>
+        <label id="pfProof" hidden><span id="pfPrompt"></span><input id="pfCode" autocomplete="one-time-code" autocapitalize="characters" maxlength="10" pattern="[a-fA-F0-9]{10}"></label>
+        <div class="pfactions"><button id="pfNext">Vérifier mon identité</button><button type="button" class="plain" id="pfCancel" hidden>Annuler</button></div>
+      </form>
+      <p>Tu n’as plus accès à l’ancienne adresse ? <a href="/contact/" target="_blank" rel="noopener noreferrer">Contacte le responsable</a> pour vérifier ton identité. Ne transmets jamais de code.</p>
+    </section>
+  </div>
+</dialog>
+
 <dialog id="booking" aria-labelledby="bookingTitle">
 <div class="line"><h2 id="bookingTitle">Prendre rendez-vous</h2><button type="button" id="bookingClose" class="plain" autofocus>Fermer</button></div>
 <p class="help">Les rendez-vous durent 45 minutes. Les horaires sont indiqués à l’heure de Cotonou (UTC+1).</p>
@@ -1933,6 +2007,7 @@ function auth(page){
   message();
 }
 function reset(){
+  prefReset();
   clearTimeout(syncTimer);syncJob=null;$('syncState').textContent='';
   if($('booking').open)$('booking').close();
   clearBooking();
@@ -2198,7 +2273,8 @@ async function show(state,noticeText,created=false){
     if(review)review=localStorage.getItem(key)!=='1';
   }catch(_){}
   if(g!==generation)return;
-  rev=state.rev;$('auth').hidden=true;$('office').hidden=true;await window.showTracker(state,noticeText,key,review);if(g!==generation)return;
+  prefs=state.preferences||null;pfPixels='';
+rev=state.rev;$('auth').hidden=true;$('office').hidden=true;await window.showTracker(state,noticeText,key,review);if(g!==generation)return;pfResumePhoto();
   refreshVisit();
 }
 async function open(){
@@ -2231,6 +2307,191 @@ onSubmit('activate',async()=>{
   const full=state.coachingConsent?.granted===true;
   await show(state,full?'Ton compte est créé.':'Ton compte est créé. Le partage n’a pas été confirmé. Vérifie ton choix avant de participer.',full);
 },'Création du compte…');
+// État éphémère du panneau. Aucun stockage dans le navigateur.
+let prefs=null,pfEpoch=0,pfBusy=false,pfPixels='',pfDraft='',pfStep=null;
+const pfPanel=$('prefPanel'),pfBody=$('pfBody');
+function pfMessage(text,error=false){
+  $('pfNotice').dataset.error=String(error);$('pfNotice').textContent=text;
+}
+function pfClearProof(){
+  pfStep=null;$('pfCode').value='';$('pfCode').required=false;$('pfProof').hidden=$('pfCancel').hidden=true;
+  $('pfAddress').value='';$('pfAddress').readOnly=false;$('pfNext').textContent='Vérifier mon identité';
+}
+function pfClose(){
+  pfEpoch++;pfBusy=false;pfClearProof();pfMessage('');pfBody.hidden=true;pfBody.inert=false;
+  $('pfCurrent').textContent='';$('pfFile').value='';pfDraft='';
+  $('pfAvatar').getContext('2d').clearRect(0,0,128,128);
+  $('pfClose').disabled=false;if(pfPanel.open)pfPanel.close();
+}
+function prefReset(){prefs=null;pfPixels='';$('pfOpen')?.remove();$('pfBanner')?.remove();pfClose()}
+function pfDraw(canvas,pixels){
+  canvas.hidden=!pixels;
+  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,128,128);
+  if(!pixels)return;
+  const bytes=atob(pixels);
+  if(bytes.length!==49152)throw Error('Miniature illisible.');
+  const im=ctx.createImageData(128,128);
+  for(let i=0,j=0;i<bytes.length;){for(let k=0;k<3;k++)im.data[j++]=bytes.charCodeAt(i++);im.data[j++]=255}
+  ctx.putImageData(im,0,0);
+}
+function pfPhoto(){
+  pfDraw($('pfAvatar'),pfDraft||pfPixels);
+  $('pfDrop').hidden=!prefs.hasPhoto||!!pfDraft;
+  $('pfUpload').hidden=$('pfUndo').hidden=!pfDraft;
+  $('pfPick').textContent=prefs.hasPhoto?'Changer ma photo':'Choisir une photo';
+}
+function pfSync(){$('pfHour').disabled=$('pfZone').disabled=!$('pfOn').checked}
+function pfRender(){
+  $('pfOn').checked=prefs.on;
+  $('pfHour').replaceChildren(...Array.from({length:24},(_,i)=>new Option(i+' h',String(i))));
+  $('pfHour').value=String(prefs.hour);
+  const all=new Set([prefs.zone,'Africa/Porto-Novo','UTC',...(Intl.supportedValuesOf?.('timeZone')||['Africa/Abidjan','Africa/Dakar','Europe/Paris','America/Toronto'])]);
+  $('pfZone').replaceChildren(...[...all].sort().map(z=>new Option(z.replace(/_/g,' '),z)));
+  $('pfZone').value=prefs.zone;pfSync();$('pfPending').hidden=prefs.live;
+  $('pfCurrent').textContent=email;$('pfIdentity').hidden=!prefs.changeAvailable;$('pfUnavailable').hidden=prefs.changeAvailable;
+  pfBody.hidden=false;pfPhoto();
+}
+async function pfTask(work){
+  if(pfBusy)return;
+  pfBusy=true;const epoch=pfEpoch;
+  pfBody.inert=true;$('pfClose').disabled=true;pfMessage('En cours…');
+  const check=()=>{if(epoch!==pfEpoch)throw Error('Session terminée.')};
+  const send=async data=>{check();const result=await rpc('settings',data);check();return result};
+  try{const notice=await work(send,check);check();pfMessage(notice||'');pfMount()}
+  catch(e){if(epoch===pfEpoch)pfMessage(e.message||'Opération non confirmée.',true)}
+  finally{if(epoch===pfEpoch){pfBody.inert=false;pfBusy=false;$('pfClose').disabled=false;if(pfStep)$('pfCode').focus()}}
+}
+async function pfLoad(send){
+  prefs=await send({op:'get'});pfPixels='';pfRender();
+  if(prefs.hasPhoto){pfPixels=(await send({op:'photo'})).pixels;pfPhoto()}
+}
+function pfResumePhoto(){
+  if(!prefs?.hasPhoto||pfPixels||role!=='participant')return;
+  const expected=prefs,g=generation;
+  rpc('settings',{op:'photo'}).then(({pixels})=>{
+    if(prefs===expected&&g===generation&&!pfPanel.open){pfPixels=pixels;pfMount()}
+  }).catch(()=>{}); // La miniature ne doit jamais bloquer la connexion.
+}
+function pfOpen(){
+  if(pfPanel.open||!prefs||role!=='participant')return;
+  pfPanel.showModal();pfPanel.scrollTop=0;pfTask(pfLoad);
+}
+function pfMount(){
+  const row=document.querySelector('#suivi .appointment'),visit=$('nextVisit');
+  if(!prefs||role!=='participant'||!visit)return;
+  if(!$('pfOpen')){
+    const b=document.createElement('button');b.id='pfOpen';b.type='button';b.setAttribute('aria-haspopup','dialog');
+    b.textContent='Mes paramètres';b.onclick=pfOpen;if(row)row.after(b);else visit.before(b);
+  }
+  $('pfMini')?.remove();
+  if(pfPixels){
+    const pic=document.createElement('canvas');pic.id='pfMini';pic.width=pic.height=128;pic.className='pfmini';
+    pic.setAttribute('aria-hidden','true');pfDraw(pic,pfPixels);$('pfOpen').prepend(pic);
+  }
+  $('pfBanner')?.remove();
+  if(prefs.seen)return;
+  const banner=document.createElement('aside');banner.id='pfBanner';banner.className='pfbanner';
+  const t=document.createElement('p');
+  t.textContent='Par défaut, tes rappels de défis sont activés vers '+prefs.hour+' h ('+prefs.zone+'). Un seul e-mail par jour au maximum, si ta journée reste à renseigner ou si ton bilan est à faire. Aucun envoi avant ta prise de connaissance.'+(prefs.live?'':' Le service d’envoi est en préparation.');
+  banner.append(t);
+  for(const [name,op] of [['Compris','seen'],['Régler l’heure','open'],['Désactiver','save']]){
+    const b=document.createElement('button');b.type='button';b.textContent=name;if(op!=='seen')b.className='plain';
+    b.onclick=async()=>{
+      if(op==='open')return pfOpen();
+      if(pfPanel.open)return;
+      pfPanel.showModal();pfPanel.scrollTop=0;
+      await pfTask(async send=>{prefs=await send({op,rev:prefs.rev,on:false,hour:prefs.hour,zone:prefs.zone});
+        pfRender();return op==='seen'?'Préférence confirmée.':'Rappels désactivés.'});
+    };banner.append(b);
+  }
+  visit.before(banner);
+}
+$('suivi').addEventListener('tracker-rendered',pfMount);
+$('pfClose').onclick=pfClose;
+pfPanel.oncancel=e=>{e.preventDefault();if(!pfBusy)pfClose()};
+$('pfOn').onchange=pfSync;
+$('pfReminder').onsubmit=e=>{
+  e.preventDefault();
+  pfTask(async send=>{
+    prefs=await send({op:'save',rev:prefs.rev,on:$('pfOn').checked,hour:Number($('pfHour').value),zone:$('pfZone').value});
+    return prefs.on?'Rappels enregistrés vers '+prefs.hour+' h ('+prefs.zone+').':'Rappels désactivés.';
+  });
+};
+// Dimensions vérifiées avant décodage. Pas de SVG, de GIF ni de PNG animé.
+async function pfImage(file){
+  const invalid=()=>{throw Error('Choisis une photo JPEG ou PNG valide de 3 Mo maximum et de 4 096 pixels maximum par côté.')};
+  if(!file||!file.size||file.size>3000000)invalid();
+  const v=new DataView(await file.arrayBuffer());if(v.byteLength<33)invalid();
+  let w=0,h=0;
+  if(file.type==='image/png'&&v.getUint32(0)===0x89504e47&&v.getUint32(4)===0x0d0a1a0a&&v.getUint32(8)===13&&v.getUint32(12)===0x49484452){
+    w=v.getUint32(16);h=v.getUint32(20);
+    for(let i=8;i+12<=v.byteLength;i+=12+v.getUint32(i))if(v.getUint32(i+4)===0x6163544c)invalid();
+  }else if(file.type==='image/jpeg'&&v.getUint16(0)===0xffd8){
+    for(let i=2;i+9<v.byteLength;){
+      if(v.getUint8(i++)!==255)invalid();
+      while(i<v.byteLength&&v.getUint8(i)===255)i++;
+      if(i+8>v.byteLength)invalid();
+      const tag=v.getUint8(i++),len=v.getUint16(i);if(len<2||i+len>v.byteLength||tag===218)invalid();
+      if([192,193,194].includes(tag)){h=v.getUint16(i+3);w=v.getUint16(i+5);break}
+      i+=len;
+    }
+  }
+  if(!w||!h||Math.max(w,h)>4096)invalid();
+  const bmp=await createImageBitmap(file).catch(invalid);
+  try{
+    const a=document.createElement('canvas');a.width=a.height=128;const ctx=a.getContext('2d');
+    const size=Math.min(bmp.width,bmp.height);
+    ctx.fillStyle='white';ctx.fillRect(0,0,128,128);ctx.imageSmoothingQuality='high';
+    ctx.drawImage(bmp,(bmp.width-size)/2,(bmp.height-size)/2,size,size,0,0,128,128);
+    const rgb=ctx.getImageData(0,0,128,128).data;let out='';
+    for(let i=0;i<rgb.length;i+=4)out+=String.fromCharCode(rgb[i],rgb[i+1],rgb[i+2]);
+    return btoa(out);
+  }finally{bmp.close()}
+}
+$('pfFile').onchange=()=>{
+  const file=$('pfFile').files[0];$('pfFile').value='';if(!file)return;
+  pfTask(async(_,check)=>{pfDraft='';pfPhoto();const pixels=await pfImage(file);check();pfDraft=pixels;pfPhoto();return 'Aperçu uniquement. Enregistre ta photo pour la conserver.'});
+};
+$('pfUndo').onclick=()=>{pfDraft='';pfPhoto();pfMessage('')};
+$('pfUpload').onclick=()=>pfTask(async send=>{
+  if(!pfDraft)return;
+  let upload;
+  for(let index=0;index<6;index++){
+    pfMessage('Enregistrement de la photo… '+(index+1)+'/6');
+    const res=await send({op:'chunk',index,upload,rev:prefs.rev,chunk:pfDraft.slice(index*12000,index*12000+12000)});
+    if(index<5)upload=res.upload;else prefs=res;
+  }
+  pfPixels=pfDraft;pfDraft='';pfPhoto();return 'Photo enregistrée.';
+});
+$('pfDrop').onclick=()=>{
+  if(confirm('Supprimer ta photo privée ?'))pfTask(async send=>{
+    prefs=await send({op:'drop',rev:prefs.rev});pfPixels='';pfPhoto();return 'Photo supprimée.';
+  });
+};
+$('pfCancel').onclick=()=>pfTask(async send=>{
+  try{await send({op:'cancel',address:$('pfAddress').value,id:pfStep.id})}finally{pfClearProof()}
+  return 'Changement annulé.';
+});
+$('pfIdentity').onsubmit=e=>{
+  e.preventDefault();
+  pfTask(async send=>{
+    const address=$('pfAddress').value.trim(),code=$('pfCode').value;
+    $('pfCode').value='';
+    const res=await send({op:pfStep?.step||'begin',id:pfStep?.id,address,code,confirm:pfStep?.step==='confirm'});
+    if(res.changed){
+      const id=device?.id;reset();
+      if(id){channel?.postMessage({type:'forget',id});await storeDevice('forget',id).catch(()=>{})}
+      if(!token)message('Adresse modifiée. Reconnecte-toi avec ta nouvelle adresse.');
+      return;
+    }
+    pfStep=res;const final=res.step==='confirm';
+    $('pfAddress').readOnly=true;$('pfCode').required=true;$('pfProof').hidden=$('pfCancel').hidden=false;
+    $('pfPrompt').textContent='Code envoyé à '+(final?address:email)+' (10 minutes)';
+    $('pfNext').textContent=final?'Confirmer le changement':'Envoyer le code à la nouvelle adresse';
+    return final?'Vérifie ta nouvelle adresse. La confirmation déconnectera tes appareils.':'Consulte ta messagerie actuelle.';
+  });
+};
+
 window.saveTracking=async(action,data)=>{
   if(action==='journey'&&window.canEditLife?.()!==true)throw Error('Ma vie est en lecture seule. Termine ton profil et le point d’étape de ton premier défi.');
   const state=await rpc(action,{...data,rev});if(action==='read'||Number(state?.rev)===Number(rev)+1&&Number(state.confirmedAt))rev=state.rev;return state;
@@ -2868,6 +3129,10 @@ function list(){
       id.append(profile);
     }else id.append(elem('strong','',name));
     id.append(elem('span','address',r.email),elem('small','','Candidature du '+new Date(r.time).toLocaleDateString('fr-FR')));
+    for(const [i,h] of (r.reminderHistory||[]).entries()){
+      const when=new Date(h.at).toLocaleString("fr-FR",{timeZone:"Africa/Porto-Novo",dateStyle:"short",timeStyle:"short"});
+      id.append(elem("small","","Rappel "+(i+1)+" sur 2 | "+(h.state==="submitted"?"Envoyé le ":"Envoi à vérifier du ")+when+" (Bénin)"));
+    }
     answerButton(r,id);
     box.append(id,elem('span','state '+r.status,status[r.status]),cmd);
     function button(title,act,cls=''){const b=elem('button',cls,title);b.onclick=()=>ask(r,act);cmd.append(b)}
