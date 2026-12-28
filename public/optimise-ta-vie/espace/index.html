@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-AgAVLwzPQVFr+oFgXty/ilt/ejA3drD9czcjaFayGRU=' 'sha256-2GwQ/b1hcRMjmxDRH0/ePbg0icDfBuJQYM8k0QkhXBY='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-AgAVLwzPQVFr+oFgXty/ilt/ejA3drD9czcjaFayGRU=' 'sha256-t4Xw6ye+HrwJIrdj3KkbPx+Ob33pKc6ftfMWrwW7ofo='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -55,6 +55,7 @@
 #office .card{display:flex;gap:16px;align-items:center;background:white;flex-wrap:wrap;margin:12px 0;padding:20px;border:1px solid #dce5df;border-radius:16px}
 #office .id{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}
 #office .id.with-avatar,#coachName.with-avatar{position:relative;min-height:38px;padding-left:48px}
+.admin-avatar canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .admin-avatar{position:absolute;top:0;left:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:.92rem;font-weight:700;color:#004d46;background:#dbece4;line-height:1;overflow:hidden}
 #office .id .profile-name{display:block;max-width:100%;min-height:44px;margin:-8px 0;padding:8px 0;border:0;background:transparent;color:#004d46;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #office .id .profile-name:hover{color:#003c36;text-decoration-thickness:2px}
@@ -826,17 +827,19 @@ response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en
     <form id="pfReminder">
       <h3>Rappels par e-mail</h3>
       <label class="pfswitch"><input type="checkbox" id="pfOn"> Recevoir les rappels de mes défis</label>
-      <p>Un seul e-mail par jour au maximum pour tous tes défis, dans l’heure choisie selon les disponibilités du service. Il te rappelle de renseigner une journée restée vide ou de faire ton bilan. Si tu as choisi « Non prévu », ta journée est déjà renseignée.</p>
+      <p>Un seul e-mail par jour au maximum pour tous tes défis, dans l’heure choisie selon les disponibilités du service. Il te rappelle de renseigner une journée restée vide ou de faire ton bilan. Si aucune séance n’était prévue ce jour-là, sélectionne simplement « Non prévu ».</p>
       <div class="pfrow"><label>Heure locale<select id="pfHour"></select></label><label>Fuseau horaire<select id="pfZone"></select></label></div>
       <p id="pfPending">Les envois n’ont pas encore commencé. Tu peux déjà choisir tes préférences.</p>
       <button>Enregistrer</button>
     </form>
     <section>
-      <h3>Photo privée</h3>
-      <p>Toi seul peux voir ta photo dans ton espace personnel. L’administrateur et les autres participants ne la voient pas. Choisis une photo JPEG ou PNG de 3 Mo maximum, jusqu’à 4 096 pixels par côté. Seule une miniature carrée est envoyée.</p>
+      <h3>Photo de profil</h3>
+      <p>Quand tu enregistres une photo, elle apparaît dans ton espace et dans le suivi de Ratheil, l’administrateur. Les autres participants ne la voient pas. Tu peux la retirer à tout moment. Choisis une photo JPEG ou PNG de 3 Mo maximum, jusqu’à 4 096 pixels par côté. Seule une miniature carrée est envoyée.</p>
+      <p id="pfVisibility" hidden></p>
       <canvas width="128" height="128" id="pfAvatar" aria-label="Aperçu de ta photo" hidden></canvas>
       <label><span id="pfPick">Choisir une photo</span><input type="file" id="pfFile" accept="image/jpeg,image/png"></label>
       <div class="pfactions"><button id="pfUpload" hidden>Enregistrer ma photo</button><button id="pfUndo" class="plain" hidden>Annuler</button><button id="pfDrop" class="plain" hidden>Supprimer ma photo</button></div>
+      <button type="button" id="pfShare" class="plain" hidden></button>
     </section>
     <section>
       <h3>Adresse de connexion actuelle</h3>
@@ -2037,7 +2040,7 @@ function auth(page){
   message();
 }
 function reset(){
-  prefReset();
+  portraitClear();prefReset();
   clearTimeout(syncTimer);syncJob=null;$('syncState').textContent='';
   if($('booking').open)$('booking').close();
   clearBooking();
@@ -2353,7 +2356,7 @@ function pfClose(){
   $('pfAvatar').getContext('2d').clearRect(0,0,128,128);
   $('pfClose').disabled=false;if(pfPanel.open)pfPanel.close();
 }
-function prefReset(){prefs=null;pfPixels='';$('pfOpen')?.remove();$('pfBanner')?.remove();pfClose()}
+function prefReset(){photoStamp='';prefs=null;pfPixels='';$('pfOpen')?.remove();$('pfBanner')?.remove();pfClose()}
 function pfDraw(canvas,pixels){
   canvas.hidden=!pixels;
   const ctx=canvas.getContext('2d');ctx.clearRect(0,0,128,128);
@@ -2364,7 +2367,13 @@ function pfDraw(canvas,pixels){
   for(let i=0,j=0;i<bytes.length;){for(let k=0;k<3;k++)im.data[j++]=bytes.charCodeAt(i++);im.data[j++]=255}
   ctx.putImageData(im,0,0);
 }
+let photoStamp='';
 function pfPhoto(){
+  const share=$('pfShare'),visibility=$('pfVisibility');
+  visibility.hidden=!prefs.hasPhoto||typeof prefs.photoShared!=='boolean';
+  visibility.textContent=prefs.photoShared?'Ta photo est visible dans ton espace et par Ratheil.':'Ta photo actuelle est visible uniquement par toi.';
+  share.hidden=visibility.hidden||!!pfDraft||(!prefs.photoShared&&(!photoStamp||!pfPixels));
+  share.textContent=prefs.photoShared?'Masquer ma photo à Ratheil':'Afficher cette photo dans mon suivi';
   pfDraw($('pfAvatar'),pfDraft||pfPixels);
   $('pfDrop').hidden=!prefs.hasPhoto||!!pfDraft;
   $('pfUpload').hidden=$('pfUndo').hidden=!pfDraft;
@@ -2392,8 +2401,8 @@ async function pfTask(work){
   finally{if(epoch===pfEpoch){pfBody.inert=false;pfBusy=false;$('pfClose').disabled=false;if(pfStep)$('pfCode').focus()}}
 }
 async function pfLoad(send){
-  prefs=await send({op:'get'});pfPixels='';pfRender();
-  if(prefs.hasPhoto){pfPixels=(await send({op:'photo'})).pixels;pfPhoto()}
+  prefs=await send({op:'get'});pfPixels='';photoStamp='';pfRender();
+  if(prefs.hasPhoto){const photo=await send({op:'photo'});pfPixels=photo.pixels;photoStamp=photo.stamp||'';pfPhoto()}
 }
 function pfResumePhoto(){
   if(!prefs?.hasPhoto||pfPixels||role!=='participant')return;
@@ -2494,7 +2503,7 @@ async function pfImage(file){
 }
 $('pfFile').onchange=()=>{
   const file=$('pfFile').files[0];$('pfFile').value='';if(!file)return;
-  pfTask(async(_,check)=>{pfDraft='';pfPhoto();const pixels=await pfImage(file);check();pfDraft=pixels;pfPhoto();return 'Aperçu uniquement. Enregistre ta photo pour la conserver.'});
+  pfTask(async(_,check)=>{pfDraft='';pfPhoto();const pixels=await pfImage(file);check();pfDraft=pixels;pfPhoto();return 'Aperçu uniquement. Enregistre ta photo pour l’afficher dans ton espace et dans ton suivi avec Ratheil.'});
 };
 $('pfUndo').onclick=()=>{pfDraft='';pfPhoto();pfMessage('')};
 $('pfUpload').onclick=()=>pfTask(async send=>{
@@ -2505,10 +2514,23 @@ $('pfUpload').onclick=()=>pfTask(async send=>{
     const res=await send({op:'chunk',index,upload,rev:prefs.rev,chunk:pfDraft.slice(index*12000,index*12000+12000)});
     if(index<5)upload=res.upload;else prefs=res;
   }
-  pfPixels=pfDraft;pfDraft='';pfPhoto();return 'Photo enregistrée.';
+  photoStamp=prefs.stamp||'';pfPixels=pfDraft;pfDraft='';pfPhoto();pfMount();
+  if(!photoStamp||prefs.photoShared!==false)return 'Photo enregistrée dans ton espace uniquement.';
+  try{
+    prefs=await send({op:'sharePhoto',allow:true,rev:prefs.rev,stamp:photoStamp});pfPhoto();
+    return prefs.photoShared?'Photo enregistrée dans ton espace et dans ton suivi.':'Photo enregistrée dans ton espace uniquement.';
+  }catch(_){throw Error('Photo enregistrée dans ton espace. Affichage dans le suivi non confirmé. Rouvre tes paramètres pour vérifier.')}
+});
+$('pfShare').onclick=()=>pfTask(async send=>{
+  const allow=prefs.photoShared===false;
+  if(!prefs.hasPhoto||pfDraft||typeof prefs.photoShared!=='boolean'||(allow&&!photoStamp))return;
+  const result=await send({op:'sharePhoto',allow,rev:prefs.rev,stamp:photoStamp});
+  if(result.photoShared!==allow)throw Error('Modification non confirmée. Rouvre tes paramètres.');
+  prefs=result;pfPhoto();
+  return allow?'Photo partagée avec Ratheil.':'Partage arrêté. Ta photo reste dans ton espace.';
 });
 $('pfDrop').onclick=()=>{
-  if(confirm('Supprimer ta photo privée ?'))pfTask(async send=>{
+  if(confirm('Supprimer ta photo de ton espace et du suivi ?'))pfTask(async send=>{
     prefs=await send({op:'drop',rev:prefs.rev});pfPixels='';pfPhoto();return 'Photo supprimée.';
   });
 };
@@ -2951,12 +2973,51 @@ window.addEventListener('pagehide',()=>{
   document.querySelectorAll('.application-link').forEach(el=>el.remove());
 });
 window.addEventListener('pageshow',e=>{if(e.persisted&&adminSession())list()});
+// Une miniature reste en mémoire uniquement pendant la consultation autorisée.
+const portraitsWaiting=new Map();
+let portraitBusy=false;
+function portraitClear(){
+  portraitsWaiting.clear();
+  document.querySelectorAll('.admin-avatar canvas').forEach(el=>el.remove());
+}
+async function portraitNext(){
+  if(portraitBusy||document.hidden||!adminSession())return;
+  const entry=portraitsWaiting.entries().next().value;
+  if(!entry)return;
+  const [badge,r]=entry;portraitsWaiting.delete(badge);
+  portraitBusy=true;
+  try{
+    const valid=()=>adminSession()&&!document.hidden&&badge.isConnected&&adminData.rows.some(x=>x.status==='active'&&x.key===r.key&&x.portrait===r.portrait);
+    if(!valid())return;
+    const response=await rpc('portrait',{key:r.key,version:r.portrait});
+    if(!valid()||!response?.pixels)return;
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+    pfDraw(canvas,response.pixels);badge.append(canvas);
+    setTimeout(()=>canvas.remove(),90000);
+  }catch(_){/* Garder les initiales. */}
+  finally{portraitBusy=false;if(portraitsWaiting.size)queueMicrotask(portraitNext)}
+}
+function portraitQueue(badge,r){
+  if(!r.portrait||document.hidden)return;
+  portraitsWaiting.set(badge,r);queueMicrotask(portraitNext);
+}
+function portraitRefresh(){
+  portraitClear();
+  if(!adminSession()||document.hidden)return;
+  for(const badge of document.querySelectorAll('.admin-avatar')){
+    const r=adminData.rows.find(x=>x.status==='active'&&x.key===badge.dataset.person);
+    if(r)portraitQueue(badge,r);
+  }
+}
+document.addEventListener('visibilitychange',portraitRefresh);
+window.addEventListener('pagehide',portraitClear);
 function adminAvatar(container,r){
   if(!adminSession()||r.status!=='active'||!r.key)return;
   const parts=(r.name||'').normalize('NFC').trim().split(/\s+/u).filter(Boolean);
   const initials=[parts[0],parts.length>1?parts.at(-1):''].map(n=>Array.from(n||'')[0]||'').join('').toLocaleUpperCase('fr');
   const badge=elem('span','admin-avatar',initials||'?');
-  badge.setAttribute('aria-hidden','true');container.classList.add('with-avatar');container.prepend(badge);
+  badge.setAttribute('aria-hidden','true');container.classList.add('with-avatar');container.prepend(badge);badge.dataset.person=r.key;
+  portraitQueue(badge,r);
 }
 function canOpenCoach(r){
   return role==='admin'&&adminData?.progressAvailable===true&&r.status==='active'&&!!r.key;
@@ -3287,6 +3348,7 @@ async function pollList(){
       $('docStatus').textContent=next.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';
       list();
     }
+    portraitRefresh();
   }catch(_){if(current())syncState(true)}
   finally{if(syncJob===job){syncJob=null;planSync()}}
 }
