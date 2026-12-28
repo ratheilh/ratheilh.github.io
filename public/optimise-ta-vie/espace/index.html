@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-AgAVLwzPQVFr+oFgXty/ilt/ejA3drD9czcjaFayGRU=' 'sha256-t+lAUONDT3DMgLtIjGWptOvHR6pefd6Dd7KnzpqcxbI='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-AgAVLwzPQVFr+oFgXty/ilt/ejA3drD9czcjaFayGRU=' 'sha256-2GwQ/b1hcRMjmxDRH0/ePbg0icDfBuJQYM8k0QkhXBY='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -54,6 +54,8 @@
 #office input{max-width:440px}
 #office .card{display:flex;gap:16px;align-items:center;background:white;flex-wrap:wrap;margin:12px 0;padding:20px;border:1px solid #dce5df;border-radius:16px}
 #office .id{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}
+#office .id.with-avatar,#coachName.with-avatar{position:relative;min-height:38px;padding-left:48px}
+.admin-avatar{position:absolute;top:0;left:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:.92rem;font-weight:700;color:#004d46;background:#dbece4;line-height:1;overflow:hidden}
 #office .id .profile-name{display:block;max-width:100%;min-height:44px;margin:-8px 0;padding:8px 0;border:0;background:transparent;color:#004d46;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #office .id .profile-name:hover{color:#003c36;text-decoration-thickness:2px}
 #office .address{display:block}
@@ -125,7 +127,9 @@ dialog .line{margin-top:26px}
 #prefPanel .pfrow label{min-width:0}
 #prefPanel .pfactions,.pfbanner{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #pfAvatar,#suivi .pfmini{border-radius:50%;display:block;margin:10px auto}
-#suivi .pfmini{margin:0;width:38px;height:38px}
+#suivi .pfmini{margin:0;width:40px;height:40px;flex:none;background:#dbece4;color:#004d46;display:grid;place-items:center;font-size:1.1rem;font-weight:700}
+#prefPanel #pfCurrent{overflow-wrap:anywhere;font-weight:700;color:#004d46}
+#prefPanel #pfIdentity h3{margin:1.1rem 0 .5rem}
 .pfbanner,#pfNotice:not(:empty){background:#edf5f1;padding:12px 16px;border-radius:12px;margin:8px 0}
 #pfNotice:not(:empty){position:sticky;top:68px;z-index:1;box-shadow:0 0 0 3px #fff}
 #pfNotice[data-error="true"]{color:#8b320f;background:#fff2e7}
@@ -135,15 +139,40 @@ dialog .line{margin-top:26px}
 #prefPanel :is(button,input,select):focus-visible,#suivi #pfOpen:focus-visible,.pfbanner button:focus-visible{outline:3px solid #b64420;outline-offset:2px}
 #prefPanel button:disabled{opacity:.6}
 @media(max-width:480px){#prefPanel .pfrow{grid-template-columns:1fr}#prefPanel{padding-inline:13px}}
-#suivi #pfOpen{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#suivi #pfOpen{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;min-width:0;text-align:left;padding:6px 10px 6px 6px;border-radius:16px}
+#suivi #pfOpen:hover{background:#eaf4ef;border-color:#004d46}
+#suivi #pfOpen .pftext{min-width:0;display:grid;gap:1px}
+#suivi #pfOpen .pfname{max-width:14ch;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700}
+#suivi #pfOpen .pfsub{font-size:.83rem;font-weight:400;color:#375d54}
+#suivi .head:has(#pfOpen)>.row{margin-left:auto;justify-content:flex-end}
+@media(min-width:781px) and (max-width:950px){
+ #suivi .head:has(#pfOpen),#suivi .head:has(#pfOpen)>.row{gap:7px}
+ #suivi #pfOpen .pfname{max-width:11ch}
+}
 #prefPanel #pfFile{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;margin:0;overflow:hidden;border:0}
 #pfPick{border:1px solid #91b4a8;display:inline-block;padding:10px 14px;color:#004d46;border-radius:9px;cursor:pointer}
 #prefPanel label:focus-within #pfPick{outline:3px solid #b64420;outline-offset:2px}
 @media(max-width:780px){
- #suivi .row.head:has(#pfOpen){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
- #suivi .row.head:has(#pfOpen) .appointment{grid-row:3;grid-column:1/-1}
- #suivi .row.head #pfOpen{grid-row:2;grid-column:1/-1;width:100%}
+ #suivi .row.head:has(#pfOpen){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 8px}
+ #suivi .row.head:has(#pfOpen) .appointment{grid-row:2;grid-column:1;min-width:0;align-self:stretch;padding:8px}
+ #suivi .row.head:has(#pfOpen) [data-go="logout"]{grid-row:2;grid-column:2;align-self:stretch}
+ #suivi .row.head #pfOpen{grid-row:1;grid-column:2;justify-self:end;gap:6px;padding:5px 7px 5px 5px}
+ #suivi .row.head #pfOpen .pfmini{width:36px;height:36px}
  #suivi .row.head .brand{white-space:normal}
+ #suivi .row.head:has(#pfOpen) .appointment span{text-wrap:balance}
+}
+@media(max-width:455px){
+ #suivi .row.head:has(#pfOpen) .appointment{padding-inline:4px}
+ #suivi .row.head:has(#pfOpen) .appointment svg{display:none}
+}
+@media(max-width:345px){
+ #suivi .row.head:has(#pfOpen) .brand{font-size:1rem;white-space:nowrap}
+ #suivi .row.head #pfOpen .pfmini{width:30px;height:30px}
+ #suivi .row.head #pfOpen{gap:4px;padding-inline:3px}
+ #suivi .row.head #pfOpen .pfsub{font-size:.74rem}
+}
+@media(min-width:346px) and (max-width:380px){
+ #suivi .row.head #pfOpen .pfsub{font-size:.78rem}
 }
 #prefPanel :is(label,button,input,select){scroll-margin-block-start:135px}
 </style>
@@ -804,17 +833,18 @@ response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en
     </form>
     <section>
       <h3>Photo privée</h3>
-      <p>Visible seulement dans ton espace. Choisis une photo JPEG ou PNG de 3 Mo maximum, jusqu’à 4 096 pixels par côté. Seule une miniature carrée est envoyée.</p>
+      <p>Toi seul peux voir ta photo dans ton espace personnel. L’administrateur et les autres participants ne la voient pas. Choisis une photo JPEG ou PNG de 3 Mo maximum, jusqu’à 4 096 pixels par côté. Seule une miniature carrée est envoyée.</p>
       <canvas width="128" height="128" id="pfAvatar" aria-label="Aperçu de ta photo" hidden></canvas>
       <label><span id="pfPick">Choisir une photo</span><input type="file" id="pfFile" accept="image/jpeg,image/png"></label>
       <div class="pfactions"><button id="pfUpload" hidden>Enregistrer ma photo</button><button id="pfUndo" class="plain" hidden>Annuler</button><button id="pfDrop" class="plain" hidden>Supprimer ma photo</button></div>
     </section>
     <section>
-      <h3>Adresse de connexion</h3>
+      <h3>Adresse de connexion actuelle</h3>
       <p id="pfCurrent"></p>
       <p id="pfUnavailable">Le changement en ligne est indisponible pour le moment.</p>
       <form id="pfIdentity" hidden>
-        <p>Confirme d’abord ton identité avec le code reçu à ton adresse actuelle, puis valide ta nouvelle adresse avec un second code. Ton historique reste associé à ton compte. Tu devras ensuite te reconnecter.</p>
+        <h3>Changer mon adresse e-mail</h3>
+        <p>Pour modifier ton adresse de connexion, tu recevras deux codes : le premier sur ton adresse actuelle, le second sur ta nouvelle adresse. Une fois les deux adresses vérifiées, reconnecte-toi avec ta nouvelle adresse e-mail. Toutes tes réponses et ta progression seront conservées.</p>
         <label>Nouvelle adresse e-mail<input id="pfAddress" required type="email" autocomplete="off" maxlength="254"></label>
         <label id="pfProof" hidden><span id="pfPrompt"></span><input id="pfCode" autocomplete="one-time-code" autocapitalize="characters" maxlength="10" pattern="[a-fA-F0-9]{10}"></label>
         <div class="pfactions"><button id="pfNext">Vérifier mon identité</button><button type="button" class="plain" id="pfCancel" hidden>Annuler</button></div>
@@ -2377,17 +2407,31 @@ function pfOpen(){
   pfPanel.showModal();pfPanel.scrollTop=0;pfTask(pfLoad);
 }
 function pfMount(){
-  const row=document.querySelector('#suivi .appointment'),visit=$('nextVisit');
+  const visit=$('nextVisit');
   if(!prefs||role!=='participant'||!visit)return;
   if(!$('pfOpen')){
-    const b=document.createElement('button');b.id='pfOpen';b.type='button';b.setAttribute('aria-haspopup','dialog');
-    b.textContent='Mes paramètres';b.onclick=pfOpen;if(row)row.after(b);else visit.before(b);
+    const identity=document.querySelector('#suivi .head .email');
+    if(!identity)return;
+    const name=identity.textContent.trim();
+    const b=document.createElement('button');b.id='pfOpen';b.type='button';
+    b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','prefPanel');
+    b.onclick=pfOpen;
+    const label=document.createElement('span');label.className='pftext';
+    const who=document.createElement('span');who.className='pfname';who.textContent=name;
+    const sub=document.createElement('span');sub.className='pfsub';sub.textContent='Mes paramètres';
+    label.append(who,sub);b.append(label);b.title=identity.title;
+    identity.parentElement.append(b);identity.remove();
   }
+  const b=$('pfOpen');
   $('pfMini')?.remove();
-  if(pfPixels){
-    const pic=document.createElement('canvas');pic.id='pfMini';pic.width=pic.height=128;pic.className='pfmini';
-    pic.setAttribute('aria-hidden','true');pfDraw(pic,pfPixels);$('pfOpen').prepend(pic);
+  let pic=document.createElement('span');
+  const initial=Array.from(b.querySelector('.pfname').textContent.normalize('NFC'))[0];
+  pic.textContent=initial?initial.toLocaleUpperCase('fr'):'?';
+  if(prefs.hasPhoto&&pfPixels){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+    try{pfDraw(canvas,pfPixels);pic=canvas}catch(_){/* Conserver l’initiale si la miniature est illisible. */}
   }
+  pic.id='pfMini';pic.className='pfmini';pic.setAttribute('aria-hidden','true');b.prepend(pic);
   $('pfBanner')?.remove();
   if(prefs.seen)return;
   const banner=document.createElement('aside');banner.id='pfBanner';banner.className='pfbanner';
@@ -2907,6 +2951,13 @@ window.addEventListener('pagehide',()=>{
   document.querySelectorAll('.application-link').forEach(el=>el.remove());
 });
 window.addEventListener('pageshow',e=>{if(e.persisted&&adminSession())list()});
+function adminAvatar(container,r){
+  if(!adminSession()||r.status!=='active'||!r.key)return;
+  const parts=(r.name||'').normalize('NFC').trim().split(/\s+/u).filter(Boolean);
+  const initials=[parts[0],parts.length>1?parts.at(-1):''].map(n=>Array.from(n||'')[0]||'').join('').toLocaleUpperCase('fr');
+  const badge=elem('span','admin-avatar',initials||'?');
+  badge.setAttribute('aria-hidden','true');container.classList.add('with-avatar');container.prepend(badge);
+}
 function canOpenCoach(r){
   return role==='admin'&&adminData?.progressAvailable===true&&r.status==='active'&&!!r.key;
 }
@@ -2914,6 +2965,7 @@ async function openCoach(r){
   if(!canOpenCoach(r)||!adminData.rows.includes(r))return;
   clearCoach();const request=coachRequest,dialog=$('coaching');
   $('coachName').textContent=r.name?r.name+' ('+r.email+')':r.email;
+  adminAvatar($('coachName'),r);
   $('coachStatus').textContent='Chargement du suivi…';
   if(!dialog.open)dialog.showModal();
   try{
@@ -3084,6 +3136,7 @@ function progressList(rows,target,term){
     const info=progress.get(r.key);
     const box=elem('article','card',''),id=elem('div','id',''),details=elem('div','tracking','');
     id.append(elem('strong','',r.name||'Nom non renseigné'),elem('span','address',r.email));
+    adminAvatar(id,r);
     if(info.error)details.append(elem('span','pending','Suivi indisponible. Actualise la liste pour réessayer.'));
     else if(info.inactive)details.append(elem('span','','Suivi inactif.'));
     else if(info.empty)details.append(elem('span','','Aucun défi commencé.'));
@@ -3133,6 +3186,7 @@ function list(){
       const when=new Date(h.at).toLocaleString("fr-FR",{timeZone:"Africa/Porto-Novo",dateStyle:"short",timeStyle:"short"});
       id.append(elem("small","","Rappel "+(i+1)+" sur 2 | "+(h.state==="submitted"?"Envoyé le ":"Envoi à vérifier du ")+when+" (Bénin)"));
     }
+    adminAvatar(id,r);
     answerButton(r,id);
     box.append(id,elem('span','state '+r.status,status[r.status]),cmd);
     function button(title,act,cls=''){const b=elem('button',cls,title);b.onclick=()=>ask(r,act);cmd.append(b)}
