@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-Hm4nW34ERIzVNGGn8IYjNYq72UUPNwKUkwuEv+1vRrY=' 'sha256-Lq7etsaXOJYSv9kKpRIHevU8esSIsDtqMfIMA0COvW8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-Hm4nW34ERIzVNGGn8IYjNYq72UUPNwKUkwuEv+1vRrY=' 'sha256-Tqqo9CyKa1ChBwyNpoF73SXCJGzW8owyPVdtdsbfjcE='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -242,7 +242,7 @@ dialog .line{margin-top:26px}
 <p>Je peux retirer mon accord dans « Mon suivi personnalisé ». Le suivi et l’accès du responsable à ces informations dans mon espace s’arrêtent. Je peux lui demander leur suppression.</p>
 </div>
 <label class="sharing-choice"><input id="acceptSharing" type="checkbox" autocomplete="off" aria-describedby="sharingInfo" required>J’accepte ce partage pour participer au programme.</label>
-<p class="help">Les rappels de défi sont prévus vers 19 h, heure du Bénin. Ils commencent après confirmation de ton choix, si le service est actif. Tu peux changer l’heure ou les désactiver dans « Mes paramètres ».</p>
+<p class="help">Les rappels de défi sont activés par défaut vers 19 h, heure du Bénin. Tu peux changer l’heure ou les désactiver dans « Mes paramètres ».</p>
 <button type="submit">Créer mon compte</button>
 <button type="button" class="link exit">Me déconnecter</button>
 </form>
@@ -2803,19 +2803,28 @@ function pfMount(){
   }
   pic.id='pfMini';pic.className='pfmini';pic.setAttribute('aria-hidden','true');b.prepend(pic);
   $('pfBanner')?.remove();
-  if(prefs.seen)return;
+  if(prefs.seen||!prefs.on)return;
   const banner=document.createElement('aside');banner.id='pfBanner';banner.className='pfbanner';
   const t=document.createElement('p');
-  t.textContent='Tes rappels de défi sont prévus vers '+prefs.hour+' h ('+prefs.zone+'). Tu ne recevras aucun rappel de défi tant que tu n’auras pas confirmé ton choix. Si plusieurs défis sont concernés, les rappels de journée ou de bilan sont regroupés dans un seul e-mail par jour.'+(prefs.live?'':' Le service d’envoi est en préparation.');
+  t.textContent='Tes rappels de défi sont activés vers '+prefs.hour+' h ('+prefs.zone+'). Tu recevras au plus un e-mail par jour pour les journées à renseigner ou les bilans à faire. Tu peux modifier ce réglage dans « Mes paramètres ».'+(prefs.live?'':' Le service d’envoi est en préparation.');
   banner.append(t);
-  for(const [name,op] of [['Garder les rappels à cette heure','seen'],['Régler l’heure','open'],['Désactiver','save']]){
-    const b=document.createElement('button');b.type='button';b.textContent=name;if(op!=='seen')b.className='plain';
+  for(const [name,op] of [['Changer l’heure','open'],['Désactiver les rappels','save'],['Masquer ce message','seen']]){
+    const b=document.createElement('button');b.type='button';b.textContent=name;if(op!=='open')b.className='plain';
     b.onclick=async()=>{
       if(op==='open')return pfOpen();
+      if(op==='seen'){
+        if(pfBusy||pfPanel.open)return;
+        b.disabled=true;
+        const before=prefs;
+        try{const saved=await rpc('settings',{op,rev:before.rev});
+          if(before===prefs){prefs=saved;banner.remove()}
+        }catch(_){b.disabled=false;t.textContent='Impossible de masquer ce message. Tes réglages restent accessibles dans « Mes paramètres ».'}
+        return;
+      }
       if(pfPanel.open)return;
       pfPanel.showModal();pfPanel.scrollTop=0;
       await pfTask(async send=>{prefs=await send({op,rev:prefs.rev,on:false,hour:prefs.hour,zone:prefs.zone});
-        pfRender();return op==='seen'?'Préférence confirmée.':'Rappels désactivés.'});
+        pfRender();return 'Rappels désactivés.'});
     };banner.append(b);
   }
   visit.before(banner);
