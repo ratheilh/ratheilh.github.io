@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-EdujHqk0hNYUE9rOmCMg6FjS1Gy0IXZjJ+8PwnqgdJk=' 'sha256-F99uh5uiXdT1DsilF/loNmM1L8//d0QyyxqHR+ic1Go='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-TU1PjtR6yDcmgw9W2AYITNVYwRjVw4h4VZ96g7U+77s=' 'sha256-F99uh5uiXdT1DsilF/loNmM1L8//d0QyyxqHR+ic1Go='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -1005,7 +1005,7 @@ function defiPlan_(previous,today,duration) {
         ${last?'<p>Sept jours pour essayer un changement, quatorze pour observer une régularité, un mois calendaire si les effets prennent du temps. Pour un mois, le nombre de jours dépend de la date de départ. Vérifie les dates ci-dessous.</p>'+choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
         <p class="preview" aria-live="polite" id="otv-preview">${last?'Début le '+esc(full(plan,0))+'.':esc(preview(plan))}</p>
         <p class="quiet">${last?'Choisis une durée et précise ton geste.':'Seul le geste est obligatoire.'}</p>
-        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex. Une personne plus présente pour ses proches')}
+        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex. Un ami ou une amie sur qui l’on peut compter')}
         ${last?chooseStep():''}
         ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex. Appeler un proche pendant dix minutes',240,true)}
         ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex. Garder le contact malgré des journées chargées')}
@@ -1111,32 +1111,32 @@ function defiPlan_(previous,today,duration) {
   const scoreText=v=>Number(v).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' / 5';
   let profileIndex=0;
   const questions3=[
-    ['Qui ?','Quel rôle ai-je pris et quelles valeurs ai-je voulu respecter ?','Quelle personne ai-je envie d’être ?','Je suis celle sur qui on peut compter. L’entraide et la fiabilité comptent pour moi.','Je veux être présente pour les autres et faire une place à mes envies.'],
-    ['Quoi ?','Qu’ai-je fait ou reporté ?','Que voudrais-je vivre régulièrement ?','J’ai consacré deux heures à préparer mon matériel, sans dessiner.','Je voudrais huit heures par semaine pour mon projet, dont une bonne partie à dessiner.'],
-    ['Pourquoi ?','Qu’est-ce qui m’a poussé à agir ainsi ? Qu’est-ce que cela m’a apporté ?','Que voudrais-je rendre possible ?','J’avais peur de décevoir en disant non. J’ai rassuré mes proches, mais j’ai manqué de temps pour moi.','J’aimerais retrouver le plaisir de créer à mon rythme.']
+    ['Qui ?','Quels rôles ai-je tenus ? Lequel a pris le dessus ? Quelles valeurs ont guidé mes choix ?','Quelle personne ai-je envie de devenir ? À quels rôles et à quelles valeurs ai-je envie de faire plus de place ?','Je suis mère, fille aidante et professionnelle. Mon rôle de fille aidante prend souvent le dessus. La fiabilité et l’entraide comptent pour moi, tout comme la créativité.','Je veux rester présente pour mes proches et faire une place à la dessinatrice que je suis. J’aimerais pouvoir poser mes limites sans me sentir moins fiable.'],
+    ['Quoi ?','Qu’ai-je fait ou reporté ?','Que voudrais-je vivre régulièrement ?','J’ai dit oui très vite. Sur les deux heures de mon projet, j’ai lu et trié mon matériel sans dessiner.','Je voudrais huit heures par semaine pour mon projet, dont une bonne partie à dessiner.'],
+    ['Pourquoi ?','Qu’est-ce qui m’a poussé à agir ainsi ? Qu’est-ce que cela m’a apporté ?','Que voudrais-je rendre possible ?','J’avais peur de décevoir en disant non. J’ai rassuré mes proches, mais j’ai manqué de temps pour moi.','J’aimerais pouvoir aider mes proches dans la durée et retrouver le plaisir de créer à mon rythme.']
   ];
   const activities=['Sommeil','Travail rémunéré','Déplacements','Obligations domestiques et familiales','Repas et soins personnels','Moments choisis avec les proches','Repos, loisirs et écrans','Projet personnel','Marge et imprévus','Non estimé'];
   const worksheets=[
-    ['La photographie de départ','Choisis une semaine précise et indique ses dates. Raconte un moment de cette semaine où tu aurais voulu faire autre chose. Qu’as-tu fait à la place ?','Du lundi 3 au dimanche 9 mars, je voulais dessiner. Le lundi après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.'],
-    ['La cartographie de mes rôles','Reprends la scène de la fiche 1. Quels rôles as-tu tenus ? Lequel a pris le dessus ? Que veux-tu garder ou changer ?','Dans mon rôle de proche, j’ai aidé ma famille. Ensuite, j’ai fait défiler mon écran pour souffler. Je voudrais aussi faire une place à mon rôle de dessinatrice.'],
-    ['La boussole des valeurs','Écris jusqu’à cinq valeurs. Retiens-en une à trois. Pour chacune, quel geste la rend visible ou pourrait la rendre plus présente ?','La fiabilité se voit quand je tiens mes engagements. Je veux aussi faire plus de place à ma créativité en dessinant.'],
-    ['Le portrait en situation','Décris une demande, ta réaction et son effet sur le reste de ta journée.','J’ai accepté un second dossier avant de vérifier mon agenda. Le soir, je manquais de temps.'],
+    ['La photographie de départ','Choisis une semaine précise et indique ses dates. Raconte un moment de cette semaine où tu aurais voulu faire autre chose. Qu’as-tu fait à la place ?','Du lundi 3 au dimanche 9 mars, j’observe mes soirées. Lundi après le dîner, j’aurais aimé dessiner. À la place, j’ai pris mon téléphone. Mon carnet est resté fermé.'],
+    ['La cartographie de mes rôles','Reprends la scène de la fiche 1, puis regarde ta semaine. Quels rôles as-tu tenus ? Lequel a pris le dessus ? Que veux-tu garder ? À quel rôle voudrais-tu faire davantage de place ?','Cette semaine, j’ai été mère, fille aidante et collègue. Mon rôle de fille aidante a pris le dessus. Je veux continuer à aider mon parent et faire davantage de place à la dessinatrice que je suis. Mardi, les courses pour mon parent m’ont pris une heure et demie, attente comprise.'],
+    ['La boussole des valeurs','Écris jusqu’à cinq valeurs. Retiens-en une à trois. Pour chacune, quel geste la rend visible ou pourrait la rendre plus présente ?','Je retiens la fiabilité, l’entraide et la créativité. J’ai rendu mon dossier à la date promise. Pour aider une collègue, j’ai accepté un second dossier. J’ai dessiné une poire dans la marge de ma liste de courses. J’aimerais donner plus de place à ma créativité.'],
+    ['Le portrait en situation','Décris une demande, ta réaction et son effet sur le reste de ta journée.','Une collègue m’a demandé de l’aider sur un second dossier. J’ai accepté avant de vérifier mon agenda. Le soir, je manquais de temps.'],
     ['L’identité en devenir','Qui souhaites-tu devenir ? À quel geste le remarquerais-tu ?','Je veux prendre mes envies au sérieux. Je consulterai mon agenda avant de dire oui.'],
-    ['Le journal du réel','Pour une journée précise, note les horaires, les activités et les interruptions.','Extrait de lundi. De 20 h à 20 h 30, j’ai regardé mon téléphone après le dîner, sans interruption. Je poursuis le relevé pour les autres moments de la journée.'],
-    ['Le budget des 168 heures','Estime le temps passé à chaque activité sur sept jours, sans compter deux fois le même moment. Pour faire le total, utilise « Simuler mes 168 heures ». Note ici ce que tu remarques.','J’ai travaillé 43 heures. Sur mes deux heures de projet, aucune n’a servi à dessiner.'],
-    ['La semaine souhaitée','Que veux-tu préserver ? Que peux-tu déplacer seul ? Avec qui dois-tu en parler avant de changer tes horaires ?','D’ici juin, j’aimerais passer de deux à huit heures de projet par semaine en gardant mes heures de sommeil. Je peux réduire mon temps d’écran. Pour mes horaires, je dois en parler à mon équipe.'],
+    ['Le journal du réel','Choisis une journée. Pour chaque moment que tu retiens, note les horaires, l’activité et les éventuelles interruptions.','Extrait de lundi. De 20 h à 20 h 30, j’ai regardé mon téléphone après le dîner, sans interruption. Je poursuis le relevé pour les autres moments de la journée.'],
+    ['Le budget des 168 heures','Estime le temps passé à chaque activité sur sept jours, sans compter deux fois le même moment. Pour faire le total, utilise « Simuler mes 168 heures ». Note ici ce que tu remarques.','Sur 168 h, je compte 56 h de sommeil, 43 h de travail, 8 h de trajets, 20 h de tâches familiales et domestiques, 14 h de repas et de soins, 10 h avec mes proches, 13 h de repos et de loisirs, 2 h de projet et 2 h de marge. Sur mes 2 h de projet, je n’ai pas dessiné.'],
+    ['La semaine souhaitée','Que veux-tu préserver ? Que peux-tu déplacer seul ? Avec qui dois-tu en parler avant de changer tes horaires ?','Je garde mes huit heures de sommeil par nuit. Je peux réduire mon temps d’écran. Pour revoir mes horaires, je dois en parler à mon équipe. D’ici juin, j’aimerais passer de deux à huit heures de projet par semaine.'],
     ['L’enquête sur les raisons','Quelle intention explique ton choix ? Quel effet a-t-il réellement eu ?','Je voulais me détendre. Après avoir fait défiler mon écran, je me sentais toujours fatiguée.'],
-    ['L’arbre des raisons','Nomme un changement que tu souhaites, par exemple dessiner plus souvent. Pourquoi compte-t-il pour toi ? Relis ta réponse. Qu’est-ce que cela te permettrait de vivre ?','Dessiner me permet de créer. Créer me donne un moment dont je choisis le rythme.'],
-    ['La matrice 3?','Avec « Ma matrice », remplis une première case ou poursuis ta matrice dans « Ma vie ». Si elle est enregistrée, choisis « Modifier ma matrice ». Reviens ici pour noter ce que la comparaison des colonnes t’apprend.','J’ai préparé mes crayons. Ce qui me manque, c’est le temps passé à dessiner.'],
-    ['L’alignement vertical','Lis d’abord la colonne de ta vie actuelle, puis celle de ta vie souhaitée. Dans chacune, tes gestes reflètent-ils tes valeurs ? Servent-ils ton intention ? Cette intention rejoint-elle tes valeurs ?','Aujourd’hui, je veux créer à mon rythme, mais je réserve rarement du temps au dessin. Dans ma semaine souhaitée, deux moments de dessin me laisseraient créer sans me presser.'],
-    ['L’alignement horizontal','Pour chaque ligne, qu’est-ce qui reste et qu’est-ce qui change ? Choisis ensuite un seul écart à travailler.','Sur la ligne « Quoi ? », je garde le temps avec mes proches. Aujourd’hui je ne dessine pas. Je voudrais dessiner deux soirs. L’écart à travailler, c’est ce temps de dessin.'],
-    ['La carte des compromis','Qu’est-ce qui est imposé aujourd’hui ? Que peux-tu décider seul ? Que faut-il négocier et avec qui ?','Cette semaine, mes horaires de travail sont fixés. Je peux réduire mon temps d’écran. Pour répartir autrement le rangement, je dois en parler avec les personnes qui vivent avec moi.'],
+    ['L’arbre des raisons','Nomme un changement que tu souhaites, par exemple dessiner plus souvent. Pourquoi compte-t-il pour toi ? Relis ta réponse. Qu’est-ce que cela te permettrait de vivre ?','Je voudrais dessiner plus souvent. J’aime remarquer ce qui m’avait échappé, comme le creux près de la tige de la poire. J’aimerais retrouver le plaisir de regarder à mon rythme.'],
+    ['La matrice 3?','Avec « Ma matrice », remplis une première case ou poursuis ta matrice dans « Ma vie ». Si elle est enregistrée, choisis « Modifier ma matrice ». Reviens ici pour noter ce que la comparaison des colonnes t’apprend.','Dans les deux colonnes, je suis une fille aidante. Dans la seconde, je me reconnais aussi comme dessinatrice. Trier mon matériel ne suffit pas à me faire dessiner.'],
+    ['L’alignement vertical','Lis d’abord la colonne de ta vie actuelle, puis celle de ta vie souhaitée. Dans chacune, à quels rôles et à quelles valeurs tes actes font-ils une place ? Servent-ils ton intention ? Cette intention te ressemble-t-elle ?','Aujourd’hui, comme collègue, je tiens à l’entraide. Accepter un second dossier rend service, mais dire oui par peur de décevoir me convient moins. Demain, comme dessinatrice, je veux faire vivre ma créativité. Partager le rangement me permettrait de dessiner à mon rythme. Ce plaisir de créer me ressemble.'],
+    ['L’alignement horizontal','Pour chaque ligne, qu’est-ce qui reste et qu’est-ce qui change ? Choisis ensuite un seul écart à travailler.','Qui ? Je reste une fille aidante et je veux aussi être dessinatrice. Quoi ? Je garde mes nuits de huit heures et je passe de zéro à deux soirs de dessin pour commencer. Pourquoi ? Je veux toujours aider, mais moins par peur de décevoir. Je choisis de dégager du temps pour dessiner.'],
+    ['La carte des compromis','Qu’est-ce qui est imposé aujourd’hui ? Que peux-tu décider seul ? Que faut-il négocier et avec qui ?','Mes horaires de travail sont fixés cette semaine. Je peux réduire mon temps d’écran. Je dois discuter du partage du rangement avec ma famille. Comme mère, je tiens à nos repas ensemble. Comme dessinatrice, j’aimerais du temps après le dîner.'],
     ['La boussole de décision','Compare deux gestes possibles. Que gagnes-tu et à quoi renonces-tu avec chacun ? Lequel peux-tu essayer maintenant ?','En cours, je pourrais demander conseil, mais il faudrait me déplacer. À la maison, je gagne le trajet et je dessine sans professeur. Cette semaine, j’essaie à la maison.'],
-    ['Le contrat d’expérience','Note ton geste, le lieu, le moment et ce qu’il remplace. Cette fiche ne lance rien. Dans « Mes défis », choisis « Préparer un nouveau défi », précise ton geste et sa durée, puis confirme. Si un défi est en cours, termine-le et enregistre son point d’étape.','Lundi et mercredi après le dîner, je dessinerai vingt minutes à la place du téléphone.'],
-    ['Le carnet d’expérience','Dans « Mes défis », note ce qui s’est passé chaque jour. Si tu déplaces une séance, choisis « Reporté » le jour prévu et indique le résultat le jour où tu la fais. Ici, note ce que tu apprends.','Lundi, vingt minutes. Mercredi, report à jeudi. Jeudi, huit minutes avant une interruption.'],
-    ['Le point d’étape','Compare le geste prévu à ce que tu as fait. Note ici ce que tu veux ajuster. Pour valider ton bilan, va dans « Mon bilan » dès le dernier jour, choisis « Faire mon point d’étape », décide de la suite et enregistre.','J’ai dessiné 28 minutes sur les 40 prévues. Les huit heures restent mon souhait pour juin.'],
-    ['La comparaison de scénarios','Pour les mêmes dates, décris deux façons de poursuivre et compare leurs effets. Si tes trajets prennent deux heures de plus dans la semaine, quelle option reste possible sans réduire ton sommeil ? Laquelle choisis-tu ?','Si les trajets prennent une heure de plus lundi et mercredi soir, mes deux créneaux fixes disparaissent. Je choisis de protéger le lundi sans écourter mes nuits. Je vérifie d’abord qui peut m’aider à ranger. Jeudi, je dessinerai si j’en ai le temps et l’envie.'],
-    ['Le rendez-vous avec soi','Réserve-toi un moment pour relire ta matrice, seul. Quand le feras-tu ? Quel fait te fera réexaminer ton souhait ?','Le 9 juin ou dès que mon équipe me répondra sur mes horaires. Je comparerai deux semaines.']
+    ['Le contrat d’expérience','Note ton geste, le lieu, le moment et ce qu’il remplace. Cette fiche ne lance rien. Dans « Mes défis », choisis « Préparer un nouveau défi », précise ton geste et sa durée, puis confirme. Si un défi est en cours, termine-le et enregistre son point d’étape.','Je dessinerai un objet au crayon à la table de la cuisine, lundi et mercredi après le dîner, vingt minutes à la place du téléphone.'],
+    ['Le carnet d’expérience','Dans « Mes défis », note ce qui s’est passé chaque jour. Si tu déplaces une séance, choisis « Reporté » le jour prévu et indique le résultat le jour où tu la fais. Ici, note ce que tu apprends.','Lundi, 20 minutes de dessin. Mardi, « Non prévu ». Mercredi, « Reporté » à jeudi à cause d’une urgence familiale. Jeudi, « En partie », 8 minutes avant une interruption. Du vendredi au dimanche, « Non prévu ». Je retiens que même une séance courte m’a donné envie de continuer.'],
+    ['Le point d’étape','Compare le geste prévu à ce que tu as fait. Note ici ce que tu veux ajuster. Pour valider ton bilan, va dans « Mon bilan » dès le dernier jour, choisis « Faire mon point d’étape », décide de la suite et enregistre.','J’avais prévu deux fois vingt minutes. J’ai dessiné vingt minutes lundi et huit jeudi, soit 28 minutes sur 40. Je vais discuter du rangement du lundi avec mes proches. Je garde mon souhait de huit heures de projet en juin.'],
+    ['La comparaison de scénarios','Pour les mêmes dates, décris deux façons de poursuivre et compare leurs effets. Si tes trajets prennent deux heures de plus dans la semaine, quelle option reste possible sans réduire ton sommeil ? Laquelle choisis-tu ?','Du 17 au 23 mars, deux soirs fixes, lundi et mercredi, m’aideraient à être régulière. Protéger le lundi et garder le jeudi facultatif me laisserait plus de souplesse. Avec une heure de trajet en plus lundi et mercredi, seule la seconde option me paraît tenable sans rogner mes nuits, si quelqu’un peut ranger lundi. Je la choisis et je vérifie cet accord.'],
+    ['Le rendez-vous avec soi','Réserve-toi un moment pour relire ta matrice, seul. Quand le feras-tu ? Quel fait te fera réexaminer ton souhait ?','Je relirai ma matrice le 9 juin. Si mon équipe me répond plus tôt sur mes horaires, je réexaminerai alors les huit heures que je souhaite consacrer à mon projet.']
   ];
   const life=()=>data.journey||{};
   const minutesText=n=>n===0?'0 h':(n>=60?Math.floor(n/60)+' h':'')+(n%60?(n>=60?' ':'')+n%60+' min':'');
@@ -1221,8 +1221,8 @@ function defiPlan_(previous,today,duration) {
   const gestureNotes=j=>stepsOf(j).flatMap((g,i)=>[['Geste '+(i+1),g.step],['Quand et où ?',g.slot],['Temps à dégager',g.source]]);
   function alignmentKey(){
     const prompts=[
-      ['Quelles valeurs guident mes choix ?', 'Quelles valeurs voudrais-je mieux incarner ?'],
-      ['Dans quels actes se traduisent-elles ?', 'Quelle place ces actes prendront-ils ?'],
+      ['Quels rôles et quelles valeurs guident mes choix ?', 'Quels rôles et quelles valeurs ai-je envie de faire vivre ?'],
+      ['Comment cela se voit-il dans mes actes ?', 'Quelle place ces actes prendront-ils ?'],
       ['Qu’est-ce qui motive mes actes et que m’apportent-ils ?', 'L’effet recherché est-il plausible ?']
     ];
     const rail='<span class="align-rail" aria-hidden="true"><i></i><i></i><i></i></span>';
@@ -1250,8 +1250,8 @@ function defiPlan_(previous,today,duration) {
         }).join('')}</tr>`).join('')}</tbody>
       </table>
       ${guide?`<div class="matrix-guide">
-        <div><strong>De haut en bas</strong>Lis chaque colonne à son tour. Tes actes reflètent-ils tes valeurs ? Qu’est-ce qui te pousse à agir ? Ces raisons rejoignent-elles tes valeurs ?</div>
-        <div><strong>De gauche à droite</strong>Compare tes réponses ligne par ligne. Qu’est-ce qui reste important pour toi ? Qu’aimerais-tu changer ? Choisis un écart à travailler.</div>
+        <div><strong>De haut en bas</strong>Lis chaque colonne à son tour. Quels rôles et quelles valeurs tes actes expriment-ils ? Qu’est-ce qui te pousse à agir ? Ces raisons sont-elles en accord avec la personne que tu décris ?</div>
+        <div><strong>De gauche à droite</strong>Compare tes réponses ligne par ligne. Quel rôle veux-tu garder ou retrouver ? Que veux-tu conserver ou changer dans tes actes et tes motivations ? Choisis un écart à travailler.</div>
       </div>${alignmentKey()}`:''}
       ${notes(step)}
     </div>`;
@@ -1301,6 +1301,7 @@ function defiPlan_(previous,today,duration) {
   function matrixView(){
     const j=life(),access=lifeAccess_(data,data.today);
     return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}${access.ready?'':lifeGuide(access)+'<div class="stack life-preview" aria-disabled="true">'}<p>Choisis un aspect concret de ta vie que tu souhaites améliorer, par exemple ton sommeil, ton temps en famille ou ton organisation au travail. Garde ce même aspect pour les deux colonnes. Pars d’une situation vécue récemment, observe ta semaine actuelle, puis imagine celle que tu aimerais vivre. Une case suffit pour commencer.</p>
+      <details class="jexample"><summary>Que mettre dans « Qui ? »</summary><p><strong>Qui ? = rôles + valeurs</strong></p><p>Ce repère t’aide à commencer. Les rôles disent quelle place tu occupes ou souhaites prendre dans ta famille, au travail ou ailleurs. Les valeurs disent ce qui compte pour toi dans ta manière de tenir ces rôles.</p><p>Ton profil de personnalité peut éclairer ta manière de vivre ces rôles. Il ne résume pas qui tu es ni qui tu peux devenir.</p><p>« Je veux devenir une amie sur qui on peut compter » décrit qui tu souhaites être. « J’appelle mon amie jeudi » décrit un acte. « Je veux qu’elle se sente soutenue » en donne la raison.</p></details>
     ${nextTools()}
     <form data-task="journey" class="panel stack">
       ${field('subject','Quel aspect de ma vie vais-je observer dans les deux colonnes ? Par exemple, le temps passé avec mes proches.',j.subject,'Ex. Retrouver le plaisir de dessiner')}
@@ -1517,15 +1518,51 @@ function defiPlan_(previous,today,duration) {
       el.value=clockText(fromClock(el.value));measureHours();
     }
   });
+  let profileTab=null;
+  function closeProfileTab(){
+    const tab=profileTab;profileTab=null;
+    try{if(tab&&!tab.closed&&tab.location.href==='about:blank'){tab.document.body.replaceChildren();tab.close()}}catch(_){}
+  }
+  window.addEventListener('pagehide',closeProfileTab);
+  function sheetResult(){
+    const r=profiles()[0];
+    return lifeReady()&&r&&P.complete(r)&&P.dimensions.every(([key])=>Number.isFinite(r.scores?.[key])&&r.scores[key]>=1&&r.scores[key]<=5)?r:null;
+  }
+  function sheetProfile(){
+    return sheetResult()?btn('sheetProfile','Relire mon profil de personnalité (nouvel onglet)','link')+'<span role="status" class="sheet-profile-info"></span>':'<p class="quiet">Le dernier profil est indisponible. Tu peux poursuivre à partir de ta réaction.</p>';
+  }
+  function openProfileTab(b){
+    const r=sheetResult();
+    if(!r||mode!=='sheets')return;
+    const status=b.form.querySelector('.sheet-profile-info');
+    closeProfileTab();
+    const tab=window.open('about:blank','_blank');
+    if(!tab){status.textContent='Ouverture bloquée. Autorise les nouveaux onglets pour relire ton profil. Ta réflexion reste ici.';return}
+    tab.opener=null;
+    profileTab=tab;
+    const doc=tab.document;
+    doc.documentElement.lang='fr';
+    doc.title='Mon profil de personnalité | Optimise ta vie';
+    for(const el of document.querySelectorAll('head style,head meta[name="viewport"],head meta[name="referrer"]'))doc.head.append(el.cloneNode(true));
+    const root=doc.createElement('main');root.id='suivi';root.className='panel stack';
+    root.style.cssText='display:block;max-width:42rem;margin:1rem auto;padding:1rem';
+    const date=r.at&&Number.isFinite(new Date(r.at).getTime())?esc(pdate(r))+' | ':'';
+    root.innerHTML='<p class="kicker">Ma personnalité</p><h1>Mon profil de personnalité</h1><p>'+date+P.label(r)+'. Ces résultats indiquent des tendances. Aucun côté de la barre n’est préférable à l’autre.</p>'+
+      P.dimensions.map(a=>{const v=r.scores[a[0]];return '<section class="profile-dim"><div class="score-head"><strong>'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" aria-hidden="true"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></section>'}).join('')+
+      '<button type="button" class="main">Revenir à la fiche 04</button>';
+    doc.body.append(root);
+    root.querySelector('button').addEventListener('click',()=>{tab.close();b.form?.querySelector('textarea[name="f4"]')?.focus({preventScroll:true})});
+    status.textContent='Profil ouvert dans un nouvel onglet. Ta réflexion reste ici.';
+  }
   function sheetView(){
     const j=life(),count=worksheets.filter((_,i)=>j['f'+(i+1)]).length;
-    return `<div class="stack">${heading3('Ma vie','Mes 20 fiches')}<p>Chaque fiche conserve sa propre note. Les liens ouvrent les outils du parcours. Pour suivre un nouveau geste, prépare ton défi dans « Mes défis ». ${count} sur 20 renseignées.</p>
+    return `<div class="stack">${heading3('Ma vie','Mes 20 fiches')}<p>Chaque fiche conserve sa propre note. Les liens ouvrent les outils du parcours. Pour suivre un nouveau geste, prépare ton défi dans « Mes défis ». ${count} sur 20 renseignées.</p><p class="quiet">Les personnages sont fictifs. Les situations qu’ils vivent s’inspirent de faits réels, adaptés pour illustrer la méthode.</p>
     ${worksheets.map(([name,prompt,example],i)=>{
-      const n=i+1,key='f'+n,link=n===4?['j-personality','Découvrir mon profil']:[7,8,19].includes(n)?['j-hours','Simuler mes 168 heures']:[16,17].includes(n)?['j-challenges','Mes défis']:[18,20].includes(n)?['j-report','Mon bilan']:['j-life','Ma matrice'];
+      const n=i+1,key='f'+n,link=[7,8,19].includes(n)?['j-hours','Simuler mes 168 heures']:[16,17].includes(n)?['j-challenges','Mes défis']:[18,20].includes(n)?['j-report','Mon bilan']:['j-life','Ma matrice'];
       const group=({1:'Observer',2:'Qui ?',6:'Quoi ?',9:'Pourquoi ?',11:'Relier les réponses',16:'Essayer et apprendre'})[n];
       return `${group?`<h2>${group}</h2>`:''}<details class="jsheet"><summary>${String(n).padStart(2,'0')} &nbsp; ${name}${j[key]?' <span aria-label="renseignée">✓</span>':''}</summary><form class="stack" data-task="journey">
-      <p>${prompt}</p><details class="jexample"><summary>L’exemple de Sika</summary><p>${example}</p></details>
-      ${field(key,'Mes réflexions',j[key],'Écris ici…',1200)}<div class="row"><button class="main" type="submit">Enregistrer la fiche ${n}</button>${btn(link[0],link[1],'link')}</div></form></details>`;
+      <p>${prompt}</p>${n===4?'<p>Si cela t’aide, rapproche ta réaction de ce que tu as découvert sur ta personnalité.</p>':''}<details class="jexample"><summary>L’exemple de Sika</summary><p>${example}</p>${n===2?'<p><strong>Autre scène possible</strong></p><p>Imagine que Sika ait passé la soirée à écouter une amie au téléphone.</p><p>« Ce soir-là, j’ai surtout tenu mon rôle d’amie à l’écoute et disponible. J’aimerais continuer à être présente pour mes proches, tout en faisant davantage de place à la dessinatrice que je suis. »</p>':''}</details>
+      ${n===4?sheetProfile():''}${field(key,'Mes réflexions',j[key],'Écris ici…',1200)}<div class="row"><button class="main" type="submit">Enregistrer la fiche ${n}</button>${n===4?'':btn(link[0],link[1],'link')}</div></form></details>`;
     }).join('')}</div>`;
   }
   const dated=(t,d)=>Number(t)>0?new Date(+t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'medium'}):d?String(d).split('-').reverse().join('/'):'Date inconnue';
@@ -1714,7 +1751,7 @@ function defiPlan_(previous,today,duration) {
     const values=P.dimensions.every(a=>Number.isFinite(r.scores?.[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
     if(!values||!P.versionFor(r))return '<div class="panel stack"><h2>'+(!P.versionFor(r)?'Version non identifiée':'Profil indisponible')+'</h2>'+history+'<p>Ce bilan est conservé. Le résultat de cette version est indisponible. Si le problème persiste, signale la date du questionnaire à Ratheil.</p>'+questionnaireButton('link','Refaire le questionnaire')+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
     const d=r.reflection||{};
-    return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>'+notice+'<p class="quiet">Réponses du '+esc(pdate(r))+' | '+P.label(r)+'. Les scores sont indiqués sur 5, sans norme ni classement. Un résultat de 4 sur 5 te situe plutôt du côté décrit à droite de la barre. Aucun des deux côtés n’est meilleur que l’autre.</p>'+
+    return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>'+notice+'<p class="quiet">Réponses du '+esc(pdate(r))+' | '+P.label(r)+'. Les scores sont indiqués sur 5, sans norme ni classement. Un résultat de 4 sur 5 te situe plutôt du côté décrit à droite de la barre. Aucun des deux côtés n’est meilleur que l’autre. Ces traits décrivent des tendances, pas des étiquettes. Tu peux prendre facilement la parole entre amis et rester en retrait dans une réunion de travail.</p>'+
     history+caution+
     '<div class="profile-grid"><section><h2>Les cinq dimensions</h2>'+P.dimensions.map(a=>{const v=r.scores[a[0]];return '<div class="profile-dim"><div class="score-head"><strong title="'+esc(a[2])+'">'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" role="img" aria-label="'+esc(a[1]+': '+scoreText(v))+'"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></div>'}).join('')+'</section><section class="profile-radar"><h2>Vue radar</h2>'+P.radar(r.scores)+'</section></div>'+
     '<div class="row">'+afterProfile()+'</div>'+
@@ -1869,6 +1906,7 @@ function defiPlan_(previous,today,duration) {
     if(!b||b.disabled||saving)return;
     if(b.closest('.life-preview'))return;
     const go=b.dataset.go, w=data.weeks[weekIndex];
+    if(go==='sheetProfile'){openProfileTab(b);return}
     if(go==='booking'){window.openBooking();return}
     if(go==='addGesture'||go==='dropGesture'){if(lifeReady())changeSteps(b,go==='addGesture');return}
     if(go==='discardDraft'||go==='restoreDraft'){
@@ -2013,6 +2051,7 @@ function defiPlan_(previous,today,duration) {
   }
   window.canEditLife=lifeReady;
   window.clearTracker=function(){
+    closeProfileTab();
     window.clearTimeout?.(dateTimer);
     vault=null;
     sequence++;profileIndex=0;sharingReminder=false;reminderKey='';data=null;host.replaceChildren();host.hidden=true;saving=false;changed=false;
