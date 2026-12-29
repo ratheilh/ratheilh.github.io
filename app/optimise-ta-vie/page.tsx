@@ -60,7 +60,7 @@ export default function OptimiseTaVie() {
               <li><strong>Pourquoi</strong> ai-je fait ces choix ?</li>
             </ul>
             <a className={styles.action} href="#questionnaire">
-              Accéder au questionnaire
+              Accéder au questionnaire de candidature
               <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.3" fill="none">
                 <path d="M12 3v17m-7-7 7 7 7-7" />
               </svg>
