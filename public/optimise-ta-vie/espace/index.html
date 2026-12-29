@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-9kklne/wXFB4CjNUFm3YlXWx2k3xfmUJ3VPWTXbQrWY=' 'sha256-Lq7etsaXOJYSv9kKpRIHevU8esSIsDtqMfIMA0COvW8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-Hm4nW34ERIzVNGGn8IYjNYq72UUPNwKUkwuEv+1vRrY=' 'sha256-Lq7etsaXOJYSv9kKpRIHevU8esSIsDtqMfIMA0COvW8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -607,8 +607,6 @@ dialog .line{margin-top:26px}
 @media(max-width:780px){#suivi .profile-grid{grid-template-columns:1fr}}
 #suivi .jnav,#suivi .jtools,#suivi .jpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #suivi .jnav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#e7f0e9;border-radius:14px;margin:0 0 14px}
-#suivi .jnav:has(+.jnav){margin-bottom:6px}
-#suivi .jnav+.jnav{background:#fff;border:1px solid #d4e0d9}
 #suivi .jnav+.stack>.kicker+h1{margin-top:6px}
 #suivi .jnav button{min-width:0;hyphens:none;overflow-wrap:anywhere}
 #suivi .jnav button{background:transparent;border-color:transparent;padding:8px 3px}
@@ -676,6 +674,50 @@ dialog .line{margin-top:26px}
  #suivi fieldset:has([name=status]) .options{grid-template-columns:1fr 1fr}
 }
 @media(max-width:840px){#suivi .jnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;margin-bottom:12px;font-size:clamp(.8125rem,4vw,1rem)}#suivi .jnav button{line-height:1.2;padding:7px 1px}}
+#suivi .jnav:has(+.jnav){margin-bottom:2px}
+#suivi .jnav+.jnav{padding:0;gap:0 4px;background:transparent;border-radius:0;border-bottom:1px solid var(--line);font-size:.925rem}
+#suivi .jnav+.jnav button{min-height:44px;background:transparent;border:0;border-radius:0;font-weight:500;color:var(--muted);padding:6px 2px}
+#suivi .jnav+.jnav button:enabled:hover{color:var(--pin);background:#eff5f1}
+#suivi .jnav+.jnav button[aria-current=page]{box-shadow:inset 0 -3px var(--pin);color:var(--pin);font-weight:700}
+#suivi .jnav+.jnav button:focus-visible{outline-offset:-3px}
+#suivi .mx-entry{border:1px solid #bbd0c7;border-radius:13px;overflow:hidden;background:white;text-align:left;line-height:1.4}
+#suivi .mx-row{display:grid;grid-template-columns:clamp(96px,12%,114px) repeat(2,minmax(0,1fr))}
+#suivi .mx-head{color:#fff;background:var(--pin);font-weight:700}
+#suivi .mx-head>div{padding:10px 12px}
+#suivi .mx-head>div+div{border-left:1px solid #53857e}
+#suivi .mx-axis{padding:15px 9px;color:var(--pin);background:#e5f0e9;font-weight:700}
+#suivi .mx-row+.mx-row:not(:nth-child(2)){border-top:1px solid #bbd0c7}
+#suivi .mx-cell{min-width:0;display:flex;border-left:1px solid #c8d9d2;padding:12px 14px}
+#suivi .mx-cell+.mx-cell{background:#f7faf7}
+#suivi .mx-cell label.field{display:flex;flex-direction:column;gap:8px}
+#suivi .mx-cell label.field small{color:#31544d;font-size:.93rem}
+#suivi .mx-cell label.field textarea{margin: auto 0 0;min-height:90px;line-height:1.4;padding:9px 10px}
+#suivi .mx-col{display:none}
+#suivi .jnav:has([data-go="j-life"][aria-current="page"])+.challenge-back:has(+.stack .mx-entry),
+#suivi .jnav:has([data-go="j-life"][aria-current="page"])~.stack:has(.mx-entry)>.jtools{display:none}
+#suivi .jnav~.stack:has(.mx-entry)>.kicker+h1{margin-top:6px}
+#suivi .stack:has(.mx-entry)>.jexample,#suivi .stack:has(>.mx-entry)>.jexample{padding-block:12px}
+#suivi .mx-cell label.field textarea[placeholder]{min-height:7.6em}
+@supports (field-sizing:content) and (grid-template-rows:subgrid){
+ #suivi .mx-cell label.field textarea[placeholder]{field-sizing:content;min-height:90px;min-width:0;max-height:18em;margin:0;align-self:stretch}
+ @media(min-width:680px){
+  #suivi .mx-row:not(.mx-head){grid-template-rows:auto auto;row-gap:8px}
+  #suivi .mx-axis,#suivi .mx-cell,#suivi .mx-cell label.field{grid-row:1/3}
+  #suivi .mx-cell,#suivi .mx-cell label.field{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  #suivi .mx-cell label.field textarea{height:100%}
+ }
+}
+@media(max-width:840px){#suivi .jnav+.jnav{font-size:clamp(.8125rem,3.8vw,.925rem)}#suivi .mx-cell{padding:10px}}
+@media(max-width:679px){
+ #suivi .mx-row{grid-template-columns:minmax(0,1fr)}
+ #suivi .mx-head{display:none}
+ #suivi .mx-axis{padding:8px 12px}
+ #suivi .mx-cell{border:0}
+ #suivi .mx-cell+.mx-cell{border-top:1px solid #c8d9d2}
+ #suivi .mx-col{display:block;color:var(--pin);font-size:.91rem}
+ #suivi .mx-cell label.field{gap:6px}
+ #suivi .mx-cell label.field small{font-size:.9rem}
+}
 #suivi .life-guide{border:1px solid #b6d4c5;border-radius:14px;padding:clamp(15px,2.5vw,24px);background:#edf5f0}
 #suivi .life-guide h2{font-size:1.32rem}
 #suivi .life-guide p{margin:9px 0}
@@ -1176,11 +1218,18 @@ function defiPlan_(previous,today,duration) {
     const menu=(items,active,label,locked=false)=>'<nav class="jnav" aria-label="'+label+'">'+Object.entries(items).map(([k,v])=>'<button type="button" data-go="j-'+k+'" '+(k===active?'aria-current="page"':'')+(locked?' disabled':'')+'>'+v+'</button>').join('')+'</nav>';
     return menu(navItems,current,'Mon parcours')+(current==='discover'?menu({personality:'Ma personnalité',seed:'Ma première matrice',firstDay:'Mon premier défi',firstReview:'Mon premier bilan'},child,'Découverte'):current==='life'?menu({life:'Ma matrice 3?',challenges:'Mes défis',hours:'Mes 168 heures',sheets:'Mes 20 fiches'},child,'Ma vie',!lifeReady()):'')
   };
+  function matrixEntry(j,examples=false){
+    const cols=['Ma vie actuelle','Ma vie souhaitée'];
+    return `<div class="mx-entry" role="table" aria-label="Matrice 3?">
+      <div class="mx-row mx-head" role="row"><div role="columnheader">Question</div>${cols.map(label=>`<div role="columnheader">${label}</div>`).join('')}</div>
+      ${questions3.map(([q,a,b],i)=>`<div role="row" class="mx-row"><div role="rowheader" class="mx-axis">${q.replace(' ','\u00a0')}</div>${[a,b].map((prompt,c)=>`<div role="cell" class="mx-cell"><label class="field"><span class="mx-col">${cols[c]}</span><small>${esc(prompt)}</small><textarea aria-label="${esc(q+' '+cols[c]+' — '+prompt)}" name="m${i}${c}" rows="3" maxlength="240"${examples?' placeholder="Ex. '+esc(questions3[i][3+c])+'"':''}>${esc(j['m'+i+c])}</textarea></label></div>`).join('')}</div>`).join('')}
+    </div>`;
+  }
   const seedView=()=>{
     const j=life().firstMatrix||{};
     return '<div class="stack">'+heading3('Découverte','Ma première matrice')+'<p>Décris une situation précise. Remplis au moins une case avec tes propres mots. Tu pourras reprendre cette version dans Ma vie et la développer sans tout ressaisir.</p><p>Le Qui associe tes rôles et tes valeurs. Le Quoi décrit tes actes. Le Pourquoi éclaire tes motivations.</p>'+
       (j.matrixAt?'<p>Version du '+esc(dated(j.matrixAt))+'</p>':'')+
-      '<form class="panel stack" data-task="journey" id="seed26">'+field('subject','Quelle situation veux-tu examiner ?',j.subject,'Ex. Les soirées après le dîner',240,true)+questions3.map(([q,a,b],i)=>'<section class="jline"><h2>'+q+'</h2><div class="jpair">'+[a,b].map((prompt,c)=>'<label class="field">'+(c?'Ma vie souhaitée':'Ma vie actuelle')+'<small>'+prompt+'</small><textarea name="m'+i+c+'" rows="3" maxlength="240">'+esc(j['m'+i+c])+'</textarea></label>').join('')+'</div></section>').join('')+'<button class="main" type="submit">Enregistrer ma première matrice</button></form><div class="row">'+jump('firstDay',data.weeks.length?'Revoir mon premier défi':'Préparer mon premier défi')+(lifeReady()?jump('life','Approfondir dans Ma vie'):'')+'</div></div>'
+      '<form class="panel stack" data-task="journey" id="seed26">'+field('subject','Quelle situation veux-tu examiner ?',j.subject,'Ex. Les soirées après le dîner',240,true)+matrixEntry(j)+'<button class="main" type="submit">Enregistrer ma première matrice</button></form><div class="row">'+jump('firstDay',data.weeks.length?'Revoir mon premier défi':'Préparer mon premier défi')+(lifeReady()?jump('life','Approfondir dans Ma vie'):'')+'</div></div>'
   };
   function firstReviewView(){
     const w=data.weeks.at(-1);
@@ -1350,7 +1399,7 @@ function defiPlan_(previous,today,duration) {
       ${field('fact','La dernière fois que cette situation s’est présentée, qu’ai-je fait concrètement ?',j.fact,'Ex. Après le dîner, j’ai pris mon téléphone. Mon carnet est resté fermé.')}
       ${field('horizon','À quel horizon imagines-tu ta semaine souhaitée ?',j.horizon,'Ex. En juin ou après un changement d’horaires')}
       <details class="jexample"><summary>La matrice de Sika</summary>${questions3.map(([q,a,b,c,d])=>`<h3>${q}</h3><div class="jpair"><p><b>Aujourd’hui</b><br>${c}</p><p><b>En juin</b><br>${d}</p></div>`).join('')}</details>
-      ${questions3.map(([q,a,b],i)=>`<section class="jline"><h2>${q}</h2><div class="jpair">${[a,b].map((prompt,c)=>`<label class="field">${c?'Ma vie souhaitée':'Ma vie actuelle'}<small>${prompt}</small><textarea maxlength="240" rows="3" name="m${i}${c}" placeholder="Ex. ${esc(questions3[i][3+c])}">${esc(j['m'+i+c])}</textarea></label>`).join('')}</div></section>`).join('')}
+      ${matrixEntry(j,true)}
       <section class="jbox stack"><h2>Mes gestes</h2><p>Quel petit pas te rapprocherait de ta vie souhaitée ? Tu peux garder plusieurs idées. Retrouve-les dans « Mes défis » en ouvrant « Gérer mes gestes ». Tu choisiras un seul geste en préparant ton défi. Enregistrer ta matrice ne lance aucun défi.</p>
       <div class="gestures">${gestureRows(stepsOf(j))}</div>${btn('addGesture','Ajouter un geste')}</section>
       ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer ma matrice et revoir mon défi':'Enregistrer et préparer mon défi'])}</form>${access.ready?'':'</div>'}</div>`;
