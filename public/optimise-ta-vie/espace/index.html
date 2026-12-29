@@ -674,6 +674,8 @@ dialog .line{margin-top:26px}
  #suivi fieldset:has([name=status]) .options{grid-template-columns:1fr 1fr}
 }
 @media(max-width:840px){#suivi .jnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;margin-bottom:12px;font-size:clamp(.8125rem,4vw,1rem)}#suivi .jnav button{line-height:1.2;padding:7px 1px}}
+#suivi > nav.jnav:first-of-type{margin-top:12px}
+@media(max-width:840px){#suivi > nav.jnav:first-of-type{margin-top:8px}}
 #suivi .jnav:has(+.jnav){margin-bottom:5px}
 #suivi .jnav:has(+.jnav)>button[aria-current=page]{position:relative;z-index:1}
 #suivi .jnav:has(+.jnav)>button[aria-current=page]::after{
