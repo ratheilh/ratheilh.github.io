@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-Hm4nW34ERIzVNGGn8IYjNYq72UUPNwKUkwuEv+1vRrY=' 'sha256-Tqqo9CyKa1ChBwyNpoF73SXCJGzW8owyPVdtdsbfjcE='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-ZvPPAjS2rAVTu+0NtGuMcDYvIwWCi6bYE26bq91pkgI=' 'sha256-T+nKUMFMTFf6MV0YcfsJ6DdybqTTnHD/kRZ2bzCs5Co='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -599,6 +599,65 @@ dialog .line{margin-top:26px}
 @media(max-width:520px){#coaching{padding:15px}#coaching .line h2{margin:.35rem 0}#coaching .line{gap:6px}#coachName{margin-top:.55rem}#coaching .cn{padding:10px}#coaching .cn article{padding:10px}#coaching .cn .cnActions button{flex:1 1 auto}}
 
 
+#participantRead{--pin:#004d46;--muted:#49645f;width:min(96vw,990px);max-width:none;max-height:94svh;height:90svh;padding:clamp(12px,3vw,28px);text-align:left;overscroll-behavior:contain}
+#participantRead::backdrop{background:#eef3ef}
+#participantRead .line strong,#participantRead .line small{display:block;color:var(--pin)}
+#participantRead .line strong{font:700 1.36rem Lora,Georgia,serif}
+#participantRead .line small{letter-spacing:.06em;font-weight:bold;font-size:.78rem;color:#954124}
+#participantRead p{text-align:left;hyphens:none}
+#participantRead>.quiet{font-size:.92rem;margin:9px 0 14px}
+#participantRead :is(h3,h4){margin:14px 0 9px;color:var(--pin)}
+#participantRead h3{font:700 1.45rem Lora,Georgia,serif}
+#participantRead .pvCard,#participantRead details{border:1px solid #cbd9d5;border-radius:12px;background:white;padding:12px;margin:10px 0}
+#participantRead .pvCard>:first-child{margin-top:0}
+#participantRead summary{font-weight:700;cursor:pointer;color:var(--pin);min-height:36px;padding:6px 0}
+#participantRead button{width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3;min-height:44px}
+#participantRead button:focus-visible,#participantRead summary:focus-visible{outline:3px solid #b34b29;outline-offset:1px}
+#participantRead .pvLinks,#participantRead .pvCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+#participantRead .pvLinks button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#f1f6f1;color:var(--pin);border:1px solid #cadbd1}
+#participantRead .pvLinks button:hover{background:#e2eee6}
+#participantRead .pvCounts{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));margin:12px 0}
+#participantRead .pvCounts div{background:#edf4ee;text-align:center;font-size:.91rem;color:var(--pin);padding:8px 4px;border-radius:10px}
+#participantRead .pvCounts strong{display:block;font-size:1.3rem}
+#participantRead .pvTime{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:6px;border-bottom:1px solid #d5e3dc;padding:9px 4px;font-variant-numeric:tabular-nums}
+#participantRead .pvTime span{text-align:right}
+#participantRead .pvTime:first-of-type,#participantRead .pvTime:last-of-type{background:#edf4ee;font-weight:bold;color:var(--pin)}
+#participantRead .jtext{white-space:pre-line;overflow-wrap:anywhere}
+#participantRead .jnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#e7f0e9;border-radius:14px;margin:0 0 5px}
+#participantRead .jnav button{min-width:0;font-size:.94rem;color:var(--pin);background:transparent;border:0;padding:8px 2px;hyphens:none}
+#participantRead .jnav button:hover{background:#d2e5d8}
+#participantRead .jnav button[aria-current=page]{background:var(--pin);color:white;position:relative}
+#participantRead .jnav+.jnav{margin:0 3% 14px;background:#f3f7f3;border-radius:0 0 6px 6px;padding:0 3px}
+#participantRead .jnav+.jnav button{font-weight:500;font-size:.9rem}
+#participantRead .jnav+.jnav button[aria-current=page]{border-radius:0;box-shadow:inset 0 -3px var(--pin);background:transparent;color:var(--pin);font-weight:bold}
+@media(min-width:841px){#participantRead .jnav:has(+.jnav) [aria-current=page]::after{content:"";position:absolute;top:100%;left:calc(50% - 9px);border:9px solid transparent;border-top-color:var(--pin)}}
+@media(max-width:840px){#participantRead .jnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}#participantRead .jnav button,#participantRead .jnav+.jnav button{font-size:clamp(.8rem,3.75vw,.95rem)}}
+@media(max-width:480px){#participantRead .pvTime{font-size:.875rem}#participantRead details,#participantRead .pvCard{padding:8px}#participantRead .jnav+.jnav{margin-inline:1%}}
+#participantRead .quiet{color:var(--muted)}
+#coaching .pvOpen{margin:0 8px 10px 0}
+#participantRead .matrix-read{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
+#participantRead .matrix-note{display:flex;flex-wrap:wrap;gap:2px 16px;line-height:1.48}
+#participantRead .matrix-note strong{flex:0 0 165px;color:var(--pin)}
+#participantRead .matrix-note span{flex:1 1 260px;min-width:0}
+#participantRead .matrix-table{width:100%;table-layout:fixed;border-spacing:0;line-height:1.48;overflow:hidden;border:1px solid #c8d9d2;border-radius:14px;color:#193632;background:white}
+#participantRead .matrix-table :is(td,th){text-align:left;vertical-align:top;padding:clamp(12px,2vw,21px);overflow-wrap:anywhere}
+#participantRead .matrix-table thead th{background:var(--pin);color:white}
+#participantRead .matrix-table thead th:first-child{width:20%}
+#participantRead .matrix-table tbody th{background:#e1eee8;color:var(--pin)}
+#participantRead .matrix-table tbody tr+tr>*{border-top:1px solid #c8d9d2}
+#participantRead .matrix-table td+td{background:#f4f8f4;border-left:1px solid #c8d9d2}
+#participantRead .matrix-table .empty-cell{color:#606d68;font-style:italic;font-size:.91em}
+@media(max-width:680px){
+ #participantRead .matrix-table,#participantRead .matrix-table :is(thead,tbody){display:block}
+ #participantRead .matrix-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #participantRead .matrix-table thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ #participantRead .matrix-table :is(td,th){padding:10px;font-size:.91rem;line-height:1.42}
+ #participantRead .matrix-table th{text-align:center}
+ #participantRead .matrix-table tbody th{grid-column:1/-1;padding:7px}
+ #participantRead .matrix-table thead th+th+th{border-left:1px solid #548078}
+ #participantRead .matrix-note{display:grid;grid-template-columns:minmax(0,1fr)}
+ #participantRead .matrix-note strong{font-size:.9rem}
+}
 #coachBody section{padding:12px 0;border-top:1px solid #dfe6e1}
 #coachBody p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}
 #coachBody .coach-profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:center;gap:12px}
@@ -1229,6 +1288,86 @@ function defiPlan_(previous,today,duration) {
     if(j.firstMatrix)rows.push(['Ma première matrice',[j.firstMatrix.subject,...questions3.flatMap(([q],i)=>[0,1].map(c=>q+(c?' souhaité':' actuel')+' | '+(j.firstMatrix['m'+i+c]||'Non renseigné')))].join('\n')]);journal.forEach(d=>{rows.push([d.n+'. '+d.title+' (note libre)',j['f'+d.n]]);const v=j[jk(d)];if(v?.v===2&&v.body?.v===2)rows.push([d.n+'. '+d.title,jrFormat(d,v.body)])});
     return rows.filter(r=>r[1]);
   };
+  // Vue de consultation. N'utilise ni le modèle modifiable ni la session du participant.
+  window.otvParcoursLecture=function(root,snapshot){
+    const j=snapshot.journey||{}, weeks=snapshot.weeks||[], first=weeks.at(-1), more=weeks.slice(0,-1);
+    const tests=snapshot.personality||[], seed=j.firstMatrix, versions=snapshot.versions||[];
+    const sections={discover:{personality:'Ma personnalité',seed:'Ma première matrice',firstDay:'Mon premier défi',firstReview:'Mon premier bilan'},life:{life:'Ma matrice 3?',challenges:'Mes défis',hours:'Mes 168 heures',sheets:'Mes 20 fiches'}};
+    const line=(label,value)=>value||value===0?'<p><strong>'+esc(label)+'</strong><br>'+esc(value)+'</p>':'';
+    const fold=(label,body)=>'<details><summary>'+esc(label)+'</summary>'+body+'</details>';
+    const card=body=>'<article class="pvCard">'+body+'</article>';
+    const msg=s=>'<p class="quiet">'+esc(s)+'</p>';
+    const saved=journal.filter(d=>j['f'+d.n]||j[jk(d)]?.body?.v===2);
+    const profile=()=>{
+      const caution=new Set(tests.map(x=>P.versionFor(x)).filter(Boolean)).size>1?msg(P.caution):'';
+      return caution+tests.map(t=>{
+        const f=t.reflection||{},ids=P.forProfile(t),valid=ids.length&&P.dimensions.every(([key])=>Number.isFinite(t.scores?.[key])&&t.scores[key]>=1&&t.scores[key]<=5);
+        const scores=valid?'<div class="coach-profile"><div>'+P.dimensions.map(([key,name])=>line(name,scoreText(t.scores[key]))).join('')+'</div><div class="profile-radar">'+P.radar(t.scores)+'</div></div>':msg('Résultat indisponible pour ce profil.');
+        const answers=ids.length?fold('Relire les réponses enregistrées',msg(P.answerKey)+ids.map((n,i)=>line((i+1)+'. '+P.questions[n-1],P.rawAnswer(t.answers,n))).join('')):'';
+        return card('<h4>'+esc(pdate(t))+' | '+esc(P.label(t))+'</h4>'+scores+line('Ce qui me ressemble',f.similar)+line('Ce qui me surprend',f.surprise)+line('Aspect à développer',f.develop)+answers);
+      }).join('');
+    };
+    const hours=x=>{
+      const exists=v=>v!=null&&v!=='';
+      const rows=[...activities.map((label,i)=>[label,x['a'+i],x['b'+i]]),...(x.extras||[]).map(v=>[v.label,v.a,v.b])].filter(([label,a,b])=>exists(a)||exists(b)||(x.extras||[]).some(v=>v.label===label));
+      const render=v=>exists(v)?minutesText(+v):'À estimer';
+      const pair=(label,a,b)=>'<div class="pvTime"><strong>'+esc(label)+'</strong><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>';
+      const total=k=>{const entries=rows.map(r=>r[k]).filter(exists);return entries.length?minutesText(entries.reduce((s,v)=>s+Number(v),0)):'À estimer'};
+      return (rows.length?pair('Activité','Actuel','Souhaité')+rows.map(([l,a,b])=>pair(l,render(a),render(b))).join('')+pair('Total renseigné',total(1),total(2)):'')+line('À préserver',x.protect)+line('Compromis',x.trade)+line('Accords à trouver',x.agreement);
+    };
+    const sheets=()=>saved.map(d=>{
+      const v=j[jk(d)],b=v?.body;
+      const fields=(labels,values)=>labels.map((label,i)=>line(label,values[i]||'Non renseigné')).join('');
+      return fold(String(d.n).padStart(2,'0')+' | '+d.title,line('Note libre enregistrée',j['f'+d.n])+(b?.v===2?
+        fields(d.meta,b.meta)+b.rows.map((r,i)=>card(fields(d.cols,jrShow(d,r,i)))).join('')+fields(d.qs,b.answers)+
+        (v.history||[]).filter(h=>h.body?.v===2).map(h=>fold('Version du '+jrWhen(h.at),'<p>'+esc(jrFormat(d,h.body))+'</p>')).join(''):''));
+    }).join('');
+    const review=w=>{
+      const r=w.review||{};
+      return line('Ce qui a changé',r.change)+line('Ce qui a aidé ou freiné',r.obstacle)+line('Suite choisie',decisions[r.next])+line('Quand y revenir ?',r.revisit);
+    };
+    const challenge=(w,bilan=true)=>{
+      const entries=w.days.map((d,i)=>{
+        const status=stamp(w.start)+i*oneDay>stamp(snapshot.today)?'À venir':states[d.status]||'Non renseigné';
+        return line(full(w,i),status+(d.note?' — '+d.note:''));
+      }).join('');
+      const counts=Object.entries(states).map(([k,v])=>'<div><strong>'+w.days.filter(d=>d.status===k).length+'</strong>'+esc(v)+'</div>').join('');
+      return card('<h4>'+esc(w.what)+'</h4>'+msg(range(w))+line('Qui ?',w.who)+line('Pourquoi ?',w.why)+line('Quand ?',w.when)+line('Temps à dégager',w.source)+line('Signe attendu',w.sign)+line('En cas d’imprévu',w.backup)+
+        '<div class="pvCounts">'+counts+'</div>'+fold('Mes journées, dans l’ordre',entries)+
+        (w.baseline?fold('Au début du défi',matrixRecord(w.baseline)):'')+
+        (bilan&&review(w)?'<h4>Point d’étape</h4>'+review(w):''));
+    };
+    const matrix=x=>hasMatrix(x)?matrixTable(x):'';
+    const history=(x,title)=>{const output=matrix(x)+hours(x);return output?fold(title+' | '+dated(x.copiedAt||x.matrixAt,x.updated),output):''};
+    const report=()=>history(j,'Ma matrice et mes heures')+(seed?history(seed,'Ma première matrice'):'')+
+      (seed?.history||[]).map(x=>history(x,'Découverte')).join('')+versions.map(x=>history(x,'Copie')).join('')+
+      weeks.map(w=>fold(w.what+' | '+range(w),challenge(w))).join('');
+    const views={personality:profile,seed:()=>matrix(seed),firstDay:()=>first?challenge(first,false):'',
+      firstReview:()=>first&&review(first)?msg(first.what+' | '+range(first))+review(first):'',
+      life:()=>matrix(j),challenges:()=>more.map(w=>challenge(w)).join(''),hours:()=>hours(j),sheets,report};
+    const menu=(items,active,label)=>'<nav class="jnav" aria-label="'+label+'">'+Object.entries(items).map(([id,name])=>'<button type="button" data-pv="'+id+'" '+(id===active?'aria-current="page"':'')+'>'+esc(name)+'</button>').join('')+'</nav>';
+    function renderRead(group,tab){
+      const sub=sections[group],heading=sub?sub[tab]:navItems[group];
+      let body='';
+      if(group==='home'){
+        const links=[];
+        const link=(k,n,display)=>{if(display)links.push('<button type="button" data-pv="'+k+'" data-child="'+n+'">'+sections[k][n]+'<span aria-hidden="true"> →</span></button>')};
+        link('discover','personality',tests.length);link('discover','seed',hasMatrix(seed));link('discover','firstDay',first);link('discover','firstReview',first&&review(first));
+        link('life','life',hasMatrix(j));link('life','challenges',more.length);link('life','hours',hours(j));link('life','sheets',saved.length);
+        if(versions.length||seed?.history?.length)links.push('<button type="button" data-pv="report" data-child="report">Mon bilan et mes copies <span aria-hidden="true"> →</span></button>');
+        body=(weeks[0]?card(line('Dernier défi enregistré',weeks[0].what)+msg(range(weeks[0]))):'')+(links.length?'<h4>Rubriques renseignées</h4><div class="pvLinks">'+links.join('')+'</div>':'');
+      }else body=views[sub?tab:group]();
+      root.innerHTML=menu(navItems,group,'Mon parcours')+(sub?menu(sub,tab,navItems[group]):'')+'<h3 tabindex="-1">'+esc(heading)+'</h3>'+(body||msg('Aucune réponse enregistrée dans cette rubrique.'));
+      root.querySelectorAll('button[data-pv]').forEach(b=>b.onclick=()=>{
+        const main=b.closest('nav')===root.firstElementChild||!!b.dataset.child;
+        const g=main?b.dataset.pv:group;
+        renderRead(g,main?b.dataset.child||Object.keys(sections[g]||{})[0]:b.dataset.pv);
+        root.querySelector('h3').focus({preventScroll:true});root.closest('dialog').scrollTop=0;
+      });
+    }
+    renderRead('home');
+  };
+
   window.otvJourneyRows=journeyRows;
   const recordView=j=>journeyRows(j).map(([k,v])=>`<p class="jtext"><strong>${esc(k)}</strong><br>${esc(v)}</p>`).join('');
   const navItems={home:'Accueil',discover:'Découverte',life:'Approfondissement',report:'Mon bilan'};
@@ -3392,6 +3531,40 @@ function adminAvatar(container,r){
 function canOpenCoach(r){
   return role==='admin'&&adminData?.progressAvailable===true&&r.status==='active'&&!!r.key;
 }
+function offerParticipantView(target,r,dialog,request){
+  const button=elem('button','pvOpen','Voir comme le participant');
+  button.type='button';button.setAttribute('aria-haspopup','dialog');target.append(button);
+  const current=()=>request===coachRequest&&dialog.open&&button.isConnected&&canOpenCoach(r)&&adminData.rows.includes(r);
+  button.onclick=async()=>{
+    if(!current()||button.disabled||$('participantRead'))return;
+    button.disabled=true;
+    const status=$('coachStatus');status.textContent='Vérification de l’accès…';
+    try{
+      const fresh=await rpc('coaching',{key:r.key});
+      if(!current())return;
+      if(fresh?.fullAccess!==true){
+        clearCoach();status.textContent='Suivi personnalisé inactif.';return;
+      }
+      status.textContent='';
+      const view=elem('dialog','',''),head=elem('div','line',''),content=elem('div','','');
+      view.id='participantRead';view.setAttribute('aria-label','Vue participant en lecture seule');
+      const quit=elem('button','plain','Retour au suivi');quit.type='button';
+      const id=elem('div','','');id.append(elem('small','','VUE PARTICIPANT | LECTURE SEULE'),elem('strong','',r.name||'Profil individuel'));
+      head.append(id,quit);view.append(head,elem('p','quiet','Tu consultes les réponses enregistrées et partagées. Les brouillons et les notes privées restent hors de cette vue.'),content);
+      quit.onclick=()=>view.close();
+      view.onclose=()=>{view.remove();if(current())button.focus()};
+      window.otvParcoursLecture(content,fresh);
+      target.append(view);view.showModal();
+    }catch(e){
+      if(current()){
+        $('participantRead')?.remove();
+        if(/inactif|indisponible|refusé|expirée/.test(e.message||''))clearCoach();
+        status.textContent='Vue indisponible. Rouvre le profil pour vérifier l’accès.';
+      }
+    }finally{if(current())button.disabled=false}
+  };
+}
+
 async function openCoach(r){
   if(!canOpenCoach(r)||!adminData.rows.includes(r))return;
   clearCoach();const request=coachRequest,dialog=$('coaching');
@@ -3406,6 +3579,7 @@ async function openCoach(r){
     const target=$('coachBody'),P=window.personality3q;
     const add=(node,label,value)=>{if(value){node.append(elem('p','',label+' : '+value))}};
     if(!result.fullAccess){target.append(elem('p','','Suivi personnalisé inactif.'));return}
+    offerParticipantView(target,r,dialog,request);
     answerButton(r,target);
     carnetPrive(target,r,dialog,request);
     const appendJourney=(root,j,label)=>{
