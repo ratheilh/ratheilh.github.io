@@ -137,8 +137,8 @@ dialog .line{margin-top:26px}
 #suivi .jsheet small{margin-left:.45rem}
 @container (max-width:660px){#suivi .jsheet p{text-align:start;hyphens:none} #suivi .jrRow textarea{min-height:72px} #suivi .jrRow .jr-del{width:auto;padding:8px}}
 
-#suivi .jnav{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}#suivi .jnav button:nth-child(n){grid-column:auto;overflow-wrap:anywhere}#suivi .jnav+.jnav{background:#fff;border:1px solid #d4e0d9;margin-bottom:22px}#suivi .tree26 ul{padding-left:1rem;border-left:2px solid #287956;overflow-wrap:anywhere}#suivi .bars26 span{display:grid;grid-template-columns:1fr 1fr;align-items:center}#suivi .bars26 progress{accent-color:#006555;width:100%}#suivi .bars26 span+span progress{accent-color:#aa4820}#suivi .days26{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;list-style:none;padding:0}#suivi .days26 li{padding:6px;background:#eff7f3;border-radius:5px}
-@media(max-width:810px){#suivi .jnav{grid-template-columns:repeat(2,minmax(0,1fr))}#suivi .jnav button:nth-child(n){font-size:clamp(.8rem,3.7vw,.95rem);padding:9px 1px}}@media(max-width:380px){#suivi .jnav{grid-template-columns:1fr}}
+#suivi .tree26 ul{padding-left:1rem;border-left:2px solid #287956;overflow-wrap:anywhere}#suivi .bars26 span{display:grid;grid-template-columns:1fr 1fr;align-items:center}#suivi .bars26 progress{accent-color:#006555;width:100%}#suivi .bars26 span+span progress{accent-color:#aa4820}#suivi .days26{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;list-style:none;padding:0}#suivi .days26 li{padding:6px;background:#eff7f3;border-radius:5px}
+
 #suivi .why26{text-align:center;overflow-wrap:anywhere;padding:12px;border:1px solid #d1e1d9;border-radius:16px}#suivi .why26 p{margin:0;background:#edf5ed;border-radius:10px;padding:12px;text-align:center}#suivi .why26>b{color:#00554b}#suivi .why26 p:last-child{background:#fdf2e6}#suivi .why26 ul{list-style:none;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0;padding:0}#suivi .why26 li{min-width:100px;flex:1;background:#f7f5ef;border-radius:8px;padding:10px}#suivi .why26 strong{display:block}#suivi .why26 .fork{display:block;border:solid #287956;border-width:0 2px 2px;width:50%;height:12px;margin:auto}#suivi .why26 i{display:block;height:12px;margin:auto;width:2px;background:#287956}
 </style>
 <style>
@@ -415,7 +415,7 @@ dialog .line{margin-top:26px}
 #suivi h2{font-size:clamp(1.3rem,3vw,1.65rem)}
 #suivi h3{font-size:1.12rem}
 #suivi .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
-#suivi .head{padding:24px 0 34px}
+#suivi .head{padding:18px 0 16px}
 #suivi .brand{font:700 1.25rem var(--ser);color:var(--pin);white-space:nowrap}
 #suivi .email{font-size:.875rem;color:var(--muted);max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #suivi :is(button,input,select,textarea){appearance:none;box-shadow:none;font:inherit;border:1px solid var(--line);border-radius:10px;min-height:44px;max-width:100%;margin:0;padding:10px 13px;color:inherit;background:#fff;letter-spacing:normal}
@@ -539,7 +539,7 @@ dialog .line{margin-top:26px}
 @media(max-width:780px){
  #suivi .split{grid-template-columns:minmax(0,1fr);gap:16px}
  #suivi .scene svg{max-height:92px;object-fit:cover;object-position:50% 57%}
- #suivi .head{padding:14px 0 20px}
+ #suivi .head{padding:12px 0}
  #suivi .email{display:none}
  #suivi .scene.week svg{display:none}
  #suivi .lead{margin-bottom:12px}
@@ -606,7 +606,11 @@ dialog .line{margin-top:26px}
 #coachBody li{margin:5px 0;overflow-wrap:anywhere}
 @media(max-width:780px){#suivi .profile-grid{grid-template-columns:1fr}}
 #suivi .jnav,#suivi .jtools,#suivi .jpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#suivi .jnav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;background:#e7f0e9;border-radius:14px;margin:0 0 22px}
+#suivi .jnav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#e7f0e9;border-radius:14px;margin:0 0 14px}
+#suivi .jnav:has(+.jnav){margin-bottom:6px}
+#suivi .jnav+.jnav{background:#fff;border:1px solid #d4e0d9}
+#suivi .jnav+.stack>.kicker+h1{margin-top:6px}
+#suivi .jnav button{min-width:0;hyphens:none;overflow-wrap:anywhere}
 #suivi .jnav button{background:transparent;border-color:transparent;padding:8px 3px}
 #suivi .jnav [aria-current=page],#suivi .jnav button[aria-current=page]:enabled:hover{background:var(--pin);color:#fff}
 #suivi .jtools{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -671,7 +675,7 @@ dialog .line{margin-top:26px}
  #suivi .jbudget>:nth-child(4n){font-size:.74rem}
  #suivi fieldset:has([name=status]) .options{grid-template-columns:1fr 1fr}
 }
-@media(max-width:780px){#suivi .jnav{grid-template-columns:repeat(6,minmax(0,1fr))}#suivi .jnav button{grid-column:span 2;line-height:1.2;overflow-wrap:normal}#suivi .jnav button:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:840px){#suivi .jnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;margin-bottom:12px;font-size:clamp(.8125rem,4vw,1rem)}#suivi .jnav button{line-height:1.2;padding:7px 1px}}
 #suivi .life-guide{border:1px solid #b6d4c5;border-radius:14px;padding:clamp(15px,2.5vw,24px);background:#edf5f0}
 #suivi .life-guide h2{font-size:1.32rem}
 #suivi .life-guide p{margin:9px 0}
