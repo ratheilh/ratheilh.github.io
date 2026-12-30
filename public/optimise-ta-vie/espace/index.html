@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-QIyYuewhO675NGVWJkKAseLZYGmxqNzWNnoZRkmzuHI=' 'sha256-T+nKUMFMTFf6MV0YcfsJ6DdybqTTnHD/kRZ2bzCs5Co='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-7p14yCQWAPBloT/ZngYa1JhHf/0Yar2cSo0Volx6Lf8=' 'sha256-T+nKUMFMTFf6MV0YcfsJ6DdybqTTnHD/kRZ2bzCs5Co='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -576,9 +576,10 @@ dialog .line{margin-top:26px}
 #suivi .gauge span{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--pin);box-shadow:0 0 0 2px white}
 #suivi .poles{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--muted)}
 #suivi .profile-radar svg,#coachBody .profile-radar svg{display:block;width:100%;height:auto;max-width:340px;margin:auto}
-#suivi .profile-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
-#suivi .profile-cards article{border-radius:14px;border:1px solid #dfe6e1;padding:14px}
-#suivi .profile-cards p{margin-top:8px}
+#suivi .profile-cards{display:grid;grid-template-columns:minmax(0,1fr);margin-top:4px;border:1px solid #dfe6e1;border-radius:14px;background:#f8fbf9}
+#suivi .panel .profile-cards p{margin:0;padding:12px clamp(12px,2vw,20px);text-align:left;hyphens:none;line-height:1.55;overflow-wrap:anywhere}
+#suivi .profile-cards p+p{border-top:1px solid #dfe6e1}
+#suivi .profile-cards strong{color:#004d46}
 #coaching{width:min(95%,760px);max-width:none;max-height:90svh;overflow:auto}
 
 #coachName,.cn{overflow-wrap:anywhere}
@@ -956,7 +957,7 @@ questions:["Lorsque je rencontre de nouvelles personnes, j’engage spontanémen
   "Quand je dois terminer un travail, je me laisse souvent distraire par d’autres activités.",
   "Après une journée difficile, j’arrive généralement à me détendre.",
   "Lorsque j’apprends quelque chose de nouveau, je cherche spontanément à en savoir davantage."],
-dimensions:[["social", "Aisance sociale", "Extraversion", "Réservé", "Expressif", "Dans quelles situations les échanges me donnent-ils de l’énergie ?"], ["empathy", "Coopération et empathie", "Agréabilité", "Plus critique", "Plus conciliant", "Est-ce que j’arrive à exprimer mes désaccords tout en écoutant ?"], ["order", "Organisation et rigueur", "Conscienciosité", "Plus spontané", "Plus organisé", "Quelles routines m’aident déjà à tenir mes engagements ?"], ["stability", "Stabilité émotionnelle", "Stabilité émotionnelle", "Plus sensible au stress", "Plus stable face au stress", "Quelles situations me demandent le plus d’effort pour rester calme ?"], ["curiosity", "Curiosité et imagination", "Ouverture / imagination", "Plus concret", "Plus imaginatif", "Quelle idée ou activité nouvelle aimerais-je explorer ?"]],
+dimensions:[["social", "Aisance sociale", "Extraversion", "Réservé", "Expressif", "ma tendance à rechercher les échanges et à prendre la parole, ou à privilégier le calme et les moments de solitude."], ["empathy", "Coopération et empathie", "Agréabilité", "Plus critique", "Plus conciliant", "ma manière de prendre en compte les autres, d’exprimer mes désaccords et de rechercher des compromis."], ["order", "Organisation et rigueur", "Conscienciosité", "Plus spontané", "Plus organisé", "ma tendance à planifier, à respecter mes engagements et à aller au bout de ce que j’entreprends."], ["stability", "Stabilité émotionnelle", "Stabilité émotionnelle", "Plus sensible au stress", "Plus stable face au stress", "ma manière de réagir aux tensions, aux imprévus et aux situations stressantes."], ["curiosity", "Curiosité et imagination", "Ouverture / imagination", "Plus concret", "Plus imaginatif", "mon intérêt pour les idées nouvelles, les expériences différentes et les possibilités créatives."]],
 order:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,25,27,29,22,24,26,28,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50],
 response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en désaccord','Plutôt d’accord','Tout à fait d’accord'],
   answerKey:'1 = Pas du tout d’accord, 5 = Tout à fait d’accord.',
@@ -2230,7 +2231,7 @@ function defiPlan_(previous,today,duration) {
     history+caution+
     '<div class="profile-grid"><section><h2>Les cinq dimensions</h2>'+P.dimensions.map(a=>{const v=r.scores[a[0]];return '<div class="profile-dim"><div class="score-head"><strong title="'+esc(a[2])+'">'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" role="img" aria-label="'+esc(a[1]+': '+scoreText(v))+'"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></div>'}).join('')+'</section><section class="profile-radar"><h2>Vue radar</h2>'+P.radar(r.scores)+'</section></div>'+
     '<div class="row">'+afterProfile()+'</div>'+
-    '<h2>Mes pistes de réflexion</h2><div class="profile-cards">'+P.dimensions.map(a=>'<article><strong>'+esc(a[1])+'</strong><p>'+esc(a[5])+'</p></article>').join('')+'</div>'+
+    '<h2>Comprendre les cinq dimensions de ma personnalité</h2><div class="profile-cards">'+P.dimensions.map(a=>'<p><strong>'+esc(a[1])+' :</strong> '+esc(a[5])+'</p>').join('')+'</div>'+
     '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2><p>Pense à une situation où ce résultat te ressemble et à une autre où tu agis autrement. Si tu refais le test, précise ce qui a changé dans tes journées depuis la dernière fois.</p>'+
     field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'',800)+
     '<button type="submit" class="main">Enregistrer</button></form><details><summary>Relire les réponses enregistrées</summary><p>Tu retrouves ici les notes que tu as choisies. Pour calculer une dimension, certaines réponses se lisent en sens inverse. Par exemple, un 5 compte alors pour 1.</p><p class="quiet"><small>'+esc(P.answerKey)+'</small></p>'+P.forProfile(r).map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.rawAnswer(r.answers,n))+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire (50 affirmations)')+'</div>';
