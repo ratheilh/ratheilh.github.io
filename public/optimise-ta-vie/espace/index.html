@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-7p14yCQWAPBloT/ZngYa1JhHf/0Yar2cSo0Volx6Lf8=' 'sha256-T+nKUMFMTFf6MV0YcfsJ6DdybqTTnHD/kRZ2bzCs5Co='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-7p14yCQWAPBloT/ZngYa1JhHf/0Yar2cSo0Volx6Lf8=' 'sha256-dm+n/dUdHshNsLeFW9/na51zsq+7Qi/buZntj/zMUgY='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -3301,9 +3301,12 @@ function carnetPrive(target,r,dialog,request){
   const panel=elem('details','cn',''),head=elem('summary','','Carnet de suivi privé');
   const state=elem('div','cnStatus',''),body=elem('div','','');
   state.setAttribute('role','status');state.tabIndex=-1;
-  panel.append(head,elem('small','','Seul l’administrateur peut lire ce carnet. Tu choisis les notes à envoyer par e-mail.'),state,body);
+  panel.append(head,elem('small','','Les notes privées restent dans le carnet. Pour écrire au participant, crée un brouillon. Seule ta confirmation envoie un e-mail.'),state,body);
   target.append(panel);
-  let data,busy=false,dirty=false;
+  let data,busy=false,dirty=false,section='all';
+  function category(n){
+    return ['private','draft','legacy'].includes(n.kind)?n.kind:'unknown';
+  }
   const active=()=>role==='admin'&&dialog.open&&coachRequest===request&&panel.isConnected;
   const date=at=>new Date(at).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
   function msg(text,error=false){state.classList.toggle('error',error);state.textContent=text}
@@ -3324,6 +3327,7 @@ function carnetPrive(target,r,dialog,request){
       const res=await rpc('carnet',{op,key:r.key,version:data?.version,scope:data?.scope,...params});
       if(!active())return;
       if(op==='preview'){preview(res,params.id);return}
+      if(!res||res.kindsVersion!==1)throw new Error('Le serveur du carnet doit être mis à jour.');
       data=res;
       if(op==='send'&&Number.isInteger(res.quota)){
         adminData.quota=res.quota;
@@ -3351,20 +3355,32 @@ function carnetPrive(target,r,dialog,request){
   function listing(){
     dirty=false;mark();msg('');body.replaceChildren();
     head.textContent='Carnet de suivi privé ('+data.items.length+')';
-    body.append(actions(button('Ajouter une note',()=>write(),''),button('Actualiser',reload)));
+    const types={private:'Notes privées',draft:'Messages au participant',legacy:'Anciennes notes',unknown:'Notes sans catégorie'};
+    if(!data.items.some(n=>category(n)===section))section='all';
+    const filters=actions();
+    for(const [value,label] of Object.entries({all:'Tout',...types})){
+      const total=data.items.filter(n=>value==='all'||category(n)===value).length;
+      if(!total)continue;
+      const filter=button(label+' ('+total+')',()=>{section=value;listing();focus(head)},section===value?'':'plain');
+      filter.setAttribute('aria-pressed',String(section===value));filters.append(filter);
+    }
+    body.append(actions(button('Ajouter une note privée',()=>write(null,'private'),''),button('Rédiger un message',()=>write(null,'draft')),button('Actualiser',reload)),filters);
     if(!data.items.length)body.append(elem('p','','Aucune note pour le moment.'));
     for(const n of data.items){
+      const kind=category(n);
+      if(section!=='all'&&section!==kind)continue;
       const post=elem('article','','');
+      post.append(elem('small','',kind==='draft'?(n.sent?.same?'Message envoyé':n.uncertain?'Message à vérifier':'Brouillon pour le participant'):kind==='private'?'Note privée | Aucun envoi possible':kind==='legacy'?'Ancienne note | Catégorie non précisée':'Catégorie inconnue | Envoi bloqué'));
       post.append(elem('strong','',date(n.at)));
       if(n.edited)post.append(elem('small','','Modifiée le '+date(n.edited)));
       post.append(elem('p','cnText',n.text));
       if(n.sent)post.append(elem('small','',(n.sent.same?'Envoyée le ':'Version précédente envoyée le ')+date(n.sent.at)));
       if(n.uncertain)post.append(elem('strong','','Envoi non confirmé. Vérifie les messages envoyés du compte d’expédition avant toute autre action. Pour éviter un doublon, cette note ne peut pas être renvoyée depuis le carnet.'));
-      else if(!n.sent?.same)post.append(elem('small','',n.sent?'Modifications non envoyées.':'Version privée'));
+      else if(!n.sent?.same&&kind!=='private')post.append(elem('small','',n.sent?'Modifications non envoyées.':'Non envoyé'));
       const bar=actions();
       if(!n.uncertain){
         bar.append(button('Modifier',()=>write(n)));
-        if(!n.sent?.same)bar.append(button('Préparer l’envoi',()=>query('preview',{id:n.id})));
+        if((kind==='draft'||kind==='legacy')&&!n.sent?.same)bar.append(button('Préparer l’envoi',()=>query('preview',{id:n.id})));
       }
       bar.append(button('Supprimer',()=>{
         if(confirm('Supprimer cette note du carnet ? Un e-mail déjà envoyé restera chez le destinataire.'))query('delete',{id:n.id,confirm:true});
@@ -3372,14 +3388,17 @@ function carnetPrive(target,r,dialog,request){
       post.append(bar);body.append(post);
     }
   }
-  function write(n){
-    msg('');const input=elem('textarea','',''),label=elem('label','',n?'Modifier cette note':'Nouvelle note privée'),count=elem('small','','');
+  function write(n,kind=category(n)){
+    msg('');const input=elem('textarea','',''),label=elem('label','',kind==='draft'?'Message au participant | Brouillon privé':kind==='private'?'Note privée | Aucun envoi possible':'Modifier cette note'),count=elem('small','','');
     input.id='cnText';input.maxLength=2000;label.htmlFor=input.id;input.autocomplete='off';input.spellcheck=false;
     input.value=n?.text||'';
-    const save=button('Enregistrer',()=>query(n?'edit':'create',{text:input.value,id:n?.id}),'');
+    const save=button(kind==='draft'?'Enregistrer le brouillon':'Enregistrer',()=>{
+      section=kind;
+      query(n?'edit':'create',{text:input.value,id:n?.id,...(n?{}:{kind})});
+    },'');
     input.oninput=()=>{dirty=input.value!==(n?.text||'');mark();save.disabled=!input.value.trim()||input.value.trim()===n?.text;count.textContent=input.value.length+' / 2 000 caractères'};
     input.oninput();
-    body.replaceChildren(label,input,count,actions(save,button('Annuler',()=>{listing();focus(head)})));
+    body.replaceChildren(label,elem('small','','L’enregistrement ne déclenche aucun e-mail.'),input,count,actions(save,button('Annuler',()=>{listing();focus(head)})));
     focus(input);
   }
   function preview(m,id){
