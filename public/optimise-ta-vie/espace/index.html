@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-ZvPPAjS2rAVTu+0NtGuMcDYvIwWCi6bYE26bq91pkgI=' 'sha256-T+nKUMFMTFf6MV0YcfsJ6DdybqTTnHD/kRZ2bzCs5Co='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-qnvKeAsmSy107DJa3Z1wz9VpCbKk8dDqZNZqmerRSR4=' 'sha256-QIyYuewhO675NGVWJkKAseLZYGmxqNzWNnoZRkmzuHI=' 'sha256-T+nKUMFMTFf6MV0YcfsJ6DdybqTTnHD/kRZ2bzCs5Co='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -1137,6 +1137,28 @@ function defiPlan_(previous,today,duration) {
     for(const [k,value] of Object.entries({what:g.step,when:g.slot,source:g.source,sign:'',backup:''}))f.elements[k].value=value||'';
     markDraft(f);f.elements.what.focus();
   }
+  async function proposeFirstGesture(){
+    if(mode!=='start'||!participating()||data.weeks.length||!vault?.key||vault.unreadable||draftFor('start/first'))return;
+    const session=sequence,form=host.querySelector('form[data-task="start"]'),v=vault;
+    const field=form?.elements.namedItem('what');
+    if(!field||form.draftId!=='start/first')return;
+    try{
+      const path=v.prefix+asBase64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('start/first'))));
+      const untouched=()=>session===sequence&&vault===v&&mode==='start'&&participating()&&!data.weeks.length&&
+        host.contains(form)&&!saving&&!form.conflict&&!form.dataset.edited&&!field.value&&!field.disabled&&
+        !draftFor('start/first')&&localStorage.getItem(path)===null&&JSON.stringify(capture(form))===form.base;
+      if(!untouched())return;
+      const result=await window.saveTracking('firstGesture',{});
+      if(!untouched()||typeof result?.what!=='string'||!result.what.trim()||result.what.length>field.maxLength)return;
+      field.value=result.what;
+      const tip=document.createElement('small');
+      tip.className='quiet';tip.id='firstGestureSource';tip.setAttribute('role','status');
+      tip.textContent='Tu avais proposé ce geste lors de ta candidature. Tu peux le conserver, le préciser ou en choisir un autre.';
+      field.closest('label').after(tip);field.setAttribute('aria-describedby',tip.id);
+      field.addEventListener('input',()=>{tip.remove();field.removeAttribute('aria-describedby')},{once:true});
+    }catch(_){/* La saisie manuelle reste disponible. */}
+  }
+
   function startView(){
     const last=data.weeks[0],prior=last&&['keep','adjust','pause'].includes(last.review.next)?last:lifeReady()?{who:life().m01,why:life().m21}:{};
     const plan=planFor('7'), tomorrow=plan.start>data.today;
@@ -2232,6 +2254,7 @@ function defiPlan_(previous,today,duration) {
       });
     }
     restoreDrafts();
+    proposeFirstGesture();
     measureHours();
     host.dispatchEvent(new Event("tracker-rendered"));
     if(message){say(message);if(message.includes('Confirmation du serveur')&&mode!=='sheets')host.querySelector('.notice')?.scrollIntoView({block:'nearest'})}
