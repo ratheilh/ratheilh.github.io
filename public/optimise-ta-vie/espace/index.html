@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-ef8bu9tIsULIEThS61H+664G+UjwEf733dTWpKbFtTA='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-FA2xRUCDJZ5BRTQ/Agj1l2Md4xhhdyg7nLykDepFx1o='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -140,6 +140,7 @@ dialog .line{margin-top:26px}
 #suivi .tree26 ul{padding-left:1rem;border-left:2px solid #287956;overflow-wrap:anywhere}#suivi .bars26 span{display:grid;grid-template-columns:1fr 1fr;align-items:center}#suivi .bars26 progress{accent-color:#006555;width:100%}#suivi .bars26 span+span progress{accent-color:#aa4820}#suivi .days26{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;list-style:none;padding:0}#suivi .days26 li{padding:6px;background:#eff7f3;border-radius:5px}
 
 #suivi .why26{text-align:center;overflow-wrap:anywhere;padding:12px;border:1px solid #d1e1d9;border-radius:16px}#suivi .why26 p{margin:0;background:#edf5ed;border-radius:10px;padding:12px;text-align:center}#suivi .why26>b{color:#00554b}#suivi .why26 p:last-child{background:#fdf2e6}#suivi .why26 ul{list-style:none;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0;padding:0}#suivi .why26 li{min-width:100px;flex:1;background:#f7f5ef;border-radius:8px;padding:10px}#suivi .why26 strong{display:block}#suivi .why26 .fork{display:block;border:solid #287956;border-width:0 2px 2px;width:50%;height:12px;margin:auto}#suivi .why26 i{display:block;height:12px;margin:auto;width:2px;background:#287956}
+#bouton31{justify-content:flex-end;margin:.7rem 0}#chat31{width:min(94vw,640px);max-width:94vw;max-height:92vh;max-height:92dvh;padding:clamp(16px,4vw,28px);overflow:auto}#chat31 .line{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.4rem}#chat31 h2,#chat31 h3{margin:.45em 0}#chat31 p,#chat31 small,#chat31 strong,#chat31 label{display:block;text-align:left;hyphens:none;white-space:pre-wrap;overflow-wrap:anywhere}#chat31 small{color:#42605a;line-height:1.5}#chat31 textarea{width:100%;min-height:6rem;font-size:1rem}#chat31 button{max-width:100%;white-space:normal;margin:.6rem 0}#chat31 input{width:auto}#apercu31,#historique31 article{padding:1rem;background:#f0f6f3;border-radius:12px;margin:.7rem 0}#json31{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;font:14px/1.5 monospace}#historique31 strong{margin:.4rem 0}#historique31 p{margin:0}#etat31{color:#30574f;font-size:.94rem}
 </style>
 <style>
 #prefPanel{width:min(94vw,580px);max-width:94vw;max-height:90vh;max-height:90dvh;background:#fff;border:1px solid #c9dcd6;color:#193632;border-radius:18px;padding:0 18px 14px;overscroll-behavior:contain;overflow-y:auto;overflow-wrap:anywhere}
@@ -254,6 +255,24 @@ dialog .line{margin-top:26px}
 </main>
 <main id="office" hidden>
 <header><span class="wordmark">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></span><button class="exit plain">Déconnexion</button></header>
+<div class="line" id="bouton31"><button class="secondary" id="ouvrir31" type="button" aria-haspopup="dialog">Dialogue privé avec Claude</button></div>
+<dialog id="chat31" aria-labelledby="titre31">
+<div class="line"><h2 id="titre31">Dialogue privé</h2><button class="plain" id="fermer31" type="button">Fermer</button></div>
+<p>Anthropic reçoit la question que tu confirmes et peut la conserver. Aucun dossier, historique ni document du programme n’est joint.</p>
+<label for="question31">Ta question générale</label>
+<textarea id="question31" rows="3" maxlength="600" autocomplete="off" spellcheck="false" placeholder="Par exemple, comment organiser une réunion de dix minutes ?"></textarea>
+<small>600 caractères maximum. Utilise uniquement des situations fictives, sans nom, confidence ni texte inédit.</small>
+<button type="button" id="voir31">Vérifier avant envoi</button>
+<div id="apercu31" hidden>
+<strong>Contenu exact destiné à Anthropic</strong><pre id="json31"></pre>
+<label><input type="checkbox" id="confirmer31"> J’ai vérifié ce contenu et retiré toute information privée ou inédite.</label>
+<button type="button" id="valider31" disabled>Envoyer à Claude</button>
+</div>
+<p id="etat31" role="status"></p>
+<h3>Échanges récents</h3><small>Jusqu’à trois échanges conservés dans le projet, accessibles à ses éditeurs. Vérifie les réponses avant de les utiliser.</small>
+<div id="historique31"></div>
+</dialog>
+
 <p class="label">Administration</p><h1>Les candidatures</h1>
 <p>Consulte les candidatures et choisis qui inviter. Seules les personnes invitées reçoivent la brochure et les instructions pour créer leur compte. <a id="formResponses" target="_blank" rel="noopener noreferrer">Ouvrir Google Forms</a></p>
 <p id="syncState" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -2581,7 +2600,7 @@ function auth(page){
   message();
 }
 function reset(){
-  portraitClear();prefReset();
+  close31();portraitClear();prefReset();
   clearTimeout(syncTimer);syncJob=null;$('syncState').textContent='';
   if($('booking').open)$('booking').close();
   clearBooking();
@@ -3472,6 +3491,59 @@ function forgetApplications(){
   if($('application').open)$('application').close();
   $('applicationData').replaceChildren();$('applicationName').textContent='';
 }
+const chat31=$('chat31'),q31=$('question31'),status31=$('etat31'),preview31=$('apercu31'),approve31=$('valider31'),confirm31=$('confirmer31'),history31=$('historique31');
+let seq31=0,proof31='',busy31=false;
+function invalidate31(){
+  seq31++;proof31='';preview31.hidden=true;confirm31.checked=false;approve31.disabled=true;$('json31').textContent='';status31.textContent='';
+}
+function close31(){
+  invalidate31();q31.value='';history31.replaceChildren();if(chat31.open)chat31.close();
+}
+function display31(data){
+  history31.replaceChildren();
+  for(const row of data.rows.slice().reverse()){
+    const box=elem('article','','');
+    box.append(elem('small','',new Date(row.at).toLocaleString('fr-FR')),elem('strong','',row.q),elem('p','',row.a));
+    history31.append(box);
+  }
+  const s=data.last;
+  if(!s)return;
+  status31.textContent=s.state==='done'?'Dernière réponse | '+s.input+' jetons en entrée et '+s.output+' en sortie | '+(s.cost/1000000).toFixed(6)+' $ estimés':s.state==='quota'?'Quota Anthropic atteint. Aucun nouvel essai automatique.':s.state==='pending'?'Appel en cours ou à vérifier. Rouvre cette fenêtre pour vérifier son état.':'Réponse indisponible ou incomplète. Aucun nouvel essai automatique.';
+}
+async function talk31(op){
+  if(!adminSession()||busy31||!chat31.open)return;
+  const p={op};
+  if(op!=='read'){
+    p.question=q31.value.trim();
+    if(!p.question){q31.focus();status31.textContent='Écris une question générale.';return}
+  }
+  if(op==='ask'){
+    if(!proof31||!confirm31.checked)return;
+    p.confirm=true;p.proof=proof31;
+  }
+  invalidate31();const id=seq31;
+  busy31=true;$('ouvrir31').disabled=true;const controls=[q31,$('voir31')];controls.forEach(x=>x.disabled=true);
+  status31.textContent=op==='ask'?'Claude prépare une réponse…':'Vérification…';
+  let timer;
+  try{
+    const d=await Promise.race([rpc('dialogue31',p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Délai dépassé.')),30000)})]);
+    if(!adminSession()||!chat31.open||seq31!==id)return;
+    status31.textContent='';
+    if(op==='preview'){
+      $('json31').textContent=d.packet;proof31=d.proof;preview31.hidden=false;confirm31.focus();
+    }else{
+      display31(d);
+      if(op==='ask'&&d.last?.state==='done'){q31.value='';history31.scrollIntoView({block:'nearest'})}
+    }
+  }catch(e){
+    if(adminSession()&&chat31.open&&id===seq31)status31.textContent=op==='ask'&&/Connexion interrompue|Délai dépassé/.test(e.message)?'Résultat incertain. Consulte les échanges avant de réessayer.':e.message;
+  }finally{clearTimeout(timer);busy31=false;controls.forEach(x=>x.disabled=false);$('ouvrir31').disabled=false}
+}
+$('ouvrir31').onclick=()=>{if(!adminSession()||busy31)return;close31();chat31.showModal();chat31.scrollTop=0;talk31('read')};
+$('fermer31').onclick=close31;chat31.oncancel=close31;
+q31.oninput=invalidate31;confirm31.onchange=()=>approve31.disabled=!confirm31.checked;
+$('voir31').onclick=()=>talk31('preview');approve31.onclick=()=>talk31('ask');
+
 function adminSession(){return role==='admin'&&!!token&&!!adminData&&!$('office').hidden&&Date.now()<deadline}
 $('forgetAnswers').onclick=()=>{forgetApplications();if(adminData)list()};
 $('loadAnswers').onclick=async()=>{
