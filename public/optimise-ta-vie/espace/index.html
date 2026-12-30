@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-7p14yCQWAPBloT/ZngYa1JhHf/0Yar2cSo0Volx6Lf8=' 'sha256-dm+n/dUdHshNsLeFW9/na51zsq+7Qi/buZntj/zMUgY='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-ef8bu9tIsULIEThS61H+664G+UjwEf733dTWpKbFtTA='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -1103,7 +1103,7 @@ function defiPlan_(previous,today,duration) {
       ${field(stepName(i,'step'),'Quel geste vais-je essayer ?',g.step,'Ex. Dessiner deux fois vingt minutes')}
       ${field(stepName(i,'slot'),'Quand et où ?',g.slot,'Ex. Lundi et mercredi après le dîner, à table')}
       ${field(stepName(i,'source'),'Quel temps dégager et comment ?',g.source,'Ex. Remplacer vingt minutes de téléphone ces deux soirs')}
-      ${btn('dropGesture','Retirer le geste '+(i+1),'link')}</fieldset>`).join('');
+      ${list.length>1?btn('dropGesture','Retirer le geste '+(i+1),'link'):''}</fieldset>`).join('');
   }
   function readSteps(f){
     return Array.from(f.querySelectorAll('.gesture'),(el,i)=>Object.fromEntries(stepNames.map(k=>[k,f.elements[stepName(i,k)].value])));
@@ -1115,7 +1115,7 @@ function defiPlan_(previous,today,duration) {
       list.push({});
     }else{
       const index=[...box.children].indexOf(b.closest('.gesture'));
-      if(index<0||!confirm('Retirer le geste '+(index+1)+' de cette liste ? Enregistre ensuite la matrice pour confirmer. Tes défis resteront intacts.'))return;
+      if(list.length<=1||index<0||!confirm('Retirer le geste '+(index+1)+' de cette liste ? Enregistre ensuite la matrice pour confirmer. Tes défis resteront intacts.'))return;
       list.splice(index,1);
     }
     box.innerHTML=gestureRows(list);
@@ -1167,7 +1167,7 @@ function defiPlan_(previous,today,duration) {
       <div class="scene"><div>
         <p class="kicker">Qui ? Quoi ? Pourquoi ?</p>
         <h1>${last?'Mon prochain défi':'Mon premier défi'}</h1>
-        <p>${!last?'Choisis un geste pour les sept prochains jours. Tu pourras préciser ton souhait à plus long terme quand « Ma vie » sera accessible.':
+        <p>${!last?'Choisis un geste pour les sept prochains jours. Tu pourras préciser ton souhait à plus long terme quand « Approfondissement » sera accessible.':
           last.review.next==='pause'?'Tu peux reprendre quand tu le souhaites. Rien ne démarre tant que tu n’as pas validé ce nouveau défi.':
           last.review.next==='rethink'?'Relis ta matrice et choisis un geste adapté à ton souhait actuel.':
           last.review.next==='new'?'Tu as choisi de changer de geste. Quel petit pas as-tu envie de faire maintenant ?':
@@ -1399,7 +1399,7 @@ function defiPlan_(previous,today,duration) {
     const current=advanced?'life':mode==='home'||mode==='report'?mode:mode.startsWith('personality')||['start','day','review','seed','firstReview'].includes(mode)?'discover':'life';
     const child=mode==='seed'?'seed':mode.startsWith('personality')?'personality':mode==='firstReview'||mode==='review'&&!advanced?'firstReview':['start','day'].includes(mode)&&!advanced?'firstDay':advanced?'challenges':mode.startsWith('matrix')?'life':mode;
     const menu=(items,active,label,locked=false)=>'<nav class="jnav" aria-label="'+label+'">'+Object.entries(items).map(([k,v])=>'<button type="button" data-go="j-'+k+'" '+(k===active?'aria-current="page"':'')+(locked?' disabled':'')+'>'+v+'</button>').join('')+'</nav>';
-    return menu(navItems,current,'Mon parcours')+(current==='discover'?menu({personality:'Ma personnalité',seed:'Ma première matrice',firstDay:'Mon premier défi',firstReview:'Mon premier bilan'},child,'Découverte'):current==='life'?menu({life:'Ma matrice 3?',challenges:'Mes défis',hours:'Mes 168 heures',sheets:'Mes 20 fiches'},child,'Ma vie',!lifeReady()):'')
+    return menu(navItems,current,'Mon parcours')+(current==='discover'?menu({personality:'Ma personnalité',seed:'Ma première matrice',firstDay:'Mon premier défi',firstReview:'Mon premier bilan'},child,'Découverte'):current==='life'?menu({life:'Ma matrice 3?',challenges:'Mes défis',hours:'Mes 168 heures',sheets:'Mes 20 fiches'},child,'Approfondissement',!lifeReady()):'')
   };
   function matrixEntry(j,examples=false){
     const cols=['Ma vie actuelle','Ma vie souhaitée'];
@@ -1410,9 +1410,9 @@ function defiPlan_(previous,today,duration) {
   }
   const seedView=()=>{
     const j=life().firstMatrix||{};
-    return '<div class="stack">'+heading3('Découverte','Ma première matrice')+'<p>Décris une situation précise. Remplis au moins une case avec tes propres mots. Tu pourras reprendre cette version dans Ma vie et la développer sans tout ressaisir.</p><p>Le Qui associe tes rôles et tes valeurs. Le Quoi décrit tes actes. Le Pourquoi éclaire tes motivations.</p>'+
+    return '<div class="stack">'+heading3('Découverte','Ma première matrice')+'<p>Décris une situation précise. Remplis au moins une case avec tes propres mots. Tu pourras reprendre cette version dans « Approfondissement » et la développer sans tout ressaisir.</p><p>Le Qui associe tes rôles et tes valeurs. Le Quoi décrit tes actes. Le Pourquoi éclaire tes motivations.</p>'+
       (j.matrixAt?'<p>Version du '+esc(dated(j.matrixAt))+'</p>':'')+
-      '<form class="panel stack" data-task="journey" id="seed26">'+field('subject','Quelle situation veux-tu examiner ?',j.subject,'Ex. Les soirées après le dîner',240,true)+matrixEntry(j)+'<button class="main" type="submit">Enregistrer ma première matrice</button></form><div class="row">'+jump('firstDay',data.weeks.length?'Revoir mon premier défi':'Préparer mon premier défi')+(lifeReady()?jump('life','Approfondir dans Ma vie'):'')+'</div></div>'
+      '<form class="panel stack" data-task="journey" id="seed26">'+field('subject','Quelle situation veux-tu examiner ?',j.subject,'Ex. Les soirées après le dîner',240,true)+matrixEntry(j)+'<button class="main" type="submit">Enregistrer ma première matrice</button></form><div class="row">'+jump('firstDay',data.weeks.length?'Revoir mon premier défi':'Préparer mon premier défi')+(lifeReady()?jump('life','Ouvrir Approfondissement'):'')+'</div></div>'
   };
   function firstReviewView(){
     const w=data.weeks.at(-1);
@@ -1428,7 +1428,7 @@ function defiPlan_(previous,today,duration) {
   }
 
   const jump=(key,label,cls='')=>btn('j-'+key,label,cls);
-  const followUp=next=>!lifeReady()?jump('life','Voir les étapes de Ma vie'):next==='rethink'?jump('life','Revoir ce que je souhaite','main')+jump('new','Préparer un nouveau défi','link'):jump('new',next==='pause'?'Reprendre quand je suis prêt':'Préparer la suite','main');
+  const followUp=next=>!lifeReady()?jump('life','Voir les conditions d’accès à Approfondissement'):next==='rethink'?jump('life','Revoir ce que je souhaite','main')+jump('new','Préparer un nouveau défi','link'):jump('new',next==='pause'?'Reprendre quand je suis prêt':'Préparer la suite','main');
   const startLink=()=>jump('trial',data.weeks.length?'Retrouver mon défi':'Préparer mon premier défi','main');
   const heading3=(k,t)=>`<p class="kicker">${k}</p><h1 tabindex="-1">${t}</h1>${notice}`;
   const nextTools=()=>`<div class="jtools">${jump('hours','Simuler mes 168 heures')}${jump('sheets','Mes 20 fiches')}${jump('challenges','Mes défis')}</div>`;
@@ -1439,11 +1439,15 @@ function defiPlan_(previous,today,duration) {
   const formLength=()=>P.items(formVersion()).length;
   const questionnaireDraft=()=>draftFor(questionnaireId());
   const questionnaireButton=(cls='main',label='Commencer le questionnaire')=>btn('personalityForm',questionnaireDraft()?'Reprendre le questionnaire':label,cls);
-  const afterProfile=()=>data.discoveryVersion===2&&!life().firstMatrix?jump('seed','Ma première matrice','main'):lifeReady()?jump('life','Découvrir Ma vie','main'):jump('trial',data.weeks.length?'Retrouver mon défi':'Préparer mon premier défi','main');
+  function afterProfile(){
+    const a=lifeAccess_(data,data.today);
+    if(!a.profile||a.matrix||(!a.required&&(a.ready||hasMatrix(life()))))return '';
+    return '<div class="row">'+jump('seed','Passer à ma première matrice','main')+'</div>';
+  }
   function journeyHome(){
     const w=data.weeks[0],a=lifeAccess_(data,data.today),j=life(),q=questionnaireDraft();
     const total=formLength(),n=w?elapsed(w):0, done=ended(w), count=q?Object.keys(q.fields).filter(k=>/^q\d+$/.test(k)).length:0;
-    const matrix=hasMatrix(j),draft=draftFor('matrix');
+    const matrix=hasMatrix(j),draft=draftFor('matrix'),seedDraft=draftFor('firstMatrix');
     let title,detail,action;
     if(w&&!done){
       const due=n>=w.days.length-1,today=w.days[n]?.status;
@@ -1455,23 +1459,23 @@ function defiPlan_(previous,today,duration) {
       detail=count===total?'Tes '+total+' réponses sont prêtes. Rouvre ton questionnaire pour les relire et les valider. Ton profil sera alors calculé.':(q?count+(count===1?' réponse':' réponses')+' sur '+total+'. ':'')+'Réponds à cinq affirmations à la fois. Tu pourras faire une pause entre deux réponses.'+(a.challenge?' Enregistre ton profil pour poursuivre.':'');
       action=count===total?btn('personalityForm','Relire mes réponses','main'):questionnaireButton();
     }else if(a.required&&!a.matrix){
-      title='Ma première matrice';detail='Choisis une situation et enregistre au moins une case de ta matrice.';action=jump('seed','Ma première matrice','main');
+      title='Ma première matrice';detail='Choisis une situation et enregistre au moins une case de ta matrice.';action=jump('seed',seedDraft?'Reprendre ma première matrice':'Ma première matrice','main');
     }else if(!a.challenge){
       title='Ton premier défi';detail='Choisis un seul geste à essayer pendant sept jours. Quand et où pourras-tu le faire ?';
       action=jump('trial',draftFor('start/first')?'Reprendre la préparation':'Préparer mon premier défi','main');
     }else{
-      title=draft?'Ta matrice en cours':matrix?'Ta matrice 3?':'Découvre Ma vie';
+      title=draft?'Ta matrice en cours':matrix?'Ta matrice 3?':'Passe à l’approfondissement';
       detail=draft?'Reprends ton brouillon et enregistre les changements à garder.':matrix?(j.subject?esc(j.subject)+'<br>':'')+'Relis ta semaine et celle que tu souhaites vivre. Quel geste aimerais-tu essayer ?':'Pars d’une situation récente. Compare ta vie actuelle et celle que tu souhaites.';
       action=jump(draft?'matrixEdit':'life',draft?'Reprendre ma matrice':matrix?'Consulter ma matrice':'Construire ma matrice','main');
     }
     const stage=(label,finished,status)=>`<li class="${finished?'reached':''}"><b>${label}</b><span>${finished?'✓ ':''}${status}</span></li>`;
     return `<div class="stack"><div class="jhero panel stack">${heading3('Ma prochaine étape',title)}
-      <p class="jtext">${detail}</p><div class="row">${action}</div>${!a.profile&&!w&&!q?'<p class="quiet">Je te conseille de commencer par « Ma personnalité ». Tu peux aussi commencer par « Mon premier défi ». Pour accéder à « Ma vie », enregistre ton profil, '+(a.required?'ta première matrice, ':'')+'puis ton premier bilan.</p>':''}</div>
+      <p class="jtext">${detail}</p><div class="row">${action}</div>${!a.profile&&!w&&!q?'<p class="quiet">Je te conseille de commencer par « Ma personnalité ». Tu peux aussi commencer par « Mon premier défi ». Pour accéder à « Approfondissement », enregistre ton profil, '+(a.required?'ta première matrice, ':'')+'puis ton premier bilan.</p>':''}</div>
       <ol class="milestones">${stage('Ma personnalité',a.profile,a.profile?'Profil enregistré':q?count+' / '+total:'À découvrir')}
-      ${stage('Ma première matrice',a.matrix,a.matrix?'Enregistrée':a.required?'Une case suffit':'Facultative')}
+      ${stage('Ma première matrice',a.matrix&&!seedDraft,seedDraft?(a.matrix?'Modifications en brouillon':'Brouillon'):a.matrix?'Enregistrée':a.required?'Une case suffit':'Facultative')}
       ${stage('Mon premier défi',!!w,w?a.challenge?'Terminé':'En cours':'À préparer')}
       ${stage('Mon premier bilan',a.challenge,a.challenge?'Enregistré':w&&n>=w.days.length-1?'Disponible':'Dès le 7ᵉ jour')}
-      ${stage('Ma vie',a.ready&&matrix,!a.ready?'Aperçu':draft?'Brouillon':matrix?'Matrice enregistrée':'Accessible')}</ol>
+      ${stage('Approfondissement',a.ready&&matrix&&!draft&&availableSteps().length>0,!a.ready?'Aperçu':draft?'Brouillon':matrix?availableSteps().length?'Matrice enregistrée':'Geste à préciser':'Accessible')}</ol>
       ${a.ready?`<details class="jexample"><summary>Mes outils et mes défis</summary>${nextTools()}${done?jump('new','Préparer un autre défi','link'):''}</details>`:''}</div>`;
   }
 
@@ -1527,7 +1531,7 @@ function defiPlan_(previous,today,duration) {
     </div>`;
   }
   function matrixReadView(){
-    return `<div class="stack">${heading3('Ma vie','Ma matrice 3?')}
+    return `<div class="stack">${heading3('Approfondissement','Ma matrice 3?')}
       <div class="row">${jump('matrixEdit',draftFor('matrix')?'Reprendre ma matrice':'Modifier ma matrice','main')}${jump('report','Voir mon bilan','link')}</div>
       ${matrixTable(life(),true)}
       ${nextTools()}
@@ -1564,16 +1568,16 @@ function defiPlan_(previous,today,duration) {
     if(access.required&&!access.matrix)todo.push('enregistre ta première matrice sur une situation avec au moins une case');
     if(!access.challenge)todo.push('enregistre le point d’étape de ton premier défi'+(reviewDue?'':' dès le septième jour'));
     return `<section class="life-guide" aria-labelledby="life-title">
-      <h2 id="life-title">Aperçu de « Ma vie »</h2>
-      <p>${'Commence par Découverte. '}Pour ouvrir « Ma vie », ${todo.join(' et ')}.</p>
+      <h2 id="life-title">Aperçu de « Approfondissement »</h2>
+      <p>${'Commence par Découverte. '}Pour ouvrir « Approfondissement », ${todo.join(' et ')}.</p>
       ${access.challenge?'':`<p>${w&&!reviewDue?'Le point d’étape sera disponible le '+esc(full(w,w.days.length-1))+'. ':''}Tu peux faire le bilan même si certains jours sont restés vides ou si tu n’as pas réalisé tous les gestes prévus.</p>`}
-      <div class="row">${access.profile?'':jump('personality','Découvrir ma personnalité','main')}${access.required&&!access.matrix?jump('seed','Ma première matrice'):''}${access.challenge?'':jump(reviewDue?'week0':'trial',challengeLabel,access.profile?'main':'')}</div>
+      <div class="row">${access.profile?'':jump('personality','Découvrir ma personnalité','main')}${access.required&&!access.matrix?jump('seed','Ma première matrice'):''}${access.challenge?'':jump(reviewDue?'firstReview':'firstDay',challengeLabel,access.profile?'main':'')}</div>
     </section>`;
   }
   function matrixView(){
-    const original=life(),access=lifeAccess_(data,data.today),reuse=access.ready&&original.firstMatrix&&!hasMatrix(original)&&!draftFor('matrix');
+    const original=life(),access=lifeAccess_(data,data.today),reuse=access.ready&&original.firstMatrix&&!hasMatrix(original);
     const j=reuse?{...original,...original.firstMatrix}:original;
-    return `<div class="stack">${heading3('Ma vie','Compléter ma matrice 3?')}${access.ready?'':lifeGuide(access)+'<div class="stack life-preview" aria-disabled="true">'}<p>Choisis un aspect concret de ta vie que tu souhaites améliorer, par exemple ton sommeil, ton temps en famille ou ton organisation au travail. Garde ce même aspect pour les deux colonnes. Pars d’une situation vécue récemment, observe ta semaine actuelle, puis imagine celle que tu aimerais vivre. Une case suffit pour commencer.</p>
+    return `<div class="stack">${heading3('Approfondissement','Compléter ma matrice 3?')}${access.ready?'':lifeGuide(access)+'<div class="stack life-preview" aria-disabled="true">'}<p>Choisis un aspect concret de ta vie que tu souhaites améliorer, par exemple ton sommeil, ton temps en famille ou ton organisation au travail. Garde ce même aspect pour les deux colonnes. Pars d’une situation vécue récemment, observe ta semaine actuelle, puis imagine celle que tu aimerais vivre. Une case suffit pour commencer.</p>
       <details class="jexample"><summary>Que mettre dans « Qui ? »</summary><p><strong>Qui ? = rôles + valeurs</strong></p><p>Ce repère t’aide à commencer. Les rôles disent quelle place tu occupes ou souhaites prendre dans ta famille, au travail ou ailleurs. Les valeurs disent ce qui compte pour toi dans ta manière de tenir ces rôles.</p><p>Ton profil de personnalité peut éclairer ta manière de vivre ces rôles. Il ne résume pas qui tu es ni qui tu peux devenir.</p><p>« Je veux devenir une amie sur qui on peut compter » décrit qui tu souhaites être. « J’appelle mon amie jeudi » décrit un acte. « Je veux qu’elle se sente soutenue » en donne la raison.</p></details>
     ${nextTools()}${reuse?'<p class="jbox">Voici une copie de ta première matrice. Tu peux la compléter, puis l’enregistrer. Ta version de départ restera disponible dans Découverte.</p>':''}
     <form data-task="journey" class="panel stack">
@@ -1583,9 +1587,9 @@ function defiPlan_(previous,today,duration) {
       ${field('horizon','À quel horizon imagines-tu ta semaine souhaitée ?',j.horizon,'Ex. En juin ou après un changement d’horaires')}
       <details class="jexample"><summary>La matrice de Sika</summary>${questions3.map(([q,a,b,c,d])=>`<h3>${q}</h3><div class="jpair"><p><b>Aujourd’hui</b><br>${c}</p><p><b>En juin</b><br>${d}</p></div>`).join('')}</details>
       ${matrixEntry(j,true)}
-      <section class="jbox stack"><h2>Mes gestes</h2><p>Quel petit pas te rapprocherait de ta vie souhaitée ? Tu peux garder plusieurs idées. Retrouve-les dans « Mes défis » en ouvrant « Gérer mes gestes ». Tu choisiras un seul geste en préparant ton défi. Enregistrer ta matrice ne lance aucun défi.</p>
+      <section class="jbox stack"><h2>Mes gestes</h2><p>Quel petit pas te rapprocherait de ta vie souhaitée ? Indique au moins un geste pour enregistrer cette matrice. Si tu t’arrêtes avant, vérifie que ton brouillon est conservé sur cet appareil. Tu peux garder plusieurs idées. Retrouve-les dans « Mes défis » en ouvrant « Gérer mes gestes ». Tu choisiras un seul geste en préparant ton défi. Enregistrer ta matrice ne lance aucun défi.</p>
       <div class="gestures">${gestureRows(stepsOf(j))}</div>${btn('addGesture','Ajouter un geste')}</section>
-      ${save3('Enregistrer ma matrice',['trial',data.weeks.length?'Enregistrer ma matrice et revoir mon défi':'Enregistrer et préparer mon défi'])}</form>${access.ready?'':'</div>'}</div>`;
+      ${save3('Enregistrer ma matrice',ended(data.weeks[0])?['challenges','Enregistrer et voir mes défis']:['trial','Enregistrer et revoir mon défi'])}</form>${access.ready?'':'</div>'}</div>`;
   }
   const fromClock=v=>{
     const s=v.trim().toLowerCase();
@@ -1738,7 +1742,7 @@ function defiPlan_(previous,today,duration) {
 
   function hoursView(){
     const j=life();
-    return `<div class="stack">${heading3('Ma vie','Mes 168 heures')}
+    return `<div class="stack">${heading3('Approfondissement','Mes 168 heures')}
       <p>Commence par la semaine vécue. Ensuite, répartis les 168 heures d’une semaine telle que tu la souhaites${j.horizon?' ('+esc(j.horizon)+')':''}. Compte chaque moment une seule fois. Si tu écoutes un podcast dans le bus, choisis l’activité principale.</p>
       <details class="jexample"><summary>Comment répartir mes heures ?</summary><p>Une case vide reste à estimer. Écris 0 si tu n’as consacré aucun temps à l’activité. « Non estimé » regroupe les heures dont tu ignores l’usage. « Marge et imprévus » inclut un retard ou du temps que tu veux garder libre.</p><p>S’il reste du temps, relis une journée. En cas de dépassement, cherche une durée comptée deux fois. Même à 168 h, vérifie que tes horaires sont compatibles et que les personnes concernées sont d’accord.</p></details>
       <details class="jexample"><summary>Les deux semaines de Sika</summary><div class="jbudget"><strong>Activité</strong><b>Actuel</b><b>Souhaité</b><b>Écart</b>${activities.map((a,i)=>`<span>${a}</span><span>${sikaA[i]} h</span><span>${sikaB[i]} h</span><span>${diffText((sikaB[i]-sikaA[i])*60)}</span>`).join('')}<b>Total</b><b>168 h</b><b>168 h</b><b>=</b></div>
@@ -1839,7 +1843,7 @@ function defiPlan_(previous,today,duration) {
    3:'Sika distingue notamment la fiabilité, l’entraide et la créativité. À toi de choisir les mots qui te ressemblent.',
    4:'Si cela t’aide, rapproche ta réaction de ce que tu as découvert sur ta personnalité.',
    7:'Écris 1:30 pour une heure et demie. Les deux totaux sont calculés ici. Ils restent distincts du simulateur.',
-   11:'Pour le Qui, pense aux rôles et aux valeurs dans chaque colonne. Cette fiche n’écrase pas ta matrice de Ma vie.',
+   11:'Pour le Qui, pense aux rôles et aux valeurs dans chaque colonne. Cette fiche n’écrase pas ta matrice dans « Approfondissement ».',
    12:'Pour chaque relation, pense aussi au rôle que tu tiens ou que tu aimerais tenir.',
    16:'Préparer cette fiche ne lance pas un défi. Utilise Mes défis pour démarrer le suivi.',
    17:'« Report » indique d’où vient la séance. Choisis ensuite son résultat. Le carnet du journal reste distinct du suivi dans Mes défis.',
@@ -2017,7 +2021,7 @@ function defiPlan_(previous,today,duration) {
   }
   function sheetView(){
     const j=life();
-    return '<div class="stack">'+heading3('Ma vie','Mes 20 fiches')+'<p>Retrouve les exercices de Mon journal 3?. Commence par une case si tu veux. Chaque fiche s’enregistre séparément. Les champs vides restent non renseignés.</p><p class="quiet">Les personnages sont fictifs. Les situations qu’ils vivent s’inspirent de faits réels, adaptés pour illustrer la méthode.</p>'+
+    return '<div class="stack">'+heading3('Approfondissement','Mes 20 fiches')+'<p>Retrouve les exercices de Mon journal 3?. Commence par une case si tu veux. Chaque fiche s’enregistre séparément. Les champs vides restent non renseignés.</p><p class="quiet">Les personnages sont fictifs. Les situations qu’ils vivent s’inspirent de faits réels, adaptés pour illustrer la méthode.</p>'+
       journal.map(d=>{
         const n=d.n,key='f'+n,v=j[jk(d)],old=j[key],b=jrData(d);
         const group=({1:'Observer',2:'Qui ?',6:'Quoi ?',9:'Pourquoi ?',11:'Relier les réponses',16:'Essayer et apprendre'})[n];
@@ -2048,7 +2052,7 @@ function defiPlan_(previous,today,duration) {
   function comparison(){
     if(!lifeReady())return '';
     const versions=matrixHistory();
-    if(versions.length<2)return '<p class="quiet">Dans « Ma vie », coche la case « Garder aussi une copie datée… » et enregistre ta matrice. Plus tard, enregistre tes changements avant de revenir les comparer ici.</p>';
+    if(versions.length<2)return '<p class="quiet">Dans « Approfondissement », coche la case « Garder aussi une copie datée… » et enregistre ta matrice. Plus tard, enregistre tes changements avant de revenir les comparer ici.</p>';
     const previous=Math.max(1,versions.findIndex(({entry},i)=>i>0&&questions3.some((_,r)=>[0,1].some(c=>(entry['m'+r+c]||'')!==(versions[0].entry['m'+r+c]||'')))));
     const picker=(label,key,index)=>`<label class="field">${label}<select id="${key}" class="comparePick">${versions.map(({title,date,entry},i)=>`<option value="${i}" ${i===index?'selected':''}>${title} du ${esc(date)}${entry.subject?' / '+esc(entry.subject):''}</option>`).join('')}</select></label>`;
     return `<details class="jexample"><summary>Comparer deux matrices</summary><div class="stack">
@@ -2070,9 +2074,9 @@ function defiPlan_(previous,today,duration) {
   function reportView(){
     const weeks=data.weeks;
     return `<div class="stack">${heading3('Mon parcours','Mon bilan')}<p>Compare tes matrices datées, relis les défis réalisés et ce que tu as appris. Choisis ensuite ton prochain objectif.</p>
-    ${lifeReady()?jump("life","Découvrir Ma vie","main"):jump('discover','Poursuivre Découverte','main')}
+    ${lifeReady()?jump("life","Ouvrir Approfondissement","main"):jump('discover','Poursuivre Découverte','main')}
     ${comparison()}
-    <details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>${matrixRecord(life())||'<p>Commence par une case dans « Ma vie ».</p>'}</details>${savedCopies()}
+    <details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>${matrixRecord(life())||'<p>Commence par une case dans « Approfondissement ».</p>'}</details>${savedCopies()}
     ${weeks.length?'':`<div class="panel stack"><p>Ton premier point d’étape s’ouvrira le dernier jour de ton défi.</p>${startLink()}</div>`}
     ${weeks.map((w,i)=>{
       const ready=elapsed(w)>=w.days.length-1,r=w.review;
@@ -2102,11 +2106,11 @@ function defiPlan_(previous,today,duration) {
     };
     const current=[],past=[];
     list.forEach((w,i)=>(ended(w)?past:current).push(card(w,i)));
-    return `<div class="stack">${heading3('Ma vie','Mes défis')}
+    return `<div class="stack">${heading3('Approfondissement','Mes défis')}
       <p>Ton défi d’initiation reste dans « Mon premier défi ». Ici, chaque nouveau défi a son propre geste, ses dates, ses journées et son bilan.</p>
       <div class="panel stack">
         ${ready?'<p>Choisis un geste de ta matrice ou écris-en un nouveau. Tu pourras choisir 7 jours, 14 jours ou un mois calendaire et vérifier les dates avant de commencer.</p>':'<p>Tu peux ajouter des idées de gestes dans ta matrice. Pour démarrer un autre défi, termine celui en cours et enregistre son point d’étape.</p>'}
-        <div class="row">${ready?jump('new','Préparer un nouveau défi','main'):''}${jump('myGestures','Gérer mes gestes')}${jump('life','Ma matrice','link')}</div>
+        <div class="row">${ready?jump('new','Préparer un nouveau défi','main'):''}${jump('myGestures','Gérer mes gestes')}</div>
       </div>
       ${current.length?'<h2>À suivre</h2>'+current.join(''):''}
       ${past.length?'<h2>Défis terminés</h2>'+past.join(''):''}
@@ -2221,7 +2225,7 @@ function defiPlan_(previous,today,duration) {
   }
   function personalityView(){
     const list=profiles(), r=list[profileIndex]||list[0];
-    if(!r)return '<div class="panel stack"><h1>Ma personnalité</h1><h2>Découvrir mon profil</h2><p>Je te conseille de commencer par ces '+formLength()+' affirmations, par groupes de cinq. Tu peux aussi commencer par « Mon premier défi ». Pour ouvrir « Ma vie », valide tes réponses, '+(data.discoveryVersion===2?'enregistre ta première matrice, ':'')+'puis fais ton premier bilan dès le septième jour du défi.</p><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+questionnaireButton()+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
+    if(!r)return '<div class="panel stack"><h1>Ma personnalité</h1><h2>Découvrir mon profil</h2><p>Je te conseille de commencer par ces '+formLength()+' affirmations, par groupes de cinq. Tu peux aussi commencer par « Mon premier défi ». Pour ouvrir « Approfondissement », valide tes réponses, '+(data.discoveryVersion===2?'enregistre ta première matrice, ':'')+'puis fais ton premier bilan dès le septième jour du défi.</p><p>Ce questionnaire éclaire cinq dimensions de ta personnalité. Il ne détermine ni ta valeur, ni un profil idéal, ni ta capacité à évoluer.</p>'+questionnaireButton()+btn('returnTracking','Revenir à l’accueil','link')+'</div>';
     const history=list.length>1?'<label class="field">Bilan consulté <select id="personality-history">'+list.map((v,i)=>'<option value="'+i+'" '+(i===profileIndex?'selected':'')+'>'+esc(pdate(v))+' | '+P.label(v)+'</option>').join('')+'</select></label>':'';
     const caution=new Set(list.map(v=>P.versionFor(v)).filter(Boolean)).size>1?'<p class="quiet">'+P.caution+'</p>':'';
     const values=P.dimensions.every(a=>Number.isFinite(r.scores?.[a[0]])&&r.scores[a[0]]>=1&&r.scores[a[0]]<=5);
@@ -2230,8 +2234,8 @@ function defiPlan_(previous,today,duration) {
     return '<div class="panel stack"><div class="row"><h1>Ma personnalité</h1>'+btn('returnTracking','Revenir à l’accueil','link')+'</div>'+notice+'<p class="quiet">Réponses du '+esc(pdate(r))+' | '+P.label(r)+'. Les scores sont indiqués sur 5, sans norme ni classement. Un résultat de 4 sur 5 te situe plutôt du côté décrit à droite de la barre. Aucun des deux côtés n’est meilleur que l’autre. Ces traits décrivent des tendances, pas des étiquettes. Tu peux prendre facilement la parole entre amis et rester en retrait dans une réunion de travail.</p>'+
     history+caution+
     '<div class="profile-grid"><section><h2>Les cinq dimensions</h2>'+P.dimensions.map(a=>{const v=r.scores[a[0]];return '<div class="profile-dim"><div class="score-head"><strong title="'+esc(a[2])+'">'+esc(a[1])+'</strong><b>'+scoreText(v)+'</b></div><div class="gauge" role="img" aria-label="'+esc(a[1]+': '+scoreText(v))+'"><span style="left:'+((v-1)*25)+'%"></span></div><div class="poles"><span>'+esc(a[3])+'</span><span>'+esc(a[4])+'</span></div></div>'}).join('')+'</section><section class="profile-radar"><h2>Vue radar</h2>'+P.radar(r.scores)+'</section></div>'+
-    '<div class="row">'+afterProfile()+'</div>'+
     '<h2>Comprendre les cinq dimensions de ma personnalité</h2><div class="profile-cards">'+P.dimensions.map(a=>'<p><strong>'+esc(a[1])+' :</strong> '+esc(a[5])+'</p>').join('')+'</div>'+
+    afterProfile()+
     '<form class="stack" data-task="personalityReview"><h2>Mon regard sur le résultat</h2><p>Pense à une situation où ce résultat te ressemble et à une autre où tu agis autrement. Si tu refais le test, précise ce qui a changé dans tes journées depuis la dernière fois.</p>'+
     field('similar','Qu’est-ce qui me ressemble dans ce profil ?',d.similar,'',800)+field('surprise','Qu’est-ce qui me surprend ?',d.surprise,'',800)+field('develop','Quel aspect aimerais-je mieux comprendre ou développer ?',d.develop,'',800)+
     '<button type="submit" class="main">Enregistrer</button></form><details><summary>Relire les réponses enregistrées</summary><p>Tu retrouves ici les notes que tu as choisies. Pour calculer une dimension, certaines réponses se lisent en sens inverse. Par exemple, un 5 compte alors pour 1.</p><p class="quiet"><small>'+esc(P.answerKey)+'</small></p>'+P.forProfile(r).map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.rawAnswer(r.answers,n))+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire (50 affirmations)')+'</div>';
@@ -2308,6 +2312,11 @@ function defiPlan_(previous,today,duration) {
       }
       if(savedId==='firstMatrix'&&(!next.journey?.firstMatrix?.matrixAt||Object.entries(payload.patch.firstMatrix).some(([k,v])=>next.journey.firstMatrix[k]!==v.trim())))throw Error(unconfirmed);
       if(form?.dataset.journal){const v=next.journey[savedId];if(v?.v!==2||!v.at||JSON.stringify(v.body)!==JSON.stringify(payload.patch[savedId]))throw Error(unconfirmed)}
+      if(savedId==='matrix'){
+        const planned=stepsOf(payload.patch).map(g=>stepNames.map(k=>(g[k]||'').trim()));
+        const recorded=stepsOf(next.journey).map(g=>stepNames.map(k=>g[k]||''));
+        if(!next.journey.matrixAt||JSON.stringify(planned)!==JSON.stringify(recorded))throw Error(unconfirmed);
+      }
       if(savedId)clearDraft(savedId);
       if(next.coachingConsent?.granted!==true)purgeDrafts();
       else if(next.draftKey!==data.draftKey||!vault){await openVault(next);if(sid!==sequence)return}
@@ -2471,7 +2480,7 @@ function defiPlan_(previous,today,duration) {
     if(!participating())return;
     if(task==='journey'){
       if(e.target.id==='seed26'){
-        if(!payload.subject.trim()||!Object.entries(payload).some(([k,x])=>/^m[0-2][01]$/.test(k)&&/[\p{L}\p{N}]/u.test(x))){say('Indique une situation et complète au moins une case.');return}
+        if(!/[\p{L}\p{N}]/u.test(payload.subject)||!Object.entries(payload).some(([k,x])=>/^m[0-2][01]$/.test(k)&&/[\p{L}\p{N}]/u.test(x))){say('Indique une situation et complète au moins une case.');return}
         save('journey',{patch:{firstMatrix:payload}});return;
       }
       if(!lifeReady())return;
@@ -2484,16 +2493,24 @@ function defiPlan_(previous,today,duration) {
           const [label,a,b]=row.querySelectorAll('input');return {label:label.value.trim(),a:duration(a),b:duration(b)};
         }).filter(x=>x.label);
       }else if(e.target.querySelector('.gestures')){
-        const list=readSteps(e.target);
+        const list=readSteps(e.target),complete=[];
         for(let i=0;i<list.length;i++){
-          const g=list[i];
-          if(!g.step.trim()&&(i>0||list.length>1)&&(i===0||g.slot.trim()||g.source.trim())){
+          const row=list[i];
+          stepNames.forEach(k=>delete payload[stepName(i,k)]);
+          if(!stepNames.some(k=>row[k].trim()))continue;
+          if(!/[\p{L}\p{N}]/u.test(row.step)){
             const input=e.target.elements[stepName(i,'step')];
-            input.setCustomValidity('Indique le geste ou retire cette ligne.');input.reportValidity();input.setCustomValidity('');return;
+            input.setCustomValidity('Précise le geste '+(i+1)+' avant d’enregistrer la matrice.');
+            input.reportValidity();input.setCustomValidity('');return;
           }
-          if(i)stepNames.forEach(k=>delete payload[stepName(i,k)]);
+          complete.push(row);
         }
-        payload.gestures=list.slice(1).filter(g=>g.step.trim());
+        if(!complete.length){
+          const input=e.target.elements.step;
+          input.setCustomValidity('Indique au moins un geste pour enregistrer ta matrice.');
+          input.reportValidity();input.setCustomValidity('');return;
+        }
+        Object.assign(payload,complete[0],{gestures:complete.slice(1)});
       }
       save(task,{patch:payload,snapshot:!!e.target.querySelector('[data-snapshot]:checked')},e.submitter?.dataset.next);return;
     }
@@ -3092,7 +3109,7 @@ $('pfIdentity').onsubmit=e=>{
 };
 
 window.saveTracking=async(action,data)=>{
-  if(action==='journey'&&window.canEditLife?.()!==true&&!data.patch?.firstMatrix)throw Error('Termine Découverte pour ouvrir Ma vie.');
+  if(action==='journey'&&window.canEditLife?.()!==true&&!data.patch?.firstMatrix)throw Error('Termine Découverte pour ouvrir Approfondissement.');
   const state=await rpc(action,{...data,rev});if(action==='read'||Number(state?.rev)===Number(rev)+1&&Number(state.confirmedAt))rev=state.rev;return state;
 };
 
@@ -3409,6 +3426,7 @@ function carnetPrive(target,r,dialog,request){
       if(!send.disabled)query('send',{id,ticket:m.ticket,confirm:true,...(m.customGreeting?{greetingName:m.given}:{})});
     },'');
     post.append(title,recipient);
+    if(m.authored)post.append(elem('small','','La salutation vient du brouillon. Pour la modifier, reviens au texte du message.'));
     if(typeof m.given==='string'){
       const label=elem('label','','Prénom pour ce message'),input=elem('input','','');
       input.type='text';input.autocomplete='off';input.maxLength=60;input.value=m.given;
