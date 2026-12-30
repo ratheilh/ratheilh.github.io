@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-FA2xRUCDJZ5BRTQ/Agj1l2Md4xhhdyg7nLykDepFx1o='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-Gm/UdYIfI6scCScb7BGKJve4SS7mlh5/g3TFhvvUzoU='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -140,7 +140,30 @@ dialog .line{margin-top:26px}
 #suivi .tree26 ul{padding-left:1rem;border-left:2px solid #287956;overflow-wrap:anywhere}#suivi .bars26 span{display:grid;grid-template-columns:1fr 1fr;align-items:center}#suivi .bars26 progress{accent-color:#006555;width:100%}#suivi .bars26 span+span progress{accent-color:#aa4820}#suivi .days26{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;list-style:none;padding:0}#suivi .days26 li{padding:6px;background:#eff7f3;border-radius:5px}
 
 #suivi .why26{text-align:center;overflow-wrap:anywhere;padding:12px;border:1px solid #d1e1d9;border-radius:16px}#suivi .why26 p{margin:0;background:#edf5ed;border-radius:10px;padding:12px;text-align:center}#suivi .why26>b{color:#00554b}#suivi .why26 p:last-child{background:#fdf2e6}#suivi .why26 ul{list-style:none;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0;padding:0}#suivi .why26 li{min-width:100px;flex:1;background:#f7f5ef;border-radius:8px;padding:10px}#suivi .why26 strong{display:block}#suivi .why26 .fork{display:block;border:solid #287956;border-width:0 2px 2px;width:50%;height:12px;margin:auto}#suivi .why26 i{display:block;height:12px;margin:auto;width:2px;background:#287956}
-#bouton31{justify-content:flex-end;margin:.7rem 0}#chat31{width:min(94vw,640px);max-width:94vw;max-height:92vh;max-height:92dvh;padding:clamp(16px,4vw,28px);overflow:auto}#chat31 .line{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.4rem}#chat31 h2,#chat31 h3{margin:.45em 0}#chat31 p,#chat31 small,#chat31 strong,#chat31 label{display:block;text-align:left;hyphens:none;white-space:pre-wrap;overflow-wrap:anywhere}#chat31 small{color:#42605a;line-height:1.5}#chat31 textarea{width:100%;min-height:6rem;font-size:1rem}#chat31 button{max-width:100%;white-space:normal;margin:.6rem 0}#chat31 input{width:auto}#apercu31,#historique31 article{padding:1rem;background:#f0f6f3;border-radius:12px;margin:.7rem 0}#json31{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;font:14px/1.5 monospace}#historique31 strong{margin:.4rem 0}#historique31 p{margin:0}#etat31{color:#30574f;font-size:.94rem}
+#office{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+:is(#office,#coaching,#journal,#application) :is(button,input,textarea,select,a,summary){scroll-margin-bottom:76px}
+:is(#coaching,#journal,#application):has(>#bouton31){padding-bottom:70px}
+#bouton31{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50}
+#bouton31 #ouvrir31{width:50px;height:50px;display:grid;place-items:center;margin:0;padding:0;min-width:0;border-radius:50%;border:2px solid #fff;color:#fff;background:#004d46;box-shadow:0 3px 12px #0d332f38}
+#bouton31 #ouvrir31:hover{background:#003b36}
+#bouton31 svg{display:block;pointer-events:none}
+#ouvrir31:focus-visible,#chat31 :focus-visible{outline:3px solid #b64422;outline-offset:2px}
+#chat31{position:fixed;inset:auto max(10px,env(safe-area-inset-right)) calc(max(10px,env(safe-area-inset-bottom)) + var(--lift31,0px)) auto;margin:0;width:min(420px,calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-width:none;max-height:80vh;max-height:min(78dvh,calc(var(--view31,100dvh) - 24px - env(safe-area-inset-bottom) - env(safe-area-inset-top)));padding:0 clamp(14px,3vw,20px) 16px;overflow:auto;overscroll-behavior:contain;scroll-padding-top:72px;scroll-padding-bottom:12px;background:white;box-shadow:0 8px 36px #092d2933;font-size:1rem;line-height:1.45}
+#chat31::backdrop{background:#082d292b}
+#chat31 .line{position:sticky;top:0;z-index:1;background:white;border-bottom:1px solid #d6e4df;display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 0 12px;padding:7px 0;flex-wrap:nowrap}
+#chat31 h2{font-size:1.22rem;margin:0}
+#chat31 h3{font-size:1.05rem;margin:1rem 0 .2rem}
+#chat31 p,#chat31 small,#chat31 strong,#chat31 label{display:block;text-align:left;hyphens:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#chat31 small,#chat31 .line+p{font-size:.89rem;color:#42605a;line-height:1.45}
+#chat31 label{margin:.6rem 0 .3rem}
+#chat31 textarea{width:100%;min-height:5.2rem;font:inherit;padding:10px;border:1px solid #8aa49e;border-radius:9px;resize:vertical}
+#chat31 button{max-width:100%;white-space:normal;margin:.6rem 0}
+#chat31 #fermer31{font-size:.9rem;margin:0;padding:6px 9px;min-height:44px;white-space:nowrap;border-color:transparent}
+#chat31 input{width:auto;display:inline-block;vertical-align:middle;margin-right:3px}
+#apercu31,#historique31 article{padding:12px;background:#f0f6f3;border-radius:12px;margin:.7rem 0}
+#json31{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;font:14px/1.5 monospace}
+#historique31 strong{margin:.4rem 0}#historique31 p,#etat31{margin:0}#etat31{color:#30574f;font-size:.94rem}
+@media(max-width:520px),(max-height:540px){#chat31{max-height:calc(var(--view31,100dvh) - 24px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}#chat31 :is(button,input,textarea){scroll-margin-bottom:4px}}
 </style>
 <style>
 #prefPanel{width:min(94vw,580px);max-width:94vw;max-height:90vh;max-height:90dvh;background:#fff;border:1px solid #c9dcd6;color:#193632;border-radius:18px;padding:0 18px 14px;overscroll-behavior:contain;overflow-y:auto;overflow-wrap:anywhere}
@@ -255,9 +278,9 @@ dialog .line{margin-top:26px}
 </main>
 <main id="office" hidden>
 <header><span class="wordmark">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></span><button class="exit plain">Déconnexion</button></header>
-<div class="line" id="bouton31"><button class="secondary" id="ouvrir31" type="button" aria-haspopup="dialog">Dialogue privé avec Claude</button></div>
+<div id="bouton31" hidden><button id="ouvrir31" type="button" aria-haspopup="dialog" aria-controls="chat31" aria-expanded="false" aria-label="Dialogue privé avec Claude" title="Dialogue privé avec Claude"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 3v-3.55A4 4 0 0 1 3 14V8a4 4 0 0 1 4-4Z"/><path d="M8 9h8m-8 4h5"/></svg></button></div>
 <dialog id="chat31" aria-labelledby="titre31">
-<div class="line"><h2 id="titre31">Dialogue privé</h2><button class="plain" id="fermer31" type="button">Fermer</button></div>
+<div class="line"><h2 id="titre31">Dialogue privé</h2><button class="plain" id="fermer31" type="button" autofocus><span aria-hidden="true">− </span>Réduire</button></div>
 <p>Anthropic reçoit la question que tu confirmes et peut la conserver. Aucun dossier, historique ni document du programme n’est joint.</p>
 <label for="question31">Ta question générale</label>
 <textarea id="question31" rows="3" maxlength="600" autocomplete="off" spellcheck="false" placeholder="Par exemple, comment organiser une réunion de dix minutes ?"></textarea>
@@ -2640,7 +2663,7 @@ let pending=false;
 async function busy(fn,txt){
   if(pending)return;
   pending=true;message(txt);
-  const bs=[...document.querySelectorAll('#office button, #auth button, #auth input')];
+  const bs=[...document.querySelectorAll('#office button, #auth button, #auth input')].filter(b=>!b.closest('#chat31,#bouton31'));
   bs.forEach(b=>b.disabled=true);
   try{await fn()}catch(e){message(e.message,true)}
   finally{bs.forEach(b=>b.disabled=false);pending=false}
@@ -3496,9 +3519,61 @@ let seq31=0,proof31='',busy31=false;
 function invalidate31(){
   seq31++;proof31='';preview31.hidden=true;confirm31.checked=false;approve31.disabled=true;$('json31').textContent='';status31.textContent='';
 }
+const launcher31=$('bouton31'),open31=$('ouvrir31');
 function close31(){
   invalidate31();q31.value='';history31.replaceChildren();if(chat31.open)chat31.close();
+  busy31=false;q31.disabled=$('voir31').disabled=false;
+  open31.setAttribute('aria-expanded','false');launcher31.hidden=true;
 }
+function minimize31(){
+  if(!chat31.open)return;
+  if(busy31==='preview'||proof31){
+    invalidate31();busy31=false;q31.disabled=$('voir31').disabled=false;
+  }
+  chat31.close();open31.setAttribute('aria-expanded','false');
+  if(adminSession()&&!launcher31.hidden)open31.focus({preventScroll:true});
+}
+function dock31(){
+  const visible=adminSession()&&!$('participantRead')?.open&&!$('confirm').open;
+  const host=visible&&[$('application'),$('journal'),$('coaching')].find(d=>d.open)||$('office');
+  if(!visible&&chat31.open)minimize31();
+  if(launcher31.parentNode!==host)host.append(launcher31);
+  if(launcher31.hidden===!!visible)launcher31.hidden=!visible;
+  place31();
+}
+let frame31;
+function place31(){
+  if(frame31||launcher31.hidden||chat31.open)return;
+  frame31=requestAnimationFrame(()=>{
+    frame31=0;if(launcher31.hidden||chat31.open)return;
+    const el=launcher31,box=el.getBoundingClientRect(),x=box.left,bottom=box.bottom+(+el.dataset.shift||0);
+    let shift=0;
+    // Leave the nearest action accessible, even over a small scrolling form.
+    for(const dy of [0,56,112,168]){
+      if(bottom-dy<80)break;
+      const covered=[5,25,45].some(i=>[5,25,45].some(j=>document.elementsFromPoint(x+i,bottom-dy-j).some(n=>!el.contains(n)&&n.closest('button,input,textarea,a,select,summary,[role="button"]'))));
+      if(!covered){shift=dy;break}
+    }
+    el.dataset.shift=shift;el.style.transform='translateY(-'+shift+'px)';
+  });
+}
+function size31(){
+  if(!chat31.open)return;
+  const v=window.visualViewport;if(!v)return;
+  chat31.style.setProperty('--view31',v.height+'px');
+  chat31.style.setProperty('--lift31',Math.max(0,innerHeight-v.height-v.offsetTop)+'px');
+  if(document.activeElement===q31)q31.scrollIntoView({block:'nearest'});
+}
+const watch31=new MutationObserver(dock31);
+watch31.observe($('office'),{attributes:true,attributeFilter:['hidden']});
+for(const d of [$('application'),$('journal'),$('coaching'),$('confirm')]){
+  watch31.observe(d,{attributes:true,attributeFilter:['open'],subtree:d.id==='coaching',childList:d.id==='coaching'});
+}
+document.addEventListener('scroll',place31,{capture:true,passive:true});
+window.addEventListener('resize',place31);
+window.visualViewport?.addEventListener('resize',size31);
+window.visualViewport?.addEventListener('scroll',size31);
+
 function display31(data){
   history31.replaceChildren();
   for(const row of data.rows.slice().reverse()){
@@ -3522,25 +3597,32 @@ async function talk31(op){
     p.confirm=true;p.proof=proof31;
   }
   invalidate31();const id=seq31;
-  busy31=true;$('ouvrir31').disabled=true;const controls=[q31,$('voir31')];controls.forEach(x=>x.disabled=true);
+  busy31=op;const controls=[q31,$('voir31')];controls.forEach(x=>x.disabled=true);
   status31.textContent=op==='ask'?'Claude prépare une réponse…':'Vérification…';
   let timer;
   try{
     const d=await Promise.race([rpc('dialogue31',p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Délai dépassé.')),30000)})]);
-    if(!adminSession()||!chat31.open||seq31!==id)return;
+    if(!adminSession()||seq31!==id)return;
     status31.textContent='';
     if(op==='preview'){
       $('json31').textContent=d.packet;proof31=d.proof;preview31.hidden=false;confirm31.focus();
     }else{
       display31(d);
-      if(op==='ask'&&d.last?.state==='done'){q31.value='';history31.scrollIntoView({block:'nearest'})}
+      if(op==='ask'&&d.last?.state==='done'){q31.value='';if(chat31.open)history31.scrollIntoView({block:'nearest'})}
     }
   }catch(e){
-    if(adminSession()&&chat31.open&&id===seq31)status31.textContent=op==='ask'&&/Connexion interrompue|Délai dépassé/.test(e.message)?'Résultat incertain. Consulte les échanges avant de réessayer.':e.message;
-  }finally{clearTimeout(timer);busy31=false;controls.forEach(x=>x.disabled=false);$('ouvrir31').disabled=false}
+    if(adminSession()&&id===seq31)status31.textContent=op==='ask'&&/Connexion interrompue|Délai dépassé/.test(e.message)?'Résultat incertain. Consulte les échanges avant de réessayer.':e.message;
+  }finally{clearTimeout(timer);if(id===seq31){busy31=false;controls.forEach(x=>x.disabled=false)}}
 }
-$('ouvrir31').onclick=()=>{if(!adminSession()||busy31)return;close31();chat31.showModal();chat31.scrollTop=0;talk31('read')};
-$('fermer31').onclick=close31;chat31.oncancel=close31;
+open31.onclick=()=>{
+  if(!adminSession()||launcher31.hidden||chat31.open)return;
+  open31.setAttribute('aria-expanded','true');
+  chat31.showModal();size31();
+  if(!busy31)talk31('read');
+};
+$('fermer31').onclick=minimize31;
+chat31.oncancel=e=>{e.preventDefault();minimize31()};
+
 q31.oninput=invalidate31;confirm31.onchange=()=>approve31.disabled=!confirm31.checked;
 $('voir31').onclick=()=>talk31('preview');approve31.onclick=()=>talk31('ask');
 
