@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-MJJlaPwlY8yaoaj8QuNNAlMhGbeoR4g/pfuRu90pW5w=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-88fQs3cCfOYNifsGnAFcYDrbI6ooDkVgvgWG4ov3e3s=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -2198,7 +2198,7 @@ function defiPlan_(previous,today,duration) {
     const d=journal[+f.dataset.journal-1];
     if(!Array.isArray(v.rows)||v.rows.length<d.min||v.rows.length>d.max)throw Error('Brouillon incompatible');
     const grid=f.querySelector('.jrRows');
-    if(grid)grid.innerHTML=v.rows.map((r,i)=>jrRow(d,r,i)).join('');
+    if(grid)grid.innerHTML=v.rows.map((r,i)=>jrRow(d,d.n===12?jrShow(d,r,i):r,i)).join('');
     v.meta.forEach((x,i)=>f.elements.namedItem('m_'+i).value=x);
     v.answers.forEach((x,i)=>f.elements.namedItem('q_'+i).value=x);
     jrMeasure(f);
