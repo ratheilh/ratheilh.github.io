@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-Gm/UdYIfI6scCScb7BGKJve4SS7mlh5/g3TFhvvUzoU='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-52sIs3HDKaLlFN7sNiJEqdr3RloyWaCBhvK90c3Km7g=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -160,8 +160,15 @@ dialog .line{margin-top:26px}
 #chat31 button{max-width:100%;white-space:normal;margin:.6rem 0}
 #chat31 #fermer31{font-size:.9rem;margin:0;padding:6px 9px;min-height:44px;white-space:nowrap;border-color:transparent}
 #chat31 input{width:auto;display:inline-block;vertical-align:middle;margin-right:3px}
-#apercu31,#historique31 article{padding:12px;background:#f0f6f3;border-radius:12px;margin:.7rem 0}
-#json31{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;font:14px/1.5 monospace}
+#chat31 #notice31{color:#193632;margin:.5rem 0 .9rem;padding:10px 12px;background:#f1f6f3;border-radius:10px;font-size:.95rem;line-height:1.42}
+#chat31 textarea{display:block;margin-bottom:.45rem}
+#chat31 .send31{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;justify-content:space-between}
+#chat31 #count31{font-size:.82rem;color:#42605a;font-variant-numeric:tabular-nums}
+#chat31 #valider31{padding:10px 13px;font-size:.96rem}
+#chat31 #valider31:disabled{cursor:default}
+#chat31 #etat31.block31{color:#843516;background:#fff2e9;padding:10px;border-radius:8px}
+#chat31 textarea[aria-invalid="true"]{border-color:#a73e23}
+#chat31 #historique31 article{padding:12px;background:#f0f6f3;border-radius:12px;margin:.7rem 0}
 #historique31 strong{margin:.4rem 0}#historique31 p,#etat31{margin:0}#etat31{color:#30574f;font-size:.94rem}
 @media(max-width:520px),(max-height:540px){#chat31{max-height:calc(var(--view31,100dvh) - 24px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}#chat31 :is(button,input,textarea){scroll-margin-bottom:4px}}
 </style>
@@ -281,17 +288,12 @@ dialog .line{margin-top:26px}
 <div id="bouton31" hidden><button id="ouvrir31" type="button" aria-haspopup="dialog" aria-controls="chat31" aria-expanded="false" aria-label="Dialogue privé avec Claude" title="Dialogue privé avec Claude"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 3v-3.55A4 4 0 0 1 3 14V8a4 4 0 0 1 4-4Z"/><path d="M8 9h8m-8 4h5"/></svg></button></div>
 <dialog id="chat31" aria-labelledby="titre31">
 <div class="line"><h2 id="titre31">Dialogue privé</h2><button class="plain" id="fermer31" type="button" autofocus><span aria-hidden="true">− </span>Réduire</button></div>
-<p>Anthropic reçoit la question que tu confirmes et peut la conserver. Aucun dossier, historique ni document du programme n’est joint.</p>
-<label for="question31">Ta question générale</label>
-<textarea id="question31" rows="3" maxlength="600" autocomplete="off" spellcheck="false" placeholder="Par exemple, comment organiser une réunion de dix minutes ?"></textarea>
-<small>600 caractères maximum. Utilise uniquement des situations fictives, sans nom, confidence ni texte inédit.</small>
-<button type="button" id="voir31">Vérifier avant envoi</button>
-<div id="apercu31" hidden>
-<strong>Contenu exact destiné à Anthropic</strong><pre id="json31"></pre>
-<label><input type="checkbox" id="confirmer31"> J’ai vérifié ce contenu et retiré toute information privée ou inédite.</label>
-<button type="button" id="valider31" disabled>Envoyer à Claude</button>
-</div>
-<p id="etat31" role="status"></p>
+<p id="notice31">Pose une question générale ou utilise un exemple fictif. Ne saisis ni données personnelles, ni confidences, ni contenu inédit.</p>
+<label for="question31">Ta question</label>
+<textarea id="question31" rows="3" maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="notice31 privacy31" placeholder="Comment organiser une réunion de dix minutes ?"></textarea>
+<small id="privacy31">Anthropic reçoit uniquement ta question et les consignes générales de réponse. Il peut les conserver. Aucun dossier, historique ou document n’est joint.</small>
+<div class="send31"><span id="count31">0 / 600</span><button type="button" id="valider31" disabled>Envoyer à Claude</button></div>
+<p id="etat31" role="status" aria-live="polite"></p>
 <h3>Échanges récents</h3><small>Jusqu’à trois échanges conservés dans le projet, accessibles à ses éditeurs. Vérifie les réponses avant de les utiliser.</small>
 <div id="historique31"></div>
 </dialog>
@@ -3514,22 +3516,26 @@ function forgetApplications(){
   if($('application').open)$('application').close();
   $('applicationData').replaceChildren();$('applicationName').textContent='';
 }
-const chat31=$('chat31'),q31=$('question31'),status31=$('etat31'),preview31=$('apercu31'),approve31=$('valider31'),confirm31=$('confirmer31'),history31=$('historique31');
-let seq31=0,proof31='',busy31=false;
-function invalidate31(){
-  seq31++;proof31='';preview31.hidden=true;confirm31.checked=false;approve31.disabled=true;$('json31').textContent='';status31.textContent='';
+const chat31=$('chat31'),q31=$('question31'),status31=$('etat31'),send31=$('valider31'),history31=$('historique31');
+let seq31=0,busy31='',uncertain31=false;
+function controls31(){
+  $('count31').textContent=q31.value.length+' / 600';
+  q31.readOnly=busy31==='preview'||busy31==='ask';
+  send31.disabled=!!busy31||!q31.value.trim()||uncertain31||!adminSession();
+}
+function say31(t,warning=false){
+  status31.textContent=t;status31.classList.toggle('block31',warning);
+  if(warning&&chat31.open)status31.scrollIntoView({block:'nearest'});
 }
 const launcher31=$('bouton31'),open31=$('ouvrir31');
 function close31(){
-  invalidate31();q31.value='';history31.replaceChildren();if(chat31.open)chat31.close();
-  busy31=false;q31.disabled=$('voir31').disabled=false;
-  open31.setAttribute('aria-expanded','false');launcher31.hidden=true;
+  ++seq31;busy31='';uncertain31=false;q31.value='';q31.removeAttribute('aria-invalid');
+  say31('');history31.replaceChildren();if(chat31.open)chat31.close();
+  controls31();open31.setAttribute('aria-expanded','false');launcher31.hidden=true;
 }
 function minimize31(){
   if(!chat31.open)return;
-  if(busy31==='preview'||proof31){
-    invalidate31();busy31=false;q31.disabled=$('voir31').disabled=false;
-  }
+  if(busy31==='preview'){++seq31;busy31='';controls31();say31('Envoi annulé. Ta question est conservée.')}
   chat31.close();open31.setAttribute('aria-expanded','false');
   if(adminSession()&&!launcher31.hidden)open31.focus({preventScroll:true});
 }
@@ -3585,46 +3591,100 @@ function display31(data){
   if(!s)return;
   status31.textContent=s.state==='done'?'Dernière réponse | '+s.input+' jetons en entrée et '+s.output+' en sortie | '+(s.cost/1000000).toFixed(6)+' $ estimés':s.state==='quota'?'Quota Anthropic atteint. Aucun nouvel essai automatique.':s.state==='pending'?'Appel en cours ou à vérifier. Rouvre cette fenêtre pour vérifier son état.':'Réponse indisponible ou incomplète. Aucun nouvel essai automatique.';
 }
+// Filtre de précaution local. Il ne certifie pas l'anonymat d'un texte.
+function prudent31(raw){
+  if(typeof raw!=='string'||raw.trim().length<3||raw.length>600)return false;
+  if(/[\u0000-\u0009\u000b-\u001f<>@]|\d(?:[ .()+-]*\d){6}|https?:|www\.|sk-ant-|ignore (les|toutes)|instructions? syst[eè]me|dossier (de|du)|participant[e]? (nomm|appel)|(?:je m’appelle|je m'appelle|mon nom est)/i.test(raw))return false;
+  const text=raw.normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/gu,'');
+  const plain=text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+  if(/[@<>]|https?:|www\.|(?:\w[\w-]*\.)+(?:com|net|org|info|fr|bj|io|me|co)\b|\s(?:arobase|at)\s|\[at\]|(?:\d[\s()./-]*){6}|(?:\d{1,2}[/-]){2}\d{2,4}|\b[a-z0-9_-]{27,}\b/i.test(plain))return false;
+  if(/\b(?:mot de passe|secret|jeton|token|identifiant|cle api|api key|telephone|e-?mail|adresse|nom de famille|prenom|nomme[es]?|s'appelle|m'appelle|habite|domicile|ne[es]? le|age[es]? de|dossier|fiche personnelle|profil de|compte de|patiente?|ordonnance|medicament|maladie|depression|traumatisme|revenu|salaire|dette|iban|suicide|diagnostic|handicap|religion|politique|sexuel\w*|violence\w*|confiden\w*|prive\w*|intime\w*|manuscrit|inedit\w*|chapitre|extrait|mes notes|mon livre|mon journal|mes reflexions|ma methode|nos documents|mes ecrits|verbatim|reponses? de|mes participants|ma participante|mon participant|un vrai participant|notre programme)\b|\b3\s*[q?]|optimise ta vie|\d+\s*(?:ans|rue|avenue|boulevard)\b/.test(plain))return false;
+  if(/[«»“”"]|\n(?:.*\n){2}|[A-Za-z0-9_-]{10,}:[\w-]+|(?:^|\s)(?:Mme|Mlle|M|Dr)\.?\s+\p{Lu}/u.test(text))return false;
+  // Favoriser les exemples sans prénoms, même fictifs.
+  const rest=text.trim().replace(/(^|[.?!]\s+)(?:J['’](?:aimerais|ai|hésite|envisage|organise|essaie|essaierai)|Qu['’](?:est-ce|en)|Compare|Définis|Quels|Comment|Pourquoi|Peux[- ]tu|Quelles?|Quels?|Quoi|Quand|Qui|Que|Puis-je|Est-ce|Aide-moi|Donne[- ]moi|Propose[- ]moi|Un|Une|Je|En|Si|Dans|Exemple|Imagine|Propose|Donne|Aide|Explique|Bonjour|Pour|Faut-il|Combien|Organiser|Fais|Crée|Rédige|Trouve|Résume|Suggère|Décris|Écris|Élabore|Prépare|As-tu|Y a-t-il|On|Le|La|Les|Combien|Sais-tu|Nous|Existe-t-il|Quand|Quoi|Fais-moi|Aurais-tu|Organise|Trouvons|Propose-moi|Conseilles-tu|Montre-moi|Liste|Donner|À|A|Sans|Envoie|Distingue|Améliore|Imagine|Construis|Voilà|Voici|Aider|Suggère-moi|Évalue|Reformule|Simplifie|Transforme|Dois-je|Devrais-je|Serait-il|Dis-moi|Est-il|Des|Peut-on|Peux)(?=[\s,.:!?]|$)/gu,'');
+  if(/(?:^|[^\p{L}])\p{Lu}[\p{L}-]{1,}/u.test(rest))return false;
+  if(/\b(?:pour|chez|avec|par|de)\s+[a-z-]+\s+(?:qui habite|a repondu|a ecrit|a obtenu)|\b(?:ma|sa|son|ses|mon|mes) (?:note privee|reponse au questionnaire|bilan personnel)|\b(?:j'ai|elle a|il a) obtenu \d|\b(?:participant|participante|client|cliente|personne) (?:reel\w*|numero|n[o°])/.test(plain))return false;
+  if(/\b(?:ma cliente|mon client|mon eleve|ma patiente|mon patient|mon collegue|ma collegue|notre participant|ses resultats|sa reponse|son score|son defi|sa candidature|son profil|elle m'a|il m'a|m'a confie|m'a dit|me confie|brouillon de|note pour|message de|capture de|je m'appelle|mes coordonnees|piece jointe|mes chapitres|ma recherche|mon projet de livre|non publie\w*|non partage\w*|ma propre theorie|mes idees originales|score de \d|notes? sur \d)\b|\b\d+(?:[.,]\d+)?\s*\/\s*(?:5|10|20|100)\b/.test(plain))return false;
+  if(/\b(?:pour|avec|chez|aider|conseiller|accompagner|encourager|remercier)\s+(?!(?:un|une|les?|la|des?|du|sa|ses|son|ma|mes|mon|toi|moi|mieux|cela|ce|ces|cette|nous|vous|tous|toutes|demain|aujourd'hui|apprendre|commencer|[a-z]{3,}(?:er|ir)|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b)[a-z-]{2,}[.?!\s]*$/.test(plain))return false;
+  if(/\b(?:ecris|redige|reponds|adresse|envoie)(?:-lui)?\s+(?:a|pour)\s+(?!une?\b|la\b|le\b|des\b|tous\b)[a-z-]{2,}\b/.test(plain))return false;
+  return true;
+}
+// Une seule question et des consignes fixes. Aucune voie de transfert du contexte.
+const system31="Réponds en français, en texte simple et concis. Aucune action extérieure ni accès aux dossiers. Si la question contient des données personnelles, demande une reformulation fictive sans répéter les données. Ne pose aucun diagnostic. N’invente ni fait ni source.";
+function standard31(result,question){
+  if(typeof result?.proof!=='string'||!result.proof||typeof result.packet!=='string')return false;
+  const expected=JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:420,system:system31,messages:[{role:'user',content:question}]});
+  return result.packet===expected&&new TextEncoder().encode(expected).length<=2400;
+}
 async function talk31(op){
-  if(!adminSession()||busy31||!chat31.open)return;
-  const p={op};
-  if(op!=='read'){
-    p.question=q31.value.trim();
-    if(!p.question){q31.focus();status31.textContent='Écris une question générale.';return}
-  }
-  if(op==='ask'){
-    if(!proof31||!confirm31.checked)return;
-    p.confirm=true;p.proof=proof31;
-  }
-  invalidate31();const id=seq31;
-  busy31=op;const controls=[q31,$('voir31')];controls.forEach(x=>x.disabled=true);
-  status31.textContent=op==='ask'?'Claude prépare une réponse…':'Vérification…';
-  let timer;
-  try{
-    const d=await Promise.race([rpc('dialogue31',p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Délai dépassé.')),30000)})]);
-    if(!adminSession()||seq31!==id)return;
-    status31.textContent='';
-    if(op==='preview'){
-      $('json31').textContent=d.packet;proof31=d.proof;preview31.hidden=false;confirm31.focus();
-    }else{
-      display31(d);
-      if(op==='ask'&&d.last?.state==='done'){q31.value='';if(chat31.open)history31.scrollIntoView({block:'nearest'})}
+  if(!adminSession()||busy31||!chat31.open||launcher31.hidden||$('participantRead')?.open)return;
+  const sending=op==='preview',question=q31.value.trim();
+  if(sending){
+    if(uncertain31||!question)return;
+    if(!prudent31(q31.value)){
+      q31.setAttribute('aria-invalid','true');
+      say31('Rien n’a été envoyé. Reformule ta question avec un exemple fictif, sans nom, détail personnel ni texte inédit.',true);
+      return;
     }
+  }
+  const id=++seq31;
+  const current=()=>id===seq31&&adminSession();
+  busy31=op;controls31();say31(sending?'Vérification de la question…':'Lecture des échanges…');
+  async function call(data){
+    let timer;
+    try{return await Promise.race([rpc('dialogue31',data),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Délai dépassé.')),30000)})])}
+    finally{clearTimeout(timer)}
+  }
+  try{
+    let d;
+    if(sending){
+      const check=await call({op:'preview',question});
+      if(!current()||!chat31.open||launcher31.hidden||$('participantRead')?.open)return;
+      if(question!==q31.value.trim()||!prudent31(q31.value)||!standard31(check,question)){
+        say31('Envoi à Claude bloqué. Le contenu prévu ne correspond pas à une question générale seule.',true);return;
+      }
+      // Le clic explicite sur « Envoyer à Claude » porte uniquement sur ce texte.
+      busy31='ask';say31('Claude prépare une réponse…');
+      d=await call({op:'ask',question,confirm:true,proof:check.proof});
+    }else d=await call({op:'read'});
+    if(!current())return;
+    if(!Array.isArray(d?.rows))throw Error('État non vérifié');
+    say31('');display31(d);
+    uncertain31=d.last?.state==='pending';
+    if(d.last?.state==='uncertain')say31('Résultat incertain. Aucun nouvel essai automatique. Vérifie les échanges avant de réessayer.',true);
+    if(sending&&d.last?.state==='done'){
+      q31.value='';if(chat31.open)history31.scrollIntoView({block:'nearest'});
+    }else if(sending&&!d.last)throw Error('État non vérifié');
   }catch(e){
-    if(adminSession()&&id===seq31)status31.textContent=op==='ask'&&/Connexion interrompue|Délai dépassé/.test(e.message)?'Résultat incertain. Consulte les échanges avant de réessayer.':e.message;
-  }finally{clearTimeout(timer);if(id===seq31){busy31=false;controls.forEach(x=>x.disabled=false)}}
+    if(!current())return;
+    if(e.message==='Un appel est en cours ou vient de se terminer. Vérifie l’historique.'){
+      say31('Un appel est en cours ou date de moins de 15 secondes. Consulte les échanges avant de réessayer.',true);
+    }else if(e.message==='Limite de consommation sur 24 heures atteinte.'){
+      say31(e.message,true);
+    }else if(e.message==='Relis et confirme un nouvel aperçu.'){
+      say31('La vérification a expiré ou une autre fenêtre a pris le relais. Relis ta question avant de réessayer.',true);
+    }else if(e.message==='Raccourcis la question.'||e.message?.startsWith('Reformule brièvement,')){
+      say31('Rien n’a été envoyé à Claude. Raccourcis ta question et utilise uniquement un exemple fictif.',true);
+    }else if(busy31==='ask'){
+      uncertain31=true;
+      say31('Résultat incertain. Réduis puis rouvre le dialogue pour vérifier les échanges avant de réessayer.',true);
+    }else say31(sending?'Vérification impossible. Rien n’a été envoyé à Claude. Tu peux réessayer.':'Échanges indisponibles. Réduis puis rouvre le dialogue pour réessayer.',true);
+  }finally{if(id===seq31){busy31='';controls31()}}
 }
 open31.onclick=()=>{
-  if(!adminSession()||launcher31.hidden||chat31.open)return;
+  if(!adminSession()||launcher31.hidden||chat31.open||$('participantRead')?.open)return;
   open31.setAttribute('aria-expanded','true');
   chat31.showModal();size31();
   if(!busy31)talk31('read');
 };
 $('fermer31').onclick=minimize31;
 chat31.oncancel=e=>{e.preventDefault();minimize31()};
-
-q31.oninput=invalidate31;confirm31.onchange=()=>approve31.disabled=!confirm31.checked;
-$('voir31').onclick=()=>talk31('preview');approve31.onclick=()=>talk31('ask');
+q31.oninput=()=>{
+  q31.removeAttribute('aria-invalid');
+  if(!busy31&&!uncertain31)say31('');
+  controls31();
+};
+send31.onclick=()=>talk31('preview');
 
 function adminSession(){return role==='admin'&&!!token&&!!adminData&&!$('office').hidden&&Date.now()<deadline}
 $('forgetAnswers').onclick=()=>{forgetApplications();if(adminData)list()};
