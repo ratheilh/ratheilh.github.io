@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-YVjZqB9xmT5xpZfOYf3cU7xt1ozh/SU0Y4pcCR4iHzU=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-q4175lKml6eokuwkAHmRKCGNkEcsEplJnCTujB/qyAs=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -941,6 +941,110 @@ dialog.jrPreview [role=alert]{color:#9d371e}
 #suivi .gesture{padding:14px 0 0;margin:14px 0;min-width:0;border:0;border-top:1px solid #bccfc6}
 #suivi .gesture legend{font-weight:700;padding-right:12px;color:var(--pin)}
 #suivi .field select,#suivi .comparePick{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#suivi .dashHome{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+#suivi .dashHome p:not(.kicker){text-align:left;hyphens:none}
+#suivi .dashHome button:focus-visible{outline:3px solid #ac4226;outline-offset:2px}
+#suivi .dashHome .dashFocus{display:flex;gap:15px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#e9f3ec;border:1px solid #c5dbce;border-radius:15px;padding:18px 22px}
+#suivi .dashIntro{flex:1 1 53%;min-width:0}
+#suivi .dashFocus .row{justify-content:flex-start;gap:4px;max-width:100%}
+#suivi .dashFocus .row:has(.link){flex-direction:column;align-items:stretch}
+#suivi .dashFocus .kicker{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:.79rem;line-height:1.3;letter-spacing:.085em;color:#9c3d21}
+#suivi .dashFocus .kicker span+span{color:#365e53}
+#suivi .dashFocus h1{font-size:clamp(1.35rem,2.1vw,1.75rem);margin:5px 0;overflow-wrap:anywhere}
+#suivi .dashHome .dashHint,#suivi .dashPlan{font-size:.96rem;color:#2e5148;line-height:1.45}
+#suivi .dashPlan{margin-top:4px;white-space:pre-line}
+#suivi .dashDays{display:flex;gap:5px;flex-wrap:wrap;list-style:none;margin:11px 0 7px;padding:0}
+#suivi .dashDays li{display:grid;place-items:center;border-radius:7px;border:1px solid var(--edge);color:var(--txt);background:var(--bg);min-width:28px;height:28px;font-weight:700;font-size:.86rem}
+#suivi .dashDays li[aria-current=date]{outline:2px solid #a74223;outline-offset:1px}
+#suivi .dash-done{--edge:#096154;--bg:#096154;--txt:white}
+#suivi .dash-off{--edge:#6a8799;--bg:#d4e4f0;--txt:#274455}
+#suivi .dash-miss{--edge:#a87b56;--bg:#f4e2d5;--txt:#71381a}
+#suivi .dash-part{--edge:#559174;--bg:#b6dbc5;--txt:#0e4839}
+#suivi .dash-moved{--edge:#9e742c;--bg:#f7e4ad;--txt:#593d14}
+#suivi .dash-unknown{--edge:#68847c;--bg:white;--txt:#294f46}
+#suivi .dash-future{--edge:#b6c8bf;--bg:transparent;--txt:#4e685f}
+#suivi .dashDays li.dash-future,#suivi .dashLegend span.dash-future:before{border-style:dashed}
+#suivi .dashSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#suivi .dashLegend{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:.8rem;color:#3e5952}
+#suivi .dashLegend span{display:inline-flex;align-items:center;gap:5px}
+#suivi .dashLegend span:before{content:"";width:9px;height:9px;background:var(--bg);border:1px solid var(--edge);border-radius:3px}
+#suivi .dashLegend+.dashHint{margin-top:8px}
+#suivi .dashPaths{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:15px}
+#suivi .dashPaths section{background:white;border:1px solid #d4e2da;border-radius:15px;padding:15px 18px;min-width:0}
+#suivi .dashPaths h2{font-size:clamp(1.16rem,2.3vw,1.4rem);margin-bottom:8px}
+#suivi .dashPaths :is(ol,ul){list-style:none;padding:0;margin:0}
+#suivi .dashPaths li{min-width:0;position:relative}
+#suivi .dashHome .dashItem{display:flex;width:100%;gap:8px;align-items:center;background:transparent;border:0;text-align:left;min-height:57px;color:var(--pin);padding:8px 1px;line-height:1.3;border-radius:5px}
+#suivi .dashHome button.dashItem:enabled:hover{background:#f1f7f3}
+#suivi .dashItemText{flex:1;min-width:0;display:grid;gap:3px}
+#suivi .dashItemText strong{font-weight:700}
+#suivi .dashState{font-weight:400;font-size:.88rem;color:#47605a}
+#suivi .dashItem svg,#suivi .dashReport svg{flex:none}
+#suivi .dashLocal .dashState{color:#953c1e}
+#suivi .dashPaths .dashLocked{background:#f2f5f1;padding-bottom:7px}
+#suivi .dashLocked .dashHint{font-size:.89rem;margin-bottom:8px}
+#suivi .dashLocked button.link{padding:5px 0}
+#suivi .dashHome button.dashReport{width:100%;background:#fbf5eb;border:1px solid #e7dcc8;border-radius:13px;display:flex;gap:12px;padding:13px 19px;justify-content:space-between;text-align:left;align-items:center}
+#suivi .dashHome button.dashReport:hover{background:#f7eedf;border-color:#ab805d}
+#suivi .dashReport>span{display:flex;gap:4px 18px;align-items:baseline;flex-wrap:wrap}
+#suivi .dashReport strong{font-family:var(--ser);font-size:1.16rem}
+#suivi .dashReport span span{font-size:.94rem;color:#3b564f;font-weight:400}
+#suivi .dashHome+.jfoot{margin-top:6px}
+@media(max-width:825px){
+ #suivi .dashPaths{grid-template-columns:minmax(0,1fr);gap:12px}
+ #suivi .dashPaths section{padding:14px}
+ #suivi .dashHome .dashFocus{padding:15px;gap:11px}
+ #suivi .dashHome{gap:12px}
+ #suivi .dashFocus .row{width:100%}
+ #suivi .dashFocus .row button{width:100%;padding:10px}
+ #suivi .dashFocus .row button.link{padding:4px}
+ #suivi .dashHome button.dashReport{padding:13px 14px}
+ #suivi .dashDays{gap:5px}
+ #suivi .dashDays li{min-width:26px}
+ #suivi .dashFocus .kicker{font-size:.74rem;letter-spacing:.065em}
+ #suivi .dashIntro{flex-basis:100%}
+}
+#suivi .dashPaths section:first-child{display:flex;flex-direction:column}
+#suivi .dashPaths ol{flex:1;display:grid;align-content:stretch;grid-template-rows:repeat(4,auto)}
+#suivi .dashPaths ol .dashItem{height:100%;gap:13px}
+#suivi .dashStep{display:grid;place-items:center;position:relative;flex:none;width:32px;height:32px;border-radius:50%;font-size:.9rem;color:var(--pin);background:#fff;border:1.5px solid #80a897}
+#suivi .dashPaths ol li:not(:last-child)::before{content:"";position:absolute;pointer-events:none;left:16px;top:50%;width:2px;background:#c1d7cd;height:100%}
+#suivi .dashDone .dashStep{background:#16624e;color:white;border-color:#16624e}
+#suivi .dashPick .dashStep{color:#fff;background:#a13e1f;border-color:#a13e1f}
+#suivi .dashSuggest{font-size:.77rem;color:#99391b;text-transform:uppercase;font-weight:700;letter-spacing:.06em}
+#suivi .dashPaths ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 31px;margin:12px 0 2px}
+#suivi .dashPaths ul li:nth-child(3){grid-column:2;grid-row:2}
+#suivi .dashPaths ul li:nth-child(4){grid-column:1;grid-row:2}
+#suivi .dashPaths ul li:after{content:"";position:absolute;pointer-events:none;background:#548171;width:21px;height:12px;clip-path:polygon(0 50%,25% 4%,31% 14%,15% 43%,85% 43%,69% 14%,75% 4%,100% 50%,75% 96%,69% 86%,85% 57%,15% 57%,31% 86%,25% 96%)}
+#suivi .dashPaths ul li:nth-child(1):after{left:calc(100% + 5px);top:calc(50% - 6px)}
+#suivi .dashPaths ul li:nth-child(2):after{top:calc(100% + 7px);left:calc(50% - 10px);transform:rotate(90deg)}
+#suivi .dashPaths ul li:nth-child(3):after{right:calc(100% + 5px);top:calc(50% - 6px);transform:rotate(180deg)}
+#suivi .dashPaths ul li:nth-child(4):after{bottom:calc(100% + 7px);left:calc(50% - 10px);transform:rotate(-90deg)}
+#suivi .dashPaths ul .dashItem{background:#f3f8f5;border-radius:12px;border:1px solid #d2e6da;height:100%;flex-direction:column;justify-content:center;padding:10px 6px;text-align:center;gap:4px;min-height:112px}
+#suivi .dashPaths ul .dashItemText{flex:0 1 auto;min-width:0;max-width:100%}
+#suivi .dashPaths ul .dashItem:enabled:hover{background:#e6f4ec;border-color:#20775e}
+#suivi .dashPhase{color:#44685b;font-weight:400;font-size:.84rem}
+#suivi .dashPaths ul .dashPick .dashItem{background:#fff6e9;box-shadow:inset 0 0 0 1px #b4562d;border-color:#b4562d}
+#suivi .dashPick .dashIcon{color:var(--clay)}
+#suivi .dashLocked ul .dashItem{color:#405a51;background:transparent;border-color:#c7d5cd}
+#suivi .dashLocked ul .dashIcon{display:none}
+#suivi .dashLocked ul .dashItem{min-height:85px}
+#suivi .dashPaths section:nth-child(2) .dashHint{font-size:.88rem}
+@media(max-width:825px){
+ #suivi .dashPaths ol{grid-template-rows:auto}
+ #suivi .dashPaths ol .dashItem{gap:10px}
+ #suivi .dashPaths ul .dashItem{font-size:.91rem}
+ #suivi .dashPaths ul .dashState,#suivi .dashPhase{font-size:.8rem}
+ #suivi .dashPaths ul .dashSuggest{font-size:.72rem}
+}
+@media(max-width:380px){
+ #suivi .dashPaths ul{column-gap:24px}
+ #suivi .dashPaths ul li:nth-child(1):after{left:calc(100% + 1px)}
+ #suivi .dashPaths ul li:nth-child(3):after{right:calc(100% + 1px)}
+ #suivi .dashPaths ul .dashItem{padding:8px 4px;font-size:.86rem}
+}
+@media(forced-colors:active){#suivi .dashPaths ul li:after{forced-color-adjust:none;background:ButtonText}}
+
 #suivi .synStack,#suivi .synBody,#suivi .synReading,#suivi .synReading section{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 #suivi .synReport{gap:12px}
 #suivi .synReport .kicker{font-size:.79rem}
@@ -1767,47 +1871,122 @@ function defiPlan_(previous,today,duration) {
     return '<div class="row">'+jump('seed','Passer à ma première matrice','main')+'</div>';
   }
   function journeyHome(){
-    const w=data.weeks[0],a=lifeAccess_(data,data.today),j=life(),q=questionnaireDraft();
-    const total=formLength(),n=w?elapsed(w):0, done=ended(w), count=q?Object.keys(q.fields).filter(k=>/^q\d+$/.test(k)).length:0;
-    const matrix=hasMatrix(j),draft=draftFor('matrix'),seedDraft=draftFor('firstMatrix');
-    let title,detail,action;
-    if(w&&!done){
-      const due=n>=w.days.length-1,today=w.days[n]?.status;
-      title=due?'Ton point d’étape':n<0?'Ton défi commence demain':today?'Ta journée est renseignée':'Ta journée de défi';
-      detail=esc(w.what)+'<br>'+esc(range(w))+'<br>'+(due?'Qu’as-tu appris, même les jours où tu n’as pas fait le geste ?':n<0?'Relis ton engagement avant de commencer.':today?'Tu peux revoir ta réponse et consulter les autres journées du défi.':'Jour '+(n+1)+' sur '+w.days.length+'. Comment cela s’est-il passé ?');
-      if(a.ready&&data.weeks.length>1){const [r,label,hint]=routeAp();action=jump(r,label,'main');detail=esc(w.what)+'<br>'+esc(range(w))+'<br>'+hint}else action=due?jump('week0','Faire mon point d’étape','main'):jump('trial',n<0?'Voir mon défi':today?'Poursuivre mon défi':'Renseigner ma journée','main');
-    }else if(!a.profile){
-      title=count===total?'Valide ton questionnaire':q?'Reprends ton questionnaire':'Découvre ta personnalité';
-      detail=count===total?'Tes '+total+' réponses sont prêtes. Rouvre ton questionnaire pour les relire et les valider. Ton profil sera alors calculé.':(q?count+(count===1?' réponse':' réponses')+' sur '+total+'. ':'')+'Réponds à cinq affirmations à la fois. Tu pourras faire une pause entre deux réponses.'+(a.challenge?' Enregistre ton profil pour poursuivre.':'');
-      action=count===total?btn('personalityForm','Relire mes réponses','main'):questionnaireButton();
-    }else if(a.required&&!a.matrix){
-      title='Ma première matrice';detail='Choisis une situation et enregistre au moins une case de ta matrice.';action=jump('seed',seedDraft?'Reprendre ma première matrice':'Ma première matrice','main');
-    }else if(!a.challenge){
-      title='Ton premier défi';detail='Choisis un seul geste à essayer pendant sept jours. Quand et où pourras-tu le faire ?';
-      action=jump('trial',draftFor('start/first')?'Reprendre la préparation':'Préparer mon premier défi','main');
-    }else{
-      const [route,label,hint]=routeAp();
-      title=draftFor('start/'+w.start)?'Ton prochain défi':draft?'Ta matrice en cours':'Approfondissement';detail=hint;
-      action=jump(route,label,'main');
+    const ws=data.weeks,w=ws[0],first=ws.at(-1),j=life(),a=lifeAccess_(data,data.today);
+    const ready=lifeReady(),q=questionnaireDraft(),total=formLength(),seed=draftFor('firstMatrix');
+    const count=q?P.items(formVersion()).filter(i=>/^[1-5]$/.test(q.fields[pid(i)]||'')).length:0;
+    const next=draftFor('start/'+(w?.start||'first')),matrix=ready&&draftFor('matrix');
+    const local=d=>d.failed?'Copie impossible. Garde cet onglet ouvert.':d.pending?'Saisie non envoyée':'Brouillon sur cet appareil';
+    const active=w&&!ended(w),firstDay=first?elapsed(first):-1,firstDue=!!first&&firstDay>=first.days.length-1;
+    const firstDone=!!first&&ended(first),firstReview=first&&draftFor('review/'+first.start);
+    const firstStart=!first&&next;
+    const card=(eyebrow,title,info,action)=>`<section class="jhero dashFocus"><div class="dashIntro">
+        <p class="kicker">${eyebrow}</p><h1 tabindex="-1">${esc(title)}</h1>${info}
+      </div><div class="row">${action}</div></section>`;
+    const hint=s=>'<p class="dashHint">'+esc(s)+'</p>';
+    const draftNote=d=>d?hint(local(d)):'';
+    let suggested='';
+    function lead(){
+      if(active){
+        const n=elapsed(w),length=w.days.length,end=length-1,due=n>=end,future=n<0,isFirst=first===w;
+        const day=w.days[n],today=day&&draftFor('day/'+w.start+'/'+n),review=due&&draftFor('review/'+w.start);
+        const yes=day&&Object.hasOwn(states,day.status);
+        suggested=isFirst?(due?'firstReview':'firstDay'):'try3';
+        const stage=isFirst?'Mon premier défi':'Mes expériences';
+        const label=future?'Début le '+full(w,0).replace(/\b1 /,'1er '):n>end?'Bilan à faire':'Jour '+(n+1)+' sur '+length;
+        const meta='<span>'+esc(stage)+'</span><span>'+esc(label)+'</span>';
+        const dayName=i=>full(w,i).replace(/\b1 /,'1er ');
+        const info=future?'Le suivi s’ouvrira le jour du départ.':day?'Aujourd’hui, '+dayName(n)+' | '+(yes?states[day.status]:'Non renseigné'):'Défi terminé le '+dayName(end)+'.';
+        const when=w.when?.trim()&&n<=end?'<p class="dashPlan"><strong>Créneau choisi</strong> | '+esc(w.when)+'</p>':'';
+        const status=hint(info)+when+draftNote(due?review:today);
+        const dayRoute=isFirst?'firstDay':ready?'days0':'week0';
+        const days=day&&length<=14?'<ol class="dashDays" aria-label="Suivi du défi">'+w.days.map((d,i)=>{
+          const code=i>n?'future':Object.hasOwn(states,d.status)?d.status:'unknown';
+          const text=code==='future'?'À venir':states[code]||'Non renseigné';
+          const date=esc(full(w,i)+' | '+text);
+          return '<li class="dash-'+code+'" '+(i===n?'aria-current="date"':'')+' title="'+date+'"><span aria-hidden="true">'+(i+1)+'</span><span class="dashSr">'+date+'</span></li>';
+        }).join('')+'</ol>':'';
+        const track=days?days+'<p class="dashLegend">'+Object.entries(states).filter(([code])=>w.days.some((d,i)=>i<=n&&d.status===code)).map(([code,name])=>'<span class="dash-'+code+'">'+name+'</span>').join('')+(w.days.some((d,i)=>i<=n&&!d.status)?'<span class="dash-unknown">Non renseigné</span>':'')+(n<end?'<span class="dash-future">À venir</span>':'')+'</p>':'';
+        const action=due?jump(isFirst?'firstReview':'week0',(review?'Reprendre':'Faire')+(isFirst?' mon premier bilan':' mon point d’étape'),'main'):
+          jump(dayRoute,future?'Revoir mon engagement':today?'Reprendre ma journée':yes?'Relire ma journée':'Renseigner ma journée','main');
+        const extra=due&&day?jump(dayRoute,today?'Reprendre ma journée':yes?'Relire ma journée':'Renseigner ma journée','link'):'';
+        const note=due?hint('Tu peux faire le bilan même si certaines journées restent vides.'):'';
+        return card(meta,w.what,status+track+note,action+extra);
+      }
+      if(!a.profile){
+        suggested='personality';
+        const text=q?(count===total?'Relis tes réponses avant d’enregistrer ton profil.':count+' réponse'+(count===1?'':'s')+' sur '+total+'.'):'Réponds à '+total+' affirmations par groupes de cinq, à ton rythme.';
+        return card('Découverte','Ma personnalité',hint(text)+draftNote(q),count===total?btn('personalityForm','Relire mes réponses','main'):questionnaireButton());
+      }
+      if(a.required&&!a.matrix)suggested='seed';
+      if(suggested==='seed')return card('Découverte','Ma première matrice',hint('Décris une situation et remplis au moins une case avant d’enregistrer.')+draftNote(seed),jump('seed',seed?'Reprendre ma première matrice':'Commencer ma première matrice','main'));
+      if(!a.challenge)suggested='firstDay';
+      if(suggested==='firstDay')return card('Découverte','Mon premier défi',hint('Choisis un geste simple à essayer pendant sept jours.')+draftNote(firstStart),jump('firstDay',firstStart?'Reprendre mon premier défi':'Préparer mon premier défi','main'));
+      const [route,label,help]=routeAp();
+      const num=/^sheet(\d+)$/.exec(route)?.[1],sheet=num&&journal[Number(num)-1];
+      const d=route==='new'?next:route==='matrixEdit'?matrix:route==='hours'?draftFor('hours'):sheet&&(draftFor(jk(sheet))||draftFor('f'+num));
+      suggested=sheet?familyAp(num):route==='hours'?'know':route==='matrixEdit'?'map3':route==='new'?'try3':'reflect';
+      const title=sheet?sheet.title:route==='matrixEdit'?'Ma matrice 3?':route==='hours'?'Mes 168 heures':route==='new'?'Mon prochain défi':route==='reflect'?'Prendre du recul':'Ma prochaine étape';
+      const cta=route==='matrixEdit'?(matrix?'Reprendre ma matrice 3?':'Compléter ma matrice 3?'):route==='new'?(next?'Reprendre la préparation':'Préparer mon prochain défi'):label;
+      const text=d?local(d):route==='reflect'&&w.review.next==='pause'?'Tu as choisi de faire une pause. Tu peux relire ce que tu veux préserver ou ajuster.':help;
+      return card('Approfondissement'+(num?' | Fiche '+num:''),title,hint(text),jump(route,cta,'main'));
     }
-    const stage=(label,finished,status)=>`<li class="${finished?'reached':''}"><b>${label}</b><span>${finished?'✓ ':''}${status}</span></li>`;
-    return `<div class="stack"><div class="jhero panel stack">${heading3('Ma prochaine étape',title)}
-      <p class="jtext">${detail}</p><div class="row">${action}</div>${!a.profile&&!w&&!q?'<p class="quiet">Je te conseille de commencer par « Ma personnalité ». Tu peux aussi commencer par « Mon premier défi ». Pour accéder à « Approfondissement », enregistre ton profil, '+(a.required?'ta première matrice, ':'')+'puis ton premier bilan.</p>':''}</div>
-      <ol class="milestones">${stage('Ma personnalité',a.profile,a.profile?'Profil enregistré':q?count+' / '+total:'À découvrir')}
-      ${stage('Ma première matrice',a.matrix&&!seedDraft,seedDraft?(a.matrix?'Modifications en brouillon':'Brouillon'):a.matrix?'Enregistrée':a.required?'Une case suffit':'Facultative')}
-      ${stage('Mon premier défi',!!w,w?a.challenge?'Terminé':'En cours':'À préparer')}
-      ${stage('Mon premier bilan',a.challenge,a.challenge?'Enregistré':w&&n>=w.days.length-1?'Disponible':'Dès le 7ᵉ jour')}
-      ${stage('Approfondissement',a.ready&&matrix&&!draft&&availableSteps().length>0,!a.ready?'Aperçu':draft?'Brouillon':matrix?availableSteps().length?'Matrice enregistrée':'Geste à préciser':'Accessible')}</ol>
-      ${a.ready?`<details class="jexample"><summary>Mes outils et mes défis</summary>${nextTools()}${done?jump('new','Préparer un autre défi','link'):''}</details>`:''}</div>`;
+    const focus=lead();
+    const arrow='<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 2 6 6-6 6"/></svg>';
+    const phases={know:'Observer',map3:'Projeter et analyser',try3:'Agir',reflect:'Réévaluer'};
+    const symbols={
+      know:'<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>',
+      map3:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 9h18M3 15h18"/>',
+      try3:'<path d="M5 21V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0"/>',
+      reflect:'<path d="M3 9a9 9 0 1 1 1 9M3 3v6h6M12 7v6l4 2"/>'
+    };
+    const badge=key=>'<svg class="dashIcon" aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+symbols[key]+'</svg>';
+    const pathKeys=['personality','seed','firstDay','firstReview'];
+    function item(route,label,status,ok=false,draft=false,key=''){
+      const focus=!!route&&suggested===route;
+      const marker=focus?'<span class="dashSuggest">'+(active?'Suivi prioritaire':draft?'À reprendre':'Piste proposée')+'</span>':'';
+      const name='<strong>'+esc(label)+'</strong>';
+      const note='<span class="dashState">'+esc(status)+'</span>';
+      const icon=key?badge(key):'<span class="dashStep" aria-hidden="true">'+(ok?'✓':pathKeys.indexOf(route)+1)+'</span>';
+      const body=icon+'<span class="dashItemText">'+(key?'<span class="dashPhase">'+phases[key]+'</span>':'')+name+note+marker+'</span>';
+      return '<li class="'+(focus?'dashPick ':'')+(ok?'dashDone ':'')+(draft?'dashLocal':'')+'">'+(route?jump(route,body+(key?'':arrow),'dashItem'):'<div class="dashItem">'+body+'</div>')+'</li>';
+    }
+    const seedStatus=a.matrix?'Enregistrée':a.required?'Situation et une case à remplir':(seed?'Ton accès ne dépend pas de cette étape.':'Non renseignée. Cette étape ne bloque pas ton accès.');
+    const firstStatus=!first?firstStart?local(firstStart):'À préparer':firstDone?'Terminé':firstDay<0?'Début le '+full(first,0).replace(/\b1 /,'1er '):firstDay>=first.days.length?'Période terminée':'Jour '+(firstDay+1)+' sur '+first.days.length;
+    const reviewStatus=firstDone?'Enregistré':firstDue?'Disponible':first?'Dès le '+full(first,first.days.length-1).replace(/\b1 /,'1er '):'Dès le 7ᵉ jour du défi';
+    const profileStatus=a.profile?'Profil enregistré':q?count+' sur '+total+' réponses':'À découvrir';
+    const withDraft=(status,d,saved)=>d?(saved?status+' | ':'')+local(d):status;
+    const discovery=item('personality','Ma personnalité',withDraft(profileStatus,q,true),a.profile,!!q)+
+      item('seed','Ma première matrice',withDraft(seedStatus,seed,a.matrix||!a.required),a.matrix,!!seed)+
+      item('firstDay','Mon premier défi',firstStatus,firstDone,!!firstStart)+
+      item('firstReview','Mon premier bilan',withDraft(reviewStatus,firstReview,firstDone),firstDone,!!firstReview);
+    const group=(key,range)=>{
+      if(!ready)return item('',sectionsAp[key],range,false,false,key);
+      const sheets=journal.filter(d=>familyAp(d.n)===key);
+      const touched=sheets.filter(d=>!!j[jk(d)]||!!j['f'+d.n]?.trim()).length;
+      const last=sheets.map(d=>[d.n,draftFor(jk(d))||draftFor('f'+d.n)]).filter(([,d])=>d).sort((a,b)=>b[1].at-a[1].at)[0];
+      const fCount=touched?touched+' fiche'+(touched>1?'s enregistrées':' enregistrée'):range;
+      let status=fCount,dirty=false;
+      if(key==='try3'&&ws.length>1){
+        const done=ws.slice(0,-1).filter(ended).length;
+        status=active?elapsed(w)<0?'Défi programmé':elapsed(w)>=w.days.length-1?'Point d’étape à faire':'Défi en cours':done+' défi'+(done===1?' terminé':'s terminés');
+      }
+      if(key==='map3'&&hasMatrix(j))status='Matrice enregistrée';
+      if(key==='try3'&&next&&!active){dirty=true;status='Préparation | '+local(next)}
+      else if(key==='map3'&&matrix){dirty=true;status=withDraft(status,matrix,hasMatrix(j))}
+      else if(key==='know'&&draftFor('hours')){dirty=true;status='168 heures | '+local(draftFor('hours'))}
+      else if(last&&!(key==='try3'&&active)){dirty=true;status='Fiche '+last[0]+' | '+local(last[1])}
+      return item(key,sectionsAp[key],status,false,dirty,key);
+    };
+    const advanced=group('know','Fiches 1 à 10')+group('map3','Fiches 11 à 15')+group('try3','Fiches 16 à 18')+group('reflect','Fiches 19 et 20');
+    const missing=[!a.profile&&'ton profil',a.required&&!a.matrix&&'ta première matrice',!a.challenge&&'ton premier bilan'].filter(Boolean);
+    const conditions=ready?hint('Tu peux passer librement d’une rubrique à l’autre.'):hint('Pour ouvrir ce parcours, enregistre '+missing.join(', ').replace(/, ([^,]+)$/,' et $1')+'.');
+    return `<div class="dashHome">${notice}${focus}
+      <div class="dashPaths"><section><h2>Découverte</h2><ol aria-label="Étapes de découverte">${discovery}</ol></section>
+      <section class="${ready?'':'dashLocked'}"><h2>Approfondissement</h2>${conditions}
+        <ul aria-label="Cycle d’approfondissement">${advanced}</ul>${ready?'':jump('deepen','Voir l’aperçu','link')}</section></div>
+      ${jump('report','<span><strong>Mon bilan</strong><span>Ma synthèse actuelle et mon évolution</span></span>'+arrow,'dashReport')}
+    </div>`;
   }
-
-
-
-
-
-
-
-
 
   const remember='<label class="snapshot"><input type="checkbox" data-snapshot>Garder aussi une copie datée de ma matrice et de mes heures dans « Mon bilan ».</label>';
   const savedCopies=()=> (data.versions||[]).map((j,i)=>'<details class="jexample"><summary>Copie du '+esc(dated(j.copiedAt,j.updated))+(j.subject?' / '+esc(j.subject):'')+'</summary>'+(mode==='report'?matrixRecord(j):recordView(j))+'</details>').join('');
