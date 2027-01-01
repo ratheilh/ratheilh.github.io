@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-VK+ylPvBnbSYKfIvR4UpwusBI2hTB1SsupCiYxrHjJQ=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-YVjZqB9xmT5xpZfOYf3cU7xt1ozh/SU0Y4pcCR4iHzU=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -941,6 +941,84 @@ dialog.jrPreview [role=alert]{color:#9d371e}
 #suivi .gesture{padding:14px 0 0;margin:14px 0;min-width:0;border:0;border-top:1px solid #bccfc6}
 #suivi .gesture legend{font-weight:700;padding-right:12px;color:var(--pin)}
 #suivi .field select,#suivi .comparePick{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#suivi .synStack,#suivi .synBody,#suivi .synReading,#suivi .synReading section{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#suivi .synReport{gap:12px}
+#suivi .synReport .kicker{font-size:.79rem}
+#suivi .synReport :focus-visible{outline:3px solid #af461f;outline-offset:2px}
+#suivi .synReport .quiet{font-size:.9rem;line-height:1.45}
+#suivi .synReport button.link{justify-self:start;text-align:left;padding:6px 0}
+#suivi .synText{white-space:pre-wrap;overflow-wrap:anywhere}
+#suivi .synSwitch{display:flex;gap:18px;border-bottom:1px solid var(--line)}
+#suivi .synSwitch button{border:0;border-bottom:3px solid transparent;color:#45615b;background:none;padding:6px 4px;border-radius:0}
+#suivi .synSwitch button[aria-pressed=true]{border-color:var(--pin);color:var(--pin)}
+#suivi .synNow,#suivi .synSection,#suivi .synMap{padding:18px 22px;border:1px solid #d9e3de;border-radius:15px;background:white}
+#suivi .synNow{background:#edf5ef;border-color:#c7ddd0;padding-bottom:5px}
+#suivi .synNow .row>div{min-width:0;flex:1 1 56%;display:grid;gap:5px}
+#suivi .synNow h2{font-size:1.35rem}
+#suivi .synNow .synFold{margin-top:10px}
+#suivi .synSection h2{margin-bottom:14px}
+#suivi .synGrid{display:grid;grid-template-columns:minmax(252px,34%) minmax(0,1fr);gap:24px;align-items:start;margin:16px 0 10px}
+#suivi .synTriangle{position:relative;width:100%;max-width:360px;margin:15px auto;aspect-ratio:1.52}
+#suivi .synTriangle svg{position:absolute;width:100%;height:100%;inset:0}
+#suivi .synTriangle span{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);font:700 1.65rem var(--ser);color:var(--clay);background:#e5f0e6;border-radius:100%;padding:4px}
+#suivi .synTriangle button{position:absolute;bottom:2%;border-radius:22px;padding:8px 14px;min-width:33%;border-color:#71a190}
+#suivi .synTriangle button:nth-of-type(1){top:2%;left:50%;transform:translateX(-50%);bottom:auto}
+#suivi .synTriangle button:nth-of-type(2){left:0}
+#suivi .synTriangle button:nth-of-type(3){right:0}
+#suivi .synMap button[aria-pressed=true]{background:var(--pin);color:white;border-color:var(--pin)}
+#suivi .synMap button[data-syn=list]{font-size:.9rem}
+#suivi .synGrid.synList{grid-template-columns:1fr}
+#suivi .synReading section{gap:9px}
+#suivi .synReading section+section:not([hidden]){border-top:0}
+#suivi .synList .synReading section+section:not([hidden]){border-top:1px solid var(--line);padding-top:18px}
+#suivi .synReading h3 span{font:500 1rem "DM Sans",Arial,sans-serif;letter-spacing:0;padding-left:5px;color:#40665a}
+#suivi .synCols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#suivi .synCols>div{min-width:0;background:#f1f6f2;padding:14px;border-radius:10px}
+#suivi .synCols>div+div{background:#fbf5ec}
+#suivi .synCols strong{display:inline-block;color:var(--pin);margin-bottom:5px;font-size:.95rem}
+#suivi .synCols>div+div strong{color:#9c401e}
+#suivi .synFold{border-top:1px solid #d6e1da;min-width:0}
+#suivi .synFold>summary{padding:11px 0;min-height:44px}
+#suivi .synFold>summary::marker{color:#39705e}
+#suivi .synBody{gap:12px;padding:2px 0 14px 12px}
+#suivi .synBody strong{font-size:.94rem}
+#suivi .synRow{background:#f4f7f4;padding:12px;border-radius:9px;display:grid;gap:6px}
+#suivi .synSection>.synFold>.synBody{gap:5px}
+#suivi .synReport .week-counts{max-width:100%}
+@media(max-width:790px){
+ #suivi .synGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+ #suivi .synTriangle{margin:0 auto;max-width:285px}
+}
+@media(max-width:590px){
+ #suivi .synMap,#suivi .synNow,#suivi .synSection{padding:14px}
+ #suivi .synSwitch{gap:8px;font-size:.91rem}
+ #suivi .synSwitch button{flex:auto;min-width:0}
+ #suivi .synMap .row{gap:5px}
+ #suivi .synMap h2{font-size:1.14rem}
+ #suivi .synMap button[data-syn=list]{padding:5px 8px}
+ #suivi .synNow .row>div{flex-basis:100%}
+ #suivi .synNow{padding-bottom:3px}
+ #suivi .synCols{grid-template-columns:minmax(0,1fr)}
+ #suivi .synBody{padding-left:6px}
+ #suivi .synTriangle button{padding:6px 10px;font-size:.92rem}
+}
+#suivi .synReport details{margin-top:0}
+#suivi .synReport details>summary{margin-bottom:0}
+#suivi .synReport details[open]>summary{margin-bottom:6px}
+#suivi .synReport p:not(.kicker,.recap,.preview){text-align:left;hyphens:none}
+#suivi .synReport .synInfo{display:block}
+#suivi .synAnswers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,234px),1fr));gap:12px;margin-bottom:16px}
+#suivi .synAnswer{background:#f4f7f4;padding:12px 14px 4px;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between}
+#suivi .synAnswer strong{color:var(--pin)}
+#suivi .synAnswer .quiet{font-size:.85rem}
+#suivi .synAnswer button.link{font-size:inherit}
+#suivi .synAnswer .synText{display:block;margin-top:4px}
+#suivi .synReport .synSection>.synFold>.synBody{gap:9px}
+#suivi .synReport .synMap button[data-syn=list]{padding:8px}
+
+@media(min-width:720px){
+ #suivi .synAnswers:has(>div:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 #suivi .compareGrid{table-layout:fixed;width:100%;border-collapse:collapse;background:white;text-align:left;font-size:.96rem}
 #suivi .compareGrid :is(td,th){text-align:left;padding:10px;border:1px solid #cddecf;overflow-wrap:anywhere;vertical-align:top}
 #suivi .compareGrid thead th{background:var(--pin);color:white}
@@ -2358,14 +2436,143 @@ function defiPlan_(previous,today,duration) {
         return `<tbody><tr><th scope="rowgroup" colspan="2">${q} ${label}<span class="${x===y?'quiet':'diff'}">${diff}</span></th></tr><tr><td class="jtext">${value(x)}</td><td class="jtext">${value(y)}</td></tr></tbody>`;
       }).join('')).join('')}</table>`;
   }
+  // Mon bilan est une projection en lecture seule. Les brouillons restent dans leurs formulaires.
   function reportView(){
-    const weeks=data.weeks;
-    return `<div class="stack">${heading3('Mon parcours','Mon bilan')}<p>Compare tes matrices datées, relis les défis réalisés et ce que tu as appris. Choisis ensuite ton prochain objectif.</p>
-    ${lifeReady()?jump("deepen","Ouvrir Approfondissement","main"):jump('discover','Poursuivre Découverte','main')}
-    ${comparison()}
-    <details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>${matrixRecord(life())||'<p>Commence par une case dans « Approfondissement ».</p>'}</details>${savedCopies()}
-    ${weeks.length?'':`<div class="panel stack"><p>Ton premier point d’étape s’ouvrira le dernier jour de ton défi.</p>${startLink()}</div>`}
-    ${weeks.map((w,i)=>{
+    if(!participating())return '';
+    const ready=lifeReady(),j=life(),ws=data.weeks,profile=profiles().find(t=>P.complete(t));
+    const empty='<span class="quiet">Non renseigné</span>';
+    const filled=x=>typeof x==='string'&&!!x.trim();
+    const value=x=>filled(x)?'<span class="synText">'+esc(x)+'</span>':empty;
+    const line=(title,x)=>'<div><strong>'+esc(title)+'</strong><br>'+value(x)+'</div>';
+    const date=t=>Number(t)>0&&Number.isFinite(new Date(+t).getTime())?esc(jrWhen(+t)):'Date inconnue';
+    const fold=(title,body)=>'<details class="synFold"><summary>'+title+'</summary><div class="synBody">'+body+'</div></details>';
+    const columns=(a,b)=>'<div class="synCols">'+line('Ma vie actuelle',a)+line('Ma vie souhaitée',b)+'</div>';
+    const sheet=n=>{
+      const b=ready&&j[journalKeys(n)]&&jrData(journal[n-1]);
+      return b&&Array.isArray(b.answers)&&Array.isArray(b.meta)&&Array.isArray(b.rows)&&b.rows.every(Array.isArray)?b:null;
+    };
+    function source(n){
+      if(!ready)return '';
+      const d=journal[n-1],b=sheet(n),v=j[jk(d)],legacy=filled(j['f'+n]);
+      if(!v&&!legacy)return '';
+      const title='Fiche '+String(n).padStart(2,'0')+' | '+esc(d.title);
+      const link=jump('sheet'+n,'Relire la fiche '+n,'link');
+      if(!b)return fold(title,'<p>Ancien format à relire dans la fiche. Aucune réponse déduite.</p>'+link);
+      const rows=(d.cols.length?b.rows:[]).map((r,i)=>{
+        const offset=i<d.fixed.length?1:0;
+        if(!r.slice(offset).some(x=>filled(x)||typeof x==='number'))return '';
+        const shown=jrShow(d,r,i);
+        return '<div class="synRow">'+d.cols.map((k,c)=>line(k,shown[c])).join('')+'</div>';
+      }).join('');
+      const answers=d.qs.map((q,i)=>filled(b.answers[i])&&!highlights.some(([num,pos])=>num===n&&pos===i)?line(q,b.answers[i]):'').join('');
+      const meta=d.meta.map((k,c)=>filled(b.meta[c])?'<p>'+esc(k)+' | '+esc(b.meta[c])+'</p>':'').join('');
+      return fold(title,'<div class="quiet">Dernière version enregistrée | '+date(v.at)+meta+'</div>'+(rows||answers?rows+answers:b.answers.some(filled)?'<p>Réponse reprise dans la synthèse ci-dessus.</p>':empty)+(legacy?'<p>Une réponse antérieure au format libre est aussi disponible dans la fiche.</p>':'')+link);
+    }
+    const highlights=[[13,0,'Écart retenu'],[14,0,'Compromis retenu'],[15,0,'Ma priorité'],[18,2,'Ce que j’ai appris'],[18,4,'Suite envisagée au point d’étape'],[20,3,'Ce que je garde ou change']];
+    const short=highlights.map(([n,i,k])=>{
+      const text=sheet(n)?.answers?.[i];
+      return filled(text)?'<div class="synAnswer">'+line(k,text)+'<div class="quiet">'+jump('sheet'+n,'Fiche '+n,'link')+' | '+date(j[journalKeys(n)].at)+'</div></div>':'';
+    }).join('');
+    const sources=nums=>nums.map(source).join('');
+    const dims=['Rôles et valeurs','Actes et habitudes','Motivations, aspirations et résultats recherchés'];
+    const related=[[2,3,5],[6,7,8],[9,10]];
+    const matrices=[];
+    function addMatrix(title,m,t,go,action){
+      if(m&&questions3.some((_,i)=>[0,1].some(c=>filled(m['m'+i+c]))))
+        matrices.push({title,m,t,go,action});
+    }
+    if(ready)addMatrix('Approfondissement',j,j.matrixAt,'life','Relire ma matrice');
+    addMatrix('Découverte',j.firstMatrix,j.firstMatrix?.matrixAt,'seed','Relire ma première matrice');
+    const f11=sheet(11);
+    if(f11){
+      const m={horizon:f11.meta[1]};
+      f11.rows.slice(0,3).forEach((r,i)=>{m['m'+i+0]=r[1];m['m'+i+1]=r[2]});
+      addMatrix('Fiche 11',m,j[journalKeys(11)].at,'sheet11','Relire la fiche 11');
+    }
+    const controls=(group,options,label)=>'<div class="synSwitch" role="group" aria-label="'+label+'">'+options.map(([id,name],i)=>`<button type="button" data-syn="${group}" aria-pressed="${i===0}" aria-controls="${id}">${name}</button>`).join('')+'</div>';
+    const triangle=`<div class="synTriangle" role="group" aria-label="Choisis une question pour lire ses deux colonnes">
+      <svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true"><path d="M150 26 55 150H245Z" fill="#e5f0e6" stroke="#48826e" stroke-width="2"/><path d="M150 26v80L55 150M150 106l95 44" fill="none" stroke="#7ca996" stroke-dasharray="4 5"/></svg>
+      <span aria-hidden="true">3?</span>
+      ${questions3.map(([q],i)=>`<button type="button" data-syn="axis" aria-pressed="${!i}" aria-controls="synAxis${i}">${q}</button>`).join('')}</div>`;
+    const parts=questions3.map(([q],i)=>{
+      const relatedSheets=sources(related[i]);
+      return `<section data-pane="axis" id="synAxis${i}" ${i?'hidden':''}>
+        <h3>${q} <span>${dims[i]}</span></h3>
+        ${matrices.length?matrices.map(({m,title,t,go,action},k)=>{
+          const label=title+' | '+date(t);
+          const both=columns(m['m'+i+0],m['m'+i+1]);
+          const detail=(filled(m.subject)?'<p>'+esc(m.subject)+'</p>':'')+(filled(m.horizon)?'<p>Horizon | '+esc(m.horizon)+'</p>':'');
+          return k?fold(label,detail+both+jump(go,action,'link')):'<div class="quiet">'+label+detail+'</div>'+both+jump(go,action,'link');
+        }).join(''):'<p class="quiet">Aucune réponse enregistrée dans la matrice.</p>'}
+        ${relatedSheets?fold('Mes réponses dans les fiches',relatedSheets):''}
+      </section>`
+    }).join('');
+    const graph=`<section class="synMap"><div class="row"><h2>Mes trois questions</h2>
+      <button type="button" data-syn="list" aria-controls="synGrid">Vue liste</button></div>
+      <div class="synGrid" id="synGrid">${triangle}<div class="synReading" aria-live="polite">${parts}</div></div>
+      ${matrices.length>1?'<p class="quiet">Chaque source garde ses propres réponses. Si elles diffèrent, relis les dates et la situation décrite.</p>':''}
+      </section>`;
+    function current(w,i){
+      const day=elapsed(w),upcoming=day<0,due=day>=w.days.length-1;
+      const status=upcoming?'Défi programmé':due?'Point d’étape à faire':'Défi en cours';
+      const today=w.days[day],info=today?'Jour '+(day+1)+' sur '+w.days.length+' | '+(states[today.status]||'Non renseigné'):'';
+      const detail=[['Qui ai-je envie de devenir ?',w.who],['Pourquoi ?',w.why],['Quand ?',w.when],['Temps à dégager',w.source],['Signe de réussite',w.sign],['En cas d’imprévu',w.backup]].filter(([,x])=>filled(x)).map(([k,x])=>line(k,x)).join('');
+      const link=jump('week'+i,due?'Faire mon point d’étape':upcoming?'Voir mon défi':'Ouvrir mon suivi','main');
+      return `<article class="synNow"><div class="row"><div><p class="kicker">${status}</p><h2>${value(w.what)}</h2>
+         <p class="quiet">${esc(range(w))}${info?'<span class="synInfo">'+esc(info)+'</span>':''}</p></div>${link}</div>
+         ${fold('Détails du défi et journées',detail+timeline26(w)+(due&&day===w.days.length-1?jump(i===ws.length-1?'firstDay':'days'+i,'Revoir ma journée','link'):'')+(w.baseline?fold('Ma matrice et mes heures au départ',matrixRecord(w.baseline)||empty):''))}</article>`;
+    }
+    const active=ws.map((w,i)=>ended(w)?'':current(w,i)).join('');
+    const latest=ws.find(ended);
+    function lastStep(w){
+      const r=w.review;
+      return '<p class="quiet">Point d’étape | '+esc(range(w))+'</p>'+line('Défi',w.what)+line('Ce qui a changé',r.change)+line('Ce qui m’a aidé ou freiné',r.obstacle)+line('Suite choisie à ce moment-là',decisions[r.next])+(r.revisit?line('Quand y revenir ?',r.revisit):'')+jump('week'+ws.indexOf(w),'Relire ce point d’étape','link');
+    }
+    const reflection=sources([18,19,20]);
+    const hours=ready&&([j.protect,j.trade,j.agreement].some(filled)||activities.some((_,i)=>['a','b'].some(key=>j[key+i]!=null&&j[key+i]!==''))||j.extras?.length)?fold('Mes 168 heures | Dernière saisie enregistrée',line('Ce que je protège',j.protect)+line('Ce que je peux réduire ou déplacer',j.trade)+line('Accords à trouver',j.agreement)+jump('hours','Relire mes 168 heures','link')):'';
+    const choices=sources([12,13,14,15])+hours;
+    const light=profile?'<p class="quiet">'+esc(P.label(profile))+' | '+date(profile.at)+'</p><p>Mon profil décrit des tendances. Il peut m’aider à relire mes choix.</p>'+jump('personality','Relire mon profil','link'):'<p>Aucun profil enregistré.</p>';
+    const extra=sources([1,4,16,17,...(matrices.some(x=>x.go==='sheet11')?[]:[11])]);
+    const synthesis=`<div class="synStack" id="synNow" data-pane="view">
+      ${active||(!ws.length?'<p class="quiet">Aucun défi commencé.</p>':'')}
+      ${graph}
+      <section class="synSection"><h2>Mes choix et mes apprentissages</h2>
+      ${short?'<div class="synAnswers">'+short+'</div>':''}
+      ${fold('Écarts, compromis et priorités',choices||empty)}
+      ${fold('Ce que je retiens et la suite choisie',(latest?lastStep(latest):'')+reflection||empty)}
+      ${extra?fold('Mes autres repères',extra):''}
+      ${fold('Ma personnalité, un éclairage complémentaire',light)}
+      </section><p class="quiet">Cette synthèse reprend les réponses enregistrées. Les brouillons restent dans leurs fiches.</p>
+      <div>${ready?jump('deepen','Ouvrir Approfondissement'):jump('discover','Poursuivre Découverte')}</div>
+      </div>`;
+    const mainMatrix=ready?Object.fromEntries(Object.entries(j).filter(([k])=>!/^f\d+(v2)?$|^firstMatrix$/.test(k))):{};
+    const snapshots=ready?comparison()+'<details class="jexample"><summary>Ma matrice actuelle et mes heures</summary>'+(matrixRecord(mainMatrix)||'<p>Aucune réponse enregistrée.</p>')+'</details>'+savedCopies()+jump('life',hasMatrix(j)?'Revoir ma matrice':'Compléter ma matrice','link'):'';
+    const discovery=[j.firstMatrix,...(j.firstMatrix?.history||[])].filter(hasMatrix).map(m=>fold('Première matrice | '+date(m.matrixAt),matrixTable(m))).join('');
+    const history=`<section class="synStack" id="synPast" data-pane="view" hidden><h2>Mes matrices datées</h2>${snapshots}${discovery||(!ready?'<p>Aucune version enregistrée.</p>':'')}
+      <h2>Mes expériences et mes décisions</h2>${latest?historyWeeks(): '<p>Aucun point d’étape terminé.</p>'}</section>`;
+    return `<div class="synStack synReport">${heading3('Mon parcours','Mon bilan')}
+      ${controls('view',[['synNow','Ma synthèse actuelle'],['synPast','Mon évolution']],'Vues du bilan')}
+      ${synthesis}${history}</div>`;
+  }
+  host.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-syn]'),root=b?.closest('.synReport');
+    if(!root||mode!=='report'||!participating())return;
+    const group=b.dataset.syn;
+    if(group==='list'){
+      const grid=root.querySelector('.synGrid'),list=grid.classList.toggle('synList');
+      b.textContent=list?'Vue triangle':'Vue liste';
+      grid.querySelector('.synTriangle').hidden=list;
+      const chosen=grid.querySelector('[aria-pressed=true]').getAttribute('aria-controls');
+      grid.querySelectorAll('[data-pane=axis]').forEach(p=>p.hidden=!list&&p.id!==chosen);
+      return;
+    }
+    root.querySelectorAll('[data-syn="'+group+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    root.querySelectorAll('[data-pane="'+group+'"]').forEach(x=>x.hidden=x.id!==b.getAttribute('aria-controls'));
+  });
+
+  function historyWeeks(){
+    return data.weeks.map((w,i)=>{
+      if(!ended(w))return '';
       const ready=elapsed(w)>=w.days.length-1,r=w.review;
       return `<article class="panel stack"><p class="kicker">${esc(range(w))}</p><h2>${esc(w.what)}</h2>
           ${w.source?'<p class="jtext"><b>Temps à dégager</b><br>'+esc(w.source)+'</p>':''}
@@ -2373,10 +2580,11 @@ function defiPlan_(previous,today,duration) {
         <p class="quiet">Seules les journées renseignées comptent, même sans séance prévue. Sans réponse, la journée reste inconnue.</p>
         ${w.baseline?`<details class="jexample"><summary>Ma matrice et mes heures au départ</summary>${matrixRecord(w.baseline)||'<p>Aucune case remplie au départ.</p>'}</details>`:''}
         ${r.change?`<p class="jtext"><b>Ce qui a changé</b><br>${esc(r.change)}</p>`:''}
+        ${r.obstacle?'<p class="jtext"><b>Ce qui m’a aidé ou freiné</b><br>'+esc(r.obstacle)+'</p>':''}
         ${r.next?`<p>Suite choisie <strong>${decisions[r.next]}</strong></p>`:ready?'':`<div class="week-date"><span>Prochain point d’étape</span><strong>${esc(full(w,w.days.length-1))}</strong></div>`}
         ${r.revisit?'<p class="jtext"><strong>Quand y revenir ?</strong><br>'+esc(r.revisit)+'</p>':''}
         <div class="row">${jump('week'+i,ready?r.next?'Revoir mon point d’étape':'Faire mon point d’étape':'Consulter mes journées')}${i===0&&ready&&r.next?followUp(r.next):''}</div>${i===0&&ready&&lifeReady()&&['keep','adjust','new'].includes(r.next)?'<p class="quiet">Pour démarrer un autre défi, choisis « Préparer la suite », puis confirme les dates et le geste.</p>':''}</article>`;
-    }).join('')}${lifeReady()?jump('life',hasMatrix(life())?'Revoir ma matrice':'Compléter ma matrice'):''}</div>`;
+    }).join('');
   }
   function challengesView(){
     const latest=data.weeks[0], list=data.weeks.slice(0,-1), ready=ended(latest);
