@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-O98dhkg7KI0N699A+XXngQasWTI/xrImsqcuBtNdSL4=' 'sha256-QAkNWfSPZKTLKeB2z4R3yEWwpg/cDwGCh3w//hCkTXc='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-O98dhkg7KI0N699A+XXngQasWTI/xrImsqcuBtNdSL4=' 'sha256-VH2zS6i+S2Y+t4eXc10s82xjDlvWw1WqzN+DSGti5xw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -52,6 +52,31 @@
 #office header{margin-bottom:2.4rem}
 #office .line{align-items:baseline;margin:1.75rem 0 1.15rem}
 #office input{max-width:440px}
+#paper33,.idle33{color:#163c36;text-align:left;line-height:1.48}
+#paper33{max-width:960px;margin:12px auto;background:#f6f2eb;border-radius:12px;padding:12px 18px}
+#paper33 p{display:inline;margin-right:15px}
+#paper33 button,.idle33 button{min-height:44px}
+#office .idle33{flex:1 0 100%;min-width:0;border-top:1px solid #dce5df;padding-top:6px}
+.idle33 summary{display:list-item;font-weight:700;color:#004d46;cursor:pointer;padding:12px 0}
+.idle33 .i33body{padding:16px;background:#f1f7f3;border-radius:12px}
+.idle33 .i33body p{margin:6px 0;font-size:1rem;text-align:left;overflow-wrap:anywhere}
+.idle33 .i33dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin-bottom:12px}
+.idle33 .i33dates small,.idle33 strong{display:block}
+.idle33 .i33dates small{font-size:.9rem;color:#3e625b}
+.idle33 button{margin:8px 8px 0 0;white-space:normal}
+.idle33 input{width:auto;max-width:100%;padding:10px}
+.idle33 label{display:block;margin:10px 0}
+.idle33 .i33danger{background:#943c24;color:white}
+.idle33 :focus-visible,#paper33 button:focus-visible{outline:3px solid #a44526;outline-offset:3px}
+#paper33:not([hidden]){display:flex;gap:12px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#paper33 p{margin:0;flex:1 1 270px;line-height:1.5}
+#paper33 button{border:0;border-radius:9px;padding:10px 16px;background:#004d46;color:white;font:inherit;font-weight:700;cursor:pointer}
+#paper33 button:disabled{opacity:.6;cursor:wait}
+#office .idle33 button.i33danger{background:#943c24;color:white}
+#office .idle33 button.i33danger:hover{background:#732911}
+@media(max-width:520px){#paper33 button{width:100%}#office .idle33 button{width:100%;margin-right:0}}
+@media(max-width:520px){#office .idle33[open]{padding-bottom:48px}}
+
 #office .card{display:flex;gap:16px;align-items:center;background:white;flex-wrap:wrap;margin:12px 0;padding:20px;border:1px solid #dce5df;border-radius:16px}
 #office .id{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}
 #office .id.with-avatar,#coachName.with-avatar{position:relative;min-height:38px;padding-left:48px}
@@ -1282,6 +1307,7 @@ response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en
   }
 });
 </script>
+<section id="paper33" hidden aria-label="Poursuivre le programme"></section>
 <div id="suivi" hidden></div>
 <dialog id="prefPanel" aria-labelledby="prefTitle">
   <div class="pfhead"><h2 id="prefTitle">Mes paramètres</h2><button id="pfClose" type="button" class="plain" autofocus>Fermer</button></div>
@@ -3416,6 +3442,7 @@ function auth(page){
   message();
 }
 function reset(){
+  paper33(null);
   close31();portraitClear();prefReset();
   clearTimeout(syncTimer);syncJob=null;$('syncState').textContent='';
   if($('booking').open)$('booking').close();
@@ -3682,6 +3709,7 @@ async function show(state,noticeText,created=false){
     if(review)review=localStorage.getItem(key)!=='1';
   }catch(_){}
   if(g!==generation)return;
+  paper33(state);
   prefs=state.preferences||null;pfPixels='';
 rev=state.rev;$('auth').hidden=true;$('office').hidden=true;await window.showTracker(state,noticeText,key,review);if(g!==generation)return;pfResumePhoto();
   refreshVisit();
@@ -3945,7 +3973,7 @@ $('pfIdentity').onsubmit=e=>{
 
 window.saveTracking=async(action,data)=>{
   if(action==='journey'&&window.canEditLife?.()!==true&&!data.patch?.firstMatrix)throw Error('Termine Découverte pour ouvrir Approfondissement.');
-  const state=await rpc(action,{...data,rev});if(action==='read'||Number(state?.rev)===Number(rev)+1&&Number(state.confirmedAt))rev=state.rev;return state;
+  const state=await rpc(action,{...data,rev});if(action==='read'||Number(state?.rev)===Number(rev)+1&&Number(state.confirmedAt))rev=state.rev;paper33(state);return state;
 };
 
 document.querySelectorAll('.exit').forEach(b=>b.onclick=window.signOut);
@@ -4892,6 +4920,98 @@ function progressList(rows,target,term){
     target.append(box);
   });
 }
+function paper33(state){
+  const box=$('paper33'),p=state?.paper33,g=generation;
+  box.replaceChildren();box.hidden=true;
+  if(role!=='participant'||!p)return;
+  const msg=elem('p','',p.warning?'Tu souhaites poursuivre ? Une action enregistrée ou ce bouton suffit.':'Tu avances sur papier ? Confirme ici que tu poursuis le programme.');
+  msg.setAttribute('role','status');
+  const b=elem('button','plain','Je poursuis');b.type='button';
+  box.append(msg,b);box.hidden=false;
+  b.onclick=async()=>{
+    if(b.disabled||g!==generation||!b.isConnected)return;
+    b.disabled=true;
+    try{
+      await rpc('continue33',{rev:state.rev,cycle:p.cycle,confirm:true});
+      if(g!==generation||!b.isConnected)return;
+      b.remove();msg.textContent='Ta participation est confirmée. Tes réponses restent intactes.';
+    }catch(_){if(g===generation&&b.isConnected){msg.textContent='Confirmation non vérifiée. Actualise ton espace avant de réessayer.';b.remove()}}
+  };
+}
+function idlePanel33(box,r){
+  const panel=elem('details','idle33',''),summary=elem('summary','','Activité et dernier rappel'),body=elem('div','i33body','');
+  body.setAttribute('aria-live','polite');panel.append(summary,body);box.append(panel);
+  const g=generation;
+  let seq=0;
+  const date=t=>t?new Date(t).toLocaleString('fr-FR',{timeZone:'Africa/Porto-Novo',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Non établie';
+  function button(t,fn,cls='plain'){
+    const b=elem('button',cls,t);b.type='button';b.onclick=fn;body.append(b);return b;
+  }
+  function draw(v){
+    body.replaceChildren();
+    const grid=elem('div','i33dates','');
+    function item(label,value){const line=elem('div','','');line.append(elem('small','',label),elem('strong','',value));grid.append(line)}
+    item('Dernière activité',date(v.at));
+    item('Dernier envoi J+10 vérifié',v.sent?date(v.sent):'Non confirmé');
+    if(v.accepted&&!v.sent)item('Accepté par MailApp',date(v.accepted));
+    if(v.due)item('Examen possible dès le',date(v.due));
+    body.append(grid);
+    const mins=Math.max(0,Math.ceil((v.due-v.now)/60000));
+    const labels={
+      unknown:'Activité non datée. Aucun décompte avant la prochaine action enregistrée.',
+      excluded:'Compte hors dispositif.',off:'Rappels désactivés ou créneau incompatible. Aucune suspension proposée.',
+      due:'Dix jours écoulés. Aucun avertissement confirmé pour ce cycle.',
+      recent:'Participation enregistrée. Aucune suspension proposée.',
+      hold:'Retour ou changement détecté. Décision bloquée.',
+      uncertain:'Envoi incertain. Aucun délai ni renvoi automatique.',
+      failed:'Échec signalé. Suspension bloquée.',
+      check:'Envoi à vérifier dans Gmail. Décision bloquée.',
+      waiting:'Temps restant | '+Math.floor(mins/60)+' h '+String(mins%60).padStart(2,'0')+' min.',
+      review:'48 heures écoulées. À toi de décider si l’accès doit être suspendu.'
+    };
+    body.append(elem('strong','',labels[v.state]||'Vérification indisponible.'));
+    body.append(elem('p','','Heure du Bénin. Situation au '+date(v.now)+'.'));
+    if(['waiting','review'].includes(v.state))body.append(elem('p','','Envoi vérifié dans Gmail. Aucun échec connu au dernier contrôle. Réception et lecture non vérifiées.'));
+    if(v.state==='check'){
+      body.append(elem('p','','Indique l’heure vérifiée dans les messages envoyés, par toi ou avec l’aide de Dot. Un seul envoi doit correspondre, sans échec connu.'));
+      const lab=elem('label','','Envoi vérifié dans Gmail (heure du Bénin) '),field=elem('input','','');
+      field.type='datetime-local';field.step='1';lab.append(field);body.append(lab);
+      const error=elem('p','','');body.append(error);
+      button('Confirmer l’envoi vérifié',()=>{
+        const sent=Date.parse(field.value+'+01:00');
+        if(!Number.isFinite(sent)||sent>v.now||sent<Math.floor(v.reserved/60000)*60000){error.textContent='Vérifie l’heure de cet envoi ou actualise la situation.';return}
+        if(window.confirm('Un seul message envoyé à '+r.email+' et aucun échec connu ?'))run('sent',{version:v.version,confirm:true,sent,unique:true,noFailure:true});
+      },'');
+    }
+    if(v.state==='review'){
+      body.append(elem('p','','Vérifie de nouveau l’absence de retour en erreur. La suspension est réversible. Les réponses et l’historique sont conservés.'));
+      button('Examiner la suspension',()=>{
+        if(window.confirm('Après contrôle des envois, confirmes-tu qu’aucun échec n’est connu et souhaites-tu suspendre l’accès de '+r.email+' ? Ses sessions seront fermées et ses réponses conservées.'))run('suspend',{version:v.version,confirm:true,due:v.due,noFailure:true});
+      },'i33danger');
+    }
+    if(['check','review','waiting'].includes(v.state))button('Signaler un échec',()=>{
+      if(window.confirm('Signaler un échec de cet envoi et bloquer la suspension ?'))run('failure',{version:v.version,confirm:true});
+    });
+    button('Actualiser la situation',()=>run('read'));
+  }
+  async function run(op,data={}){
+    const turn=++seq;
+    if(role!=='admin'||g!==generation||!panel.isConnected)return;
+    body.textContent='Vérification en cours…';
+    try{
+      const v=await rpc('idle33',{op,key:r.key,...data});
+      if(g!==generation||role!=='admin')return;
+      if(v.status==='paused'){clearProgress();r.status='paused';list();message('Accès suspendu. Historique conservé.');return}
+      if(turn===seq&&panel.isConnected&&panel.open)draw(v);
+    }catch(e){
+      if(g!==generation||turn!==seq||!panel.isConnected)return;
+      body.textContent=op==='read'?'Actualisation impossible.':e.message+' Vérifie le statut avant de réessayer.';
+      button('Actualiser la situation',()=>run('read'));
+    }
+  }
+  panel.ontoggle=()=>{if(panel.open)run('read');else{seq++;body.replaceChildren()}};
+}
+
 function list(){
   const term=$('filter').value.trim().toLowerCase(), target=$('candidates');target.replaceChildren();
   const rows=adminData.rows.filter(r=>(r.email+' '+r.name).toLowerCase().includes(term));
@@ -4925,7 +5045,8 @@ function list(){
     box.append(id,elem('span','state '+r.status,status[r.status]),cmd);
     function button(title,act,cls=''){const b=elem('button',cls,title);b.onclick=()=>ask(r,act);cmd.append(b)}
     if(r.status!=='active')button(r.status==='pending'?'Inviter':r.status==='paused'?'Réinviter':'Renvoyer','send');
-    if(['active','invited','uncertain'].includes(r.status))button('Suspendre','pause','plain');
+    if(r.idle33&&r.status==='active'){button('Suspendre pour un autre motif','pause','plain');idlePanel33(box,r)}
+    else if(['active','invited','uncertain'].includes(r.status))button('Suspendre','pause','plain');
     target.append(box);
   });
 }
@@ -5000,7 +5121,7 @@ function syncState(failed=false){
 function canSync(){
   return role==='admin'&&token&&adminData?.formSync&&!$('office').hidden&&!document.hidden&&
     !pending&&!progress&&!renewal&&Date.now()<deadline&&!$('pdf').disabled&&
-    !document.querySelector('dialog[open], #addPeople input:disabled, #addPeople form:focus-within, #pdfForm:focus-within, #candidates button:focus-visible, #candidates button:active');
+    !document.querySelector('dialog[open], .idle33[open], #addPeople input:disabled, #addPeople form:focus-within, #pdfForm:focus-within, #candidates button:focus-visible, #candidates button:active');
 }
 function planSync(delay=60000){
   clearTimeout(syncTimer);
@@ -5036,11 +5157,17 @@ $('reload').onclick=()=>busy(refresh,'Actualisation…');
 function ask(r,action){
   if(pending)return;
   const send=action==='send';if(send&&!adminData.ready){$('brochurePanel').open=true;$('pdf').focus();message('Ajoute la brochure avant d’inviter une personne.',true);return}
-  selection={key:r.key,recipient:r.email,expected:r.status,action};
+  const other33=!send&&r.idle33&&r.status==='active';
+  selection={key:r.key,recipient:r.email,expected:r.status,action,...(other33?{reason:'other',confirmOther:true}:{})};
   $('confirmTitle').textContent=send?'Confirmer l’invitation':'Suspendre l’accès';
   $('text').textContent=send?'Envoyer la brochure et les instructions de connexion à '+r.email+' ?':'Suspendre l’accès de '+r.email+' ?';
   $('explain').textContent=send?(r.status==='uncertain'?'Vérifie le précédent envoi dans les messages envoyés avant de renvoyer cette invitation.':'Cette personne pourra se connecter avec un code envoyé à cette adresse.'):'La session sera fermée et les rappels s’arrêteront. Les données du suivi seront conservées. Tu pourras réinviter cette personne.';
-  $('accept').textContent=send?'Envoyer l’invitation':'Suspendre l’accès';$('confirm').showModal();
+  $('accept').textContent=send?'Envoyer l’invitation':'Suspendre l’accès';if(other33){
+    $('confirmTitle').textContent='Suspension pour un autre motif';
+    $('explain').textContent='Cette action est immédiate. Confirme uniquement pour un motif indépendant de l’inactivité. Pour le rappel J+10, utilise « Activité et dernier rappel ». Les sessions seront fermées et les données conservées.';
+    $('accept').textContent='Suspendre pour un autre motif';
+  }
+  $('confirm').showModal();
 }
 $('abort').onclick=()=>$('confirm').close();
 $('accept').onclick=()=>{
