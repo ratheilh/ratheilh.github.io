@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-O98dhkg7KI0N699A+XXngQasWTI/xrImsqcuBtNdSL4=' 'sha256-VH2zS6i+S2Y+t4eXc10s82xjDlvWw1WqzN+DSGti5xw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-WM9zOKweOr97Aj+2GSYkp5u5EeBZ73YlTcvmdyS8SRE=' 'sha256-7eixAHVxT1a7C6G0gZBR8N2CthRkLVsrXdEAbMo5Wgw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -1519,7 +1519,7 @@ function defiPlan_(previous,today,duration) {
       stability:'Prendre une courte pause avant de répondre à une demande non urgente.',
       curiosity:'Essayer une autre manière de faire ton geste, une seule fois.'
     };
-    return '<details class="firstExtra"><summary>Une idée de défi complémentaire</summary><p>Choisis une dimension qui te parle. Tu peux garder cette idée pour plus tard. Ton geste reste inchangé.</p>'+
+    return '<details class="firstExtra"><summary>D’autres idées pour mon premier défi</summary><p>Choisis un seul geste à tester pendant sept jours. Tu peux garder celui que tu as prévu ou t’inspirer des idées ci-dessous.</p>'+
       P.dimensions.map(([key,label])=>'<details><summary>'+esc(label)+'</summary><p>'+esc(ideas[key])+'</p></details>').join('')+'</details>';
   }
   function firstReader(){
@@ -5137,11 +5137,13 @@ async function pollList(){
     if(!current())return;
     lastList=Date.now();
     if(next.formSync?.error){syncState(true);return}
-    adminData=next;syncState();
+    // Les boutons vérifient que leur ligne appartient encore à la liste affichée.
     if(snapshot!==JSON.stringify(next)){
+      adminData=next;
       $('docStatus').textContent=next.ready?'Brochure enregistrée':'Ajouter la brochure avant la première invitation';
       list();
     }
+    syncState();
     portraitRefresh();
   }catch(_){if(current())syncState(true)}
   finally{if(syncJob===job){syncJob=null;planSync()}}
