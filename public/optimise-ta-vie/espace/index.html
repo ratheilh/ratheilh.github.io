@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-u1gVEpVHJznYGetU+ZjQWbMumIe9ggJVL89NxcPkhJw=' 'sha256-/uBIGwPE0zvVAvyAxkM5sirGlkm2mrs5sLvc9XYg8T8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-O98dhkg7KI0N699A+XXngQasWTI/xrImsqcuBtNdSL4=' 'sha256-QAkNWfSPZKTLKeB2z4R3yEWwpg/cDwGCh3w//hCkTXc='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -492,6 +492,22 @@ dialog.jrPreview [role=alert]{color:#9d371e}
 #suivi .scene h1{margin:12px 0 16px}
 #suivi .scene h2{margin:8px 0 12px;white-space:pre-line}
 #suivi .scene p+p{margin-top:12px}
+#suivi form[data-task="start"] .field textarea{min-height:48px;line-height:1.45;padding:10px;field-sizing:content}
+#suivi .firstRead>div,#suivi #firstSource-tracking{background:#f3f8f5;border-radius:10px;padding:10px 12px;margin-top:6px;overflow-wrap:anywhere}
+#suivi .firstRead small{display:block;color:#34554e}
+#suivi #firstSource-tracking>div{padding:4px 0;display:block}
+#suivi #firstSource-tracking .trackTip{white-space:pre-wrap;color:#193632}
+#suivi .firstExtra{padding:10px 12px;background:#faf6ef;border-radius:10px}
+#suivi .firstExtra summary{padding:8px 0;color:var(--pin);font-weight:700;cursor:pointer}
+#suivi .firstExtra p{text-align:left}
+#suivi .stack>.firstIdeas{margin-top:5px;color:#31544d;font-size:.91rem;text-align:left;overflow-wrap:anywhere}
+#suivi .firstIdeas>div{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;padding:2px 10px;background:#f3f8f5;border-radius:9px}
+#suivi .firstIdeas>div+div{margin-top:6px}
+#suivi .firstIdeas span{font-size:.85rem;font-weight:700}
+#suivi .firstIdeas>div:has(>div){padding-top:9px}
+#suivi .firstIdeas>div>div{flex-basis:100%;white-space:pre-wrap}
+#suivi .firstIdeas small{display:block;padding-bottom:9px;font-size:.9rem}
+#suivi .firstIdeas button.link{width:auto;max-width:100%;text-align:left;padding:6px 2px;min-height:40px;overflow-wrap:anywhere}
 #suivi .field{display:block;text-align:left;font-weight:700;margin:0;width:100%}
 #suivi .field :is(input,textarea){display:block;width:100%;font-weight:400;margin-top:7px;resize:vertical}
 #suivi textarea{min-height:80px}
@@ -654,6 +670,18 @@ dialog.jrPreview [role=alert]{color:#9d371e}
 
 
 #participantRead{--pin:#004d46;width:100%;height:100dvh;max-width:none;max-height:100dvh;padding:0;border:0;border-radius:0;background:#f9faf7;margin:0;text-align:left;overscroll-behavior:contain;overflow:auto;scroll-padding-top:7rem}
+#participantRead>.pvCarnet{box-sizing:border-box;max-width:1040px;margin:9px auto 0;padding:0 clamp(16px,4vw,42px);border:0;background:transparent}
+#participantRead>.pvCarnet summary{display:list-item;min-height:44px;padding:12px 14px;border-radius:9px;background:#e6f1ec;color:#004d46;font-size:1rem;line-height:1.4;font-weight:700;cursor:pointer}
+#participantRead>.pvCarnet summary span{float:right;margin:0 0 0 6px;color:#604332;font-size:.86rem}
+#participantRead>.pvCarnet summary:focus-visible{outline:3px solid #9a391a;outline-offset:2px}
+#participantRead>.pvCarnet .pvEtat{font-size:.9rem;color:#435e56;margin:10px 0;text-align:start}
+#participantRead>.pvCarnet .pvListe{max-height:40dvh;overflow:auto}
+#participantRead>.pvCarnet article{background:white;border:1px solid #cee3da;padding:14px;border-radius:10px;margin-bottom:8px;color:#193632}
+#participantRead>.pvCarnet article strong{color:#004d46;margin-right:10px}
+#participantRead>.pvCarnet article small{display:inline-block;color:#536c65}
+#participantRead>.pvCarnet article p{white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;margin:6px 0 0;line-height:1.48}
+@media(max-width:420px){#participantRead>.pvCarnet summary span{display:block;float:none;margin:2px 0 0}}
+
 #participantRead::backdrop{background:#f9faf7}
 #participantRead>.pvTop{background:#f9faf7;position:sticky;top:0;z-index:10;border-bottom:1px solid #dce7e1;padding-top:env(safe-area-inset-top)}
 #participantRead .pvTop>div{display:flex;align-items:center;gap:10px;justify-content:space-between;max-width:1040px;margin:auto;padding:10px clamp(16px,4vw,42px)}
@@ -683,6 +711,8 @@ dialog.jrPreview [role=alert]{color:#9d371e}
 @media(max-height:550px){#participantRead .pvTop:has(.pvVersion){position:static}#participantRead:has(.pvVersion){scroll-padding-top:0}}
 #coachBody section{padding:12px 0;border-top:1px solid #dfe6e1}
 #coachBody p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}
+#coachBody .coach-profile-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:.125rem .75rem}
+#coachBody .coach-profile-title>*{max-width:100%;overflow-wrap:anywhere}
 #coachBody .coach-profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:center;gap:12px}
 #coachBody details{margin-top:10px}
 #coachBody li{margin:5px 0;overflow-wrap:anywhere}
@@ -1363,10 +1393,10 @@ function defiPlan_(previous,today,duration) {
     <path d="M89 29Q96 28 100 33Q104 27 111 27M120 14Q124 14 128 18Q132 13 137 13" stroke="#004d46" stroke-width="2" stroke-linecap="round" fill="none"/>
   </svg>`;
   const notice = '<div class="notice" role="status" aria-live="polite"></div>';
-  const field = (name,label,value,hint,max=240,required=false) =>
-    `<label class="field">${label}${max===240?
+  const field = (name,label,value,hint,max=240,required=false,wrap=false) =>
+    `<label class="field">${label}${max===240&&!wrap?
       `<input type="text" name="${name}" value="${esc(value)}" placeholder="${esc(hint)}" maxlength="240" ${required?'required':''}>`:
-      `<textarea name="${name}" placeholder="${esc(hint)}" rows="3" maxlength="${max}">${esc(value)}</textarea>`}
+      `<textarea name="${name}" placeholder="${esc(hint)}" rows="${wrap?2:3}" maxlength="${max}"${wrap&&required?' required':''}>${esc(value)}</textarea>`}
     </label>`;
   const choices = (name,legend,list,selected) =>
     `<fieldset><legend>${legend}</legend><div class="options">${Object.entries(list).map(([key,label]) =>
@@ -1415,36 +1445,178 @@ function defiPlan_(previous,today,duration) {
     for(const [k,value] of Object.entries({what:g.step,when:g.slot,source:g.source,sign:'',backup:''}))f.elements[k].value=value||'';
     markDraft(f);f.elements.what.focus();
   }
+  // Shared participant/reader projection. No raw application, profile score or local draft.
+  function firstPlan(projection,legacy){
+    const text=s=>typeof s==='string'&&s.length<=2000?s.trim():'';
+    const norm=s=>s.normalize('NFC').toLocaleLowerCase('fr').trim();
+    const same=(a,b)=>!!a&&!!b&&norm(a)===norm(b);
+    const single=s=>!!s&&s.length<=240&&!/[\r\n;|/•]|\bou\b/iu.test(s);
+    const f=life().firstMatrix;
+    const m=f?.matrixAt?{who:text(f.m01),what:text(f.m11),why:text(f.m21)}:{};
+    const known=projection?.v===1&&Array.isArray(projection.items)&&projection.items.length<=5;
+    const rows=known?projection.items:projection==null&&text(legacy)?[{what:legacy}]:[];
+    const options={who:[],what:[],why:[],when:[],tracking:[]};
+    function add(key,origin,v,gesture='',kind=''){
+      if(!v)return;
+      options[key].push({origin,v,gesture,kind});
+    }
+    rows.forEach((r,i)=>{
+      const source=rows.length>1?'Candidature '+(i+1):'Ma candidature',g=text(r?.what);
+      add('what',source,g);
+      add('who',source+' | Valeur souhaitée',text(r?.value),'','value');
+      add('when',source,text(r?.when),g);
+      add('why',source+' | Pourquoi ce changement',text(r?.why),g,'change');
+      add('tracking',source,text(r?.tracking),g);
+    });
+    const source='Ma première matrice';
+    add('who',source,m.who);
+    if(!options.what.some(t=>same(t.v,m.what)))add('what',source,m.what);
+    if(!options.why.some(t=>same(t.v,m.why)&&same(t.gesture,m.what)))add('why',source,m.why,m.what);
+    const pre={},g=rows.length===1?text(rows[0]?.what):'';
+    if(single(g)&&(!m.what||same(g,m.what))){
+      pre.what=g;
+      const time=options.when[0]?.v;
+      if(single(time))pre.when=time;
+      if(same(g,m.what)){
+        if(single(m.who)&&options.who.length===1)pre.who=m.who;
+        if(single(m.why)&&options.why.length===1)pre.why=m.why;
+      }
+    }
+    return {options,pre,known,ambiguous:!!projection?.ambiguous,same};
+  }
+  function extraIdea(){
+    if(!profiles().some(p=>P.versionFor(p)))return '';
+    const ideas={
+      social:'Poser une question à une personne avec qui tu échanges peu.',
+      empathy:'Demander son point de vue à quelqu’un avant de donner le tien.',
+      order:'Préparer la veille ce dont tu auras besoin pour ton geste.',
+      stability:'Prendre une courte pause avant de répondre à une demande non urgente.',
+      curiosity:'Essayer une autre manière de faire ton geste, une seule fois.'
+    };
+    return '<details class="firstExtra"><summary>Une idée de défi complémentaire</summary><p>Choisis une dimension qui te parle. Tu peux garder cette idée pour plus tard. Ton geste reste inchangé.</p>'+
+      P.dimensions.map(([key,label])=>'<details><summary>'+esc(label)+'</summary><p>'+esc(ideas[key])+'</p></details>').join('')+'</details>';
+  }
+  function firstReader(){
+    const {options,pre,known,ambiguous}=firstPlan(data.firstProposal);
+    const labels={who:'Qui je souhaite devenir',what:'Geste à tester',why:'Pourquoi ce geste compte',when:'Jours et moment',tracking:'Comment noter les jours réalisés'};
+    const lines=Object.entries(labels).map(([key,title])=>{
+      const items=options[key];
+      if(!items.length)return '';
+      return '<div class="firstRead"><b>'+title+'</b>'+items.map(({origin,v,gesture})=>
+        '<div><small>'+esc(origin)+(pre[key]===v?' | Préremplissage possible':key==='tracking'?' | Aide au suivi':' | Proposition')+'</small>'+
+        '<div class="jtext">'+esc(v)+'</div>'+(gesture&&options.what.length>1?'<small>Geste associé | '+esc(gesture)+'</small>':'')+'</div>').join('')+'</div>';
+    }).join('');
+    return '<section class="panel stack"><h1>Mon premier défi</h1><p>Aucun premier défi enregistré. Les propositions ci-dessous ne sont pas des réponses validées. Aucun brouillon n’est affiché.</p>'+
+      (!known?'<p class="quiet">Propositions de candidature indisponibles dans cette vue.</p>':ambiguous?'<p>Plusieurs candidatures à vérifier.</p>':'')+
+      (lines?'<h2>Propositions de départ</h2>'+lines:'<p>Aucune proposition disponible.</p>')+
+      '<p class="quiet">Bénéfice attendu et solution en cas d’imprévu | À préciser par le participant.</p>'+extraIdea()+'</section>';
+  }
   async function proposeFirstGesture(){
-    if(mode!=='start'||!participating()||data.weeks.length||!vault?.key||vault.unreadable||draftFor('start/first'))return;
+    if(reading||mode!=='start'||!participating()||data.weeks.length||!vault?.key||vault.unreadable||draftFor('start/first'))return;
     const session=sequence,form=host.querySelector('form[data-task="start"]'),v=vault;
-    const field=form?.elements.namedItem('what');
-    if(!field||form.draftId!=='start/first')return;
+    if(form?.draftId!=='start/first')return;
     try{
       const path=v.prefix+asBase64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('start/first'))));
-      const untouched=()=>session===sequence&&vault===v&&mode==='start'&&participating()&&!data.weeks.length&&
-        host.contains(form)&&!saving&&!form.conflict&&!form.dataset.edited&&!field.value&&!field.disabled&&
-        !draftFor('start/first')&&localStorage.getItem(path)===null&&JSON.stringify(capture(form))===form.base;
+      const current=()=>session===sequence&&vault===v&&mode==='start'&&participating()&&!data.weeks.length&&
+        host.contains(form)&&!saving&&!form.conflict&&!v.unreadable;
+      const untouched=()=>current()&&!form.dataset.edited&&!draftFor('start/first')&&localStorage.getItem(path)===null&&JSON.stringify(capture(form))===form.base;
       if(!untouched())return;
-      const result=await window.saveTracking('firstGesture',{});
-      if(!untouched()||typeof result?.what!=='string'||!result.what.trim()||result.what.length>field.maxLength)return;
-      field.value=result.what;
-      const tip=document.createElement('small');
-      tip.className='quiet';tip.id='firstGestureSource';tip.setAttribute('role','status');
-      tip.textContent='Tu avais proposé ce geste lors de ta candidature. Tu peux le conserver, le préciser ou en choisir un autre.';
-      field.closest('label').after(tip);field.setAttribute('aria-describedby',tip.id);
-      field.addEventListener('input',()=>{tip.remove();field.removeAttribute('aria-describedby')},{once:true});
+      let result;
+      try{result=await window.saveTracking('firstGesture',{})}catch(_){/* Matrix suggestions still work offline. */}
+      if(!untouched())return;
+      const {options,pre,same,ambiguous}=firstPlan(result?.firstProposal,result?.what);
+      if(ambiguous)say('Plusieurs candidatures ne permettent pas de choisir un geste. Précise toi-même ton engagement.');
+      const gesture=form.elements.what;
+      const redraw=[];
+      for(const key of ['what','who','why','when','tracking']){
+        const el=form.elements.namedItem(key==='tracking'?'when':key);
+        if(!el||!options[key].length||el.disabled)continue;
+        const box=document.createElement('div');
+        box.className='firstIdeas';box.id='firstSource-'+key;
+        if(key==='tracking'){
+          (form.querySelector('#firstSource-when')||el.closest('label')).after(box);
+          box.innerHTML='<b>Aide au suivi</b><div>Comment noter les jours réalisés ? Ce repère ne mesure pas le bénéfice du geste.</div>';
+          for(const {v,origin,gesture:g} of options.tracking){
+            const row=document.createElement('div');row.className='trackTip';
+            row.textContent=origin+(g?' | '+g:'')+' — '+v;box.append(row);
+          }
+          continue;
+        }
+        if(el.value)continue;
+        el.closest('label').after(box);el.setAttribute('aria-describedby',box.id);
+        function change(text){
+          if(!current()||el.disabled)return;
+          let stored;
+          try{stored=localStorage.getItem(path)}catch(_){say('Vérification du brouillon impossible. Tu peux saisir ton texte directement.',true);return}
+          if(stored!==(draftFor('start/first')?.stored||null)){
+            say('Un brouillon a changé dans un autre onglet. Vérifie-le avant de poursuivre.',true);return;
+          }
+          el.value=text;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();
+        }
+        function button(label,fn){
+          const b=document.createElement('button');b.type='button';b.className='link';
+          b.textContent=label;b.setAttribute('aria-label',label+' | '+el.closest('label').firstChild.textContent.trim());b.onclick=fn;return b;
+        }
+        function line(label,value){
+          const row=document.createElement('div'),tag=document.createElement('span');
+          tag.textContent=label;row.append(tag);
+          if(value){const q=document.createElement('div');q.textContent=value;row.append(q)}
+          box.append(row);return row;
+        }
+        if(pre[key])el.value=pre[key];
+        function draw(){
+          box.replaceChildren();
+          const visible=options[key].filter(o=>!o.gesture||!gesture.value.trim()||same(o.gesture,gesture.value));
+          if(el.value){
+            const used=options[key].find(t=>t.v===el.value);
+            box.hidden=!used;
+            if(used){
+              const mismatch=(used.gesture&&!same(used.gesture,gesture.value))||
+                (key==='who'&&pre.who&&!same(pre.what,gesture.value));
+              const row=line((mismatch?'À vérifier après le changement de geste | ':'Source | ')+used.origin);
+              row.append(button('Retirer',()=>{if(el.value===used.v)change('')}));
+            }
+            return;
+          }
+          box.hidden=!visible.length;
+          for(const {origin,v:value,gesture:g,kind} of visible){
+            const associated=g&&!gesture.value.trim();
+            const parts=value.split(/\r?\n|;\s+/u).map(v=>v.trim()).filter(Boolean);
+            const split=key==='what'&&parts.length>1&&parts.every(v=>v.length<=el.maxLength);
+            const row=line(origin+(associated?' | '+g:''),split?'':value);
+            if(associated||kind==='change'&&!g){
+              const help=document.createElement('small');
+              help.textContent=associated?'Choisis ce geste pour reprendre cette réponse.':'Vérifie que cette raison correspond au geste choisi.';
+              row.append(help);continue;
+            }
+            if(split){
+              for(const part of new Set(parts))row.append(button('Choisir « '+part+' »',()=>{if(!el.value)change(part)}));
+            }else if(value.length<=el.maxLength){
+              const action=kind==='value'?'Reprendre cette valeur':kind==='change'?'Cette raison correspond à mon geste':'Reprendre ce texte';
+              row.append(button(action,()=>{if(!el.value)change(value)}));
+            }else{
+              const note=document.createElement('small');
+              note.textContent='Reformule ce que tu souhaites retenir en '+el.maxLength+' caractères maximum.';row.append(note);
+            }
+          }
+        }
+        if(key!=='what')el.addEventListener('input',draw);
+        redraw.push(draw);
+      }
+      const sync=()=>redraw.forEach(draw=>draw());
+      gesture.addEventListener('input',sync);sync();
     }catch(_){/* La saisie manuelle reste disponible. */}
   }
 
   function startView(){
+    if(reading&&!data.weeks.length)return firstReader();
     const last=data.weeks[0],prior=reading?{}:last&&['keep','adjust','pause'].includes(last.review.next)?last:lifeReady()?{who:life().m01,why:life().m21}:{};
     const plan=planFor('7'), tomorrow=plan.start>data.today;
     return `<div class="split">
       <div class="scene"><div>
         <p class="kicker">Qui ? Quoi ? Pourquoi ?</p>
         <h1>${last?'Mon prochain défi':'Mon premier défi'}</h1>
-        <p>${!last?'Choisis un geste pour les sept prochains jours. Tu pourras préciser ton souhait à plus long terme quand « Approfondissement » sera accessible.':
+        <p>${!last?'Choisis un geste à essayer pendant sept jours. Tu peux modifier ou retirer les textes proposés. Vérifie qu’ils correspondent bien au défi que tu veux commencer.':
           last.review.next==='pause'?'Tu peux reprendre quand tu le souhaites. Rien ne démarre tant que tu n’as pas validé ce nouveau défi.':
           last.review.next==='rethink'?'Relis ta matrice et choisis un geste adapté à ton souhait actuel.':
           last.review.next==='new'?'Tu as choisi de changer de geste. Quel petit pas as-tu envie de faire maintenant ?':
@@ -1461,15 +1633,16 @@ function defiPlan_(previous,today,duration) {
         ${last?'<p>Sept jours pour essayer un changement, quatorze pour observer une régularité, un mois calendaire si les effets prennent du temps. Pour un mois, le nombre de jours dépend de la date de départ. Vérifie les dates ci-dessous.</p>'+choices('duration','Combien de temps veux-tu te donner ?',durationName,''):''}
         <p class="preview" aria-live="polite" id="otv-preview">${last?'Début le '+esc(full(plan,0))+'.':esc(preview(plan))}</p>
         <p class="quiet">${last?'Choisis une durée et précise ton geste.':'Seul le geste est obligatoire.'}</p>
-        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex. Un ami ou une amie sur qui l’on peut compter')}
+        ${field('who','Qui ai-je envie de devenir ?',prior.who,'Ex. Un ami ou une amie sur qui l’on peut compter',240,false,!last)}
         ${last?chooseStep():''}
-        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex. Appeler un proche pendant dix minutes',240,true)}
+        ${field('what','Quel petit geste vais-je tester ?',prior.what,'Ex. Appeler un proche pendant dix minutes',240,true,!last)}
         ${last?transferAp(false):''}
-        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex. Garder le contact malgré des journées chargées')}
-        ${field('when','Quels jours et à quel moment vais-je le faire ?',prior.when,'Ex. Lundi et mercredi après le dîner')}
+        ${field('why','Pourquoi est-ce important pour moi ?',prior.why,'Ex. Garder le contact malgré des journées chargées',240,false,!last)}
+        ${field('when','Quels jours et à quel moment vais-je le faire ?',prior.when,'Ex. Lundi et mercredi après le dîner',240,false,!last)}
         ${last?field('source','Quel temps dégager et comment ?',prior.source,'Ex. Après le dîner, appeler dix minutes au lieu de regarder mon téléphone.'):''}
-        ${field('sign','À quoi verrai-je que ce geste m’aide ?',prior.sign,'Ex. Après notre appel, je sais ce que mon proche vit en ce moment.')}
-        ${field('backup','Si un imprévu survient, que ferai-je ?',prior.backup,'Ex. Si mon proche est indisponible mercredi, je lui propose jeudi.')}
+        ${field('sign','À quoi verrai-je que ce geste m’aide ?',prior.sign,'Ex. Après notre appel, je sais ce que mon proche vit en ce moment.',240,false,!last)}
+        ${field('backup','Si un imprévu survient, que ferai-je ?',prior.backup,'Ex. Si mon proche est indisponible mercredi, je lui propose jeudi.',240,false,!last)}
+        ${last?'':extraIdea()}
         <div class="row"><button type="submit" class="main">${tomorrow?'Programmer pour demain':'Commencer mon défi'}</button>${last?btn('back','Revenir au point d’étape','link'):''}</div>
       </form></div>`;
   }
@@ -3214,7 +3387,7 @@ function defiPlan_(previous,today,duration) {
   window.otvParcoursLecture=function(root,s,current){
     if(!current?.()||s?.fullAccess!==true||!Array.isArray(s.weeks)||!/^\d{4}-\d\d-\d\d$/.test(s.today))throw Error('Vue indisponible');
     const snapshot=structuredClone({today:s.today,journey:s.journey||{},weeks:s.weeks,
-      personality:s.personality||[],versions:s.versions||[],discoveryVersion:s.discoveryVersion});
+      personality:s.personality||[],versions:s.versions||[],discoveryVersion:s.discoveryVersion,firstProposal:s.weeks.length?null:s.firstProposal});
     // Les sélecteurs, identifiants et événements restent isolés du compte administrateur.
     const shadow=root.attachShadow({mode:'open'}),host=document.createElement('div');
     for(const style of document.querySelectorAll('style'))shadow.append(style.cloneNode(true));
@@ -4426,6 +4599,57 @@ function adminAvatar(container,r){
 function canOpenCoach(r){
   return role==='admin'&&adminData?.progressAvailable===true&&r.status==='active'&&!!r.key;
 }
+function lectureCarnetAdmin(view,content,r,current){
+  const key=r.key;
+  const pane=elem('details','pvCarnet',''),toggle=elem('summary','','Mes notes d’administrateur');
+  const status=elem('p','pvEtat',''),list=elem('div','pvListe','');
+  toggle.append(elem('span','','Toi seul'));
+  status.setAttribute('role','status');
+  pane.append(toggle,status,list);
+  view.insertBefore(pane,content);
+  let count=0;
+  const clear=()=>{count++;status.textContent='';list.replaceChildren()};
+  const date=x=>new Date(x).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
+  const valid=t=>Number.isSafeInteger(t)&&t>0&&Number.isFinite(new Date(t).getTime());
+  async function read(){
+    clear();
+    if(!pane.open||!view.open||!current()||r.key!==key)return;
+    const seq=count;
+    const active=()=>seq===count&&pane.open&&view.open&&pane.isConnected&&current()&&r.key===key;
+    status.textContent='Lecture du carnet…';
+    try{
+      const res=await rpc('carnet',{op:'list',key});
+      if(!active())return;
+      if(res?.kindsVersion!==1||!Array.isArray(res.items)||(res.key!=null&&res.key!==key))throw Error();
+      const rows=[];
+      for(const n of res.items){
+        if(!n||n.uncertain||typeof n.text!=='string'||!n.text.trim())continue;
+        const sent=n.kind==='draft'&&n.sent?.same===true;
+        if(!sent&&n.kind!=='private')continue;
+        const at=sent?n.sent.at:(n.edited||n.at);
+        if(!valid(at))continue;
+        rows.push({at,label:sent?'Message envoyé':'Note privée',text:n.text});
+      }
+      rows.sort((a,b)=>b.at-a.at);
+      status.textContent=rows.length?'Notes enregistrées et messages envoyés. Les brouillons restent dans ton carnet.':'Aucune note privée ou version envoyée à afficher.';
+      for(const n of rows){
+        const card=elem('article','','');
+        card.append(elem('strong','',n.label),elem('small','',date(n.at)),elem('p','',n.text));
+        list.append(card);
+      }
+    }catch(e){
+      if(!active())return;
+      clear();
+      if(/inactif|indisponible|refusé|expirée/i.test(e.message||'')){
+        clearCoach();$('coachStatus').textContent='Accès à vérifier. Rouvre le suivi.';return;
+      }
+      status.textContent='Lecture impossible. Referme puis rouvre le volet pour réessayer.';
+    }
+  }
+  pane.ontoggle=read;
+  view.addEventListener('close',clear,{once:true});
+}
+
 function offerParticipantView(target,r,dialog,request){
   const button=elem('button','pvOpen','Voir comme le participant');
   button.type='button';button.setAttribute('aria-haspopup','dialog');target.append(button);
@@ -4445,7 +4669,8 @@ function offerParticipantView(target,r,dialog,request){
       view.id='participantRead';view.setAttribute('aria-label','Vue participant en lecture seule');
       const quit=elem('button','plain','Retour au suivi');quit.type='button';
       const id=elem('div','','');id.append(elem('small','','VUE PARTICIPANT | LECTURE SEULE'),elem('strong','',r.name||'Profil individuel'));
-      const bar=elem('div','','');bar.append(id,quit);head.append(bar);view.append(head,elem('p','quiet','Seules les réponses enregistrées et partagées sont visibles. Les brouillons et les notes privées restent exclus.'),content);
+      const bar=elem('div','','');bar.append(id,quit);head.append(bar);view.append(head,elem('p','quiet','Le parcours montre les réponses enregistrées et partagées. Le volet ci-dessous est réservé à l’administrateur.'),content);
+      lectureCarnetAdmin(view,content,r,current);
       quit.onclick=()=>view.close();
       // Une absence dans coaching ne prouve ni la date du compte ni sa progression.
       // Appliquer la règle commune sans attribuer de version au participant.
@@ -4498,8 +4723,10 @@ async function openCoach(r){
     if(new Set(profiles.map(r=>P.versionFor(r)).filter(Boolean)).size>1)target.append(elem('p','quiet',P.caution));
     profiles.forEach(r=>{
       const section=elem('section','',''),details=elem('details','','');
-      section.append(elem('strong','',new Date(r.at).toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Africa/Porto-Novo'})));
-      section.append(elem('small','quiet',P.label(r)));
+      const title=elem('div','coach-profile-title','');
+      title.append(elem('strong','',new Date(r.at).toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Africa/Porto-Novo'})));
+      title.append(' ',elem('small','quiet',P.label(r)));
+      section.append(title);
       if(P.versionFor(r)){
         const profile=elem('div','coach-profile',''),scores=elem('div','','');
         P.dimensions.forEach(a=>{
