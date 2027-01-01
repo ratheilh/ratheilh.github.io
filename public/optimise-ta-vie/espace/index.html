@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-q4175lKml6eokuwkAHmRKCGNkEcsEplJnCTujB/qyAs=' 'sha256-rAVnXiPAgm5bWKiGyqjC0LigAZVLubC8z++pGLDXlQ0='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-u1gVEpVHJznYGetU+ZjQWbMumIe9ggJVL89NxcPkhJw=' 'sha256-/uBIGwPE0zvVAvyAxkM5sirGlkm2mrs5sLvc9XYg8T8='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -653,65 +653,34 @@ dialog.jrPreview [role=alert]{color:#9d371e}
 @media(max-width:520px){#coaching{padding:15px}#coaching .line h2{margin:.35rem 0}#coaching .line{gap:6px}#coachName{margin-top:.55rem}#coaching .cn{padding:10px}#coaching .cn article{padding:10px}#coaching .cn .cnActions button{flex:1 1 auto}}
 
 
-#participantRead{--pin:#004d46;--muted:#49645f;width:min(96vw,990px);max-width:none;max-height:94svh;height:90svh;padding:clamp(12px,3vw,28px);text-align:left;overscroll-behavior:contain}
-#participantRead::backdrop{background:#eef3ef}
-#participantRead .line strong,#participantRead .line small{display:block;color:var(--pin)}
-#participantRead .line strong{font:700 1.36rem Lora,Georgia,serif}
-#participantRead .line small{letter-spacing:.06em;font-weight:bold;font-size:.78rem;color:#954124}
-#participantRead p{text-align:left;hyphens:none}
-#participantRead>.quiet{font-size:.92rem;margin:9px 0 14px}
-#participantRead :is(h3,h4){margin:14px 0 9px;color:var(--pin)}
-#participantRead h3{font:700 1.45rem Lora,Georgia,serif}
-#participantRead .pvCard,#participantRead details{border:1px solid #cbd9d5;border-radius:12px;background:white;padding:12px;margin:10px 0}
-#participantRead .pvCard>:first-child{margin-top:0}
-#participantRead summary{font-weight:700;cursor:pointer;color:var(--pin);min-height:36px;padding:6px 0}
-#participantRead button{width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3;min-height:44px}
-#participantRead button:focus-visible,#participantRead summary:focus-visible{outline:3px solid #b34b29;outline-offset:1px}
-#participantRead .pvLinks,#participantRead .pvCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
-#participantRead .pvLinks button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#f1f6f1;color:var(--pin);border:1px solid #cadbd1}
-#participantRead .pvLinks button:hover{background:#e2eee6}
-#participantRead .pvCounts{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));margin:12px 0}
-#participantRead .pvCounts div{background:#edf4ee;text-align:center;font-size:.91rem;color:var(--pin);padding:8px 4px;border-radius:10px}
-#participantRead .pvCounts strong{display:block;font-size:1.3rem}
-#participantRead .pvTime{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:6px;border-bottom:1px solid #d5e3dc;padding:9px 4px;font-variant-numeric:tabular-nums}
-#participantRead .pvTime span{text-align:right}
-#participantRead .pvTime:first-of-type,#participantRead .pvTime:last-of-type{background:#edf4ee;font-weight:bold;color:var(--pin)}
-#participantRead .jtext{white-space:pre-line;overflow-wrap:anywhere}
-#participantRead .jnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#e7f0e9;border-radius:14px;margin:0 0 5px}
-#participantRead .jnav button{min-width:0;font-size:.94rem;color:var(--pin);background:transparent;border:0;padding:8px 2px;hyphens:none}
-#participantRead .jnav button:hover{background:#d2e5d8}
-#participantRead .jnav button[aria-current=page]{background:var(--pin);color:white;position:relative}
-#participantRead .jnav+.jnav{margin:0 3% 14px;background:#f3f7f3;border-radius:0 0 6px 6px;padding:0 3px}
-#participantRead .jnav+.jnav button{font-weight:500;font-size:.9rem}
-#participantRead .jnav+.jnav button[aria-current=page]{border-radius:0;box-shadow:inset 0 -3px var(--pin);background:transparent;color:var(--pin);font-weight:bold}
-@media(min-width:841px){#participantRead .jnav:has(+.jnav) [aria-current=page]::after{content:"";position:absolute;top:100%;left:calc(50% - 9px);border:9px solid transparent;border-top-color:var(--pin)}}
-@media(max-width:840px){#participantRead .jnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}#participantRead .jnav button,#participantRead .jnav+.jnav button{font-size:clamp(.8rem,3.75vw,.95rem)}}
-@media(max-width:480px){#participantRead .pvTime{font-size:.875rem}#participantRead details,#participantRead .pvCard{padding:8px}#participantRead .jnav+.jnav{margin-inline:1%}}
-#participantRead .quiet{color:var(--muted)}
+#participantRead{--pin:#004d46;width:100%;height:100dvh;max-width:none;max-height:100dvh;padding:0;border:0;border-radius:0;background:#f9faf7;margin:0;text-align:left;overscroll-behavior:contain;overflow:auto;scroll-padding-top:7rem}
+#participantRead::backdrop{background:#f9faf7}
+#participantRead>.pvTop{background:#f9faf7;position:sticky;top:0;z-index:10;border-bottom:1px solid #dce7e1;padding-top:env(safe-area-inset-top)}
+#participantRead .pvTop>div{display:flex;align-items:center;gap:10px;justify-content:space-between;max-width:1040px;margin:auto;padding:10px clamp(16px,4vw,42px)}
+#participantRead .pvTop strong,#participantRead .pvTop small{display:block;overflow-wrap:anywhere;color:var(--pin)}
+#participantRead .pvTop strong{font:700 1.25rem Lora,Georgia,serif;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#participantRead .pvTop small{letter-spacing:.05em;font-weight:700;font-size:.76rem;color:#954124}
+#participantRead .pvTop button{width:auto;min-height:44px;font-size:.93rem;line-height:1.25;padding:8px 12px;flex:none}
+#participantRead>.quiet{font-size:.9rem;line-height:1.42;color:#49645f;margin:9px auto 0;max-width:1040px;padding:0 clamp(16px,4vw,42px);text-align:left;white-space:normal}
 #coaching .pvOpen{margin:0 8px 10px 0}
-#participantRead .matrix-read{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
-#participantRead .matrix-note{display:flex;flex-wrap:wrap;gap:2px 16px;line-height:1.48}
-#participantRead .matrix-note strong{flex:0 0 165px;color:var(--pin)}
-#participantRead .matrix-note span{flex:1 1 260px;min-width:0}
-#participantRead .matrix-table{width:100%;table-layout:fixed;border-spacing:0;line-height:1.48;overflow:hidden;border:1px solid #c8d9d2;border-radius:14px;color:#193632;background:white}
-#participantRead .matrix-table :is(td,th){text-align:left;vertical-align:top;padding:clamp(12px,2vw,21px);overflow-wrap:anywhere}
-#participantRead .matrix-table thead th{background:var(--pin);color:white}
-#participantRead .matrix-table thead th:first-child{width:20%}
-#participantRead .matrix-table tbody th{background:#e1eee8;color:var(--pin)}
-#participantRead .matrix-table tbody tr+tr>*{border-top:1px solid #c8d9d2}
-#participantRead .matrix-table td+td{background:#f4f8f4;border-left:1px solid #c8d9d2}
-#participantRead .matrix-table .empty-cell{color:#606d68;font-style:italic;font-size:.91em}
-@media(max-width:680px){
- #participantRead .matrix-table,#participantRead .matrix-table :is(thead,tbody){display:block}
- #participantRead .matrix-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #participantRead .matrix-table thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
- #participantRead .matrix-table :is(td,th){padding:10px;font-size:.91rem;line-height:1.42}
- #participantRead .matrix-table th{text-align:center}
- #participantRead .matrix-table tbody th{grid-column:1/-1;padding:7px}
- #participantRead .matrix-table thead th+th+th{border-left:1px solid #548078}
- #participantRead .matrix-note{display:grid;grid-template-columns:minmax(0,1fr)}
- #participantRead .matrix-note strong{font-size:.9rem}
+@media(max-width:540px){
+ #participantRead .pvTop button{width:6.4rem;font-size:.88rem}
+ #participantRead .pvTop strong{max-width:49vw;font-size:1.06rem}
+ #participantRead .pvTop small{font-size:.68rem}
+ #participantRead>.quiet{font-size:.84rem}
 }
+#suivi .pvAnswer{display:block;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;font-weight:400;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);margin-top:4px}
+#suivi .pvMissing{color:#536c65;font-style:italic;font-size:.92em}
+#suivi .jbudget .pvAnswer{font-size:inherit;text-align:center;padding:5px 1px}
+#suivi .pvBlock{margin-top:12px}
+#suivi .pvBlock .row:empty{display:none}
+#suivi .pvChoice{cursor:default}
+#suivi .pvChoice[aria-checked=true]{background:#e3f1ea;border-color:var(--pin);box-shadow:inset 0 0 0 1px var(--pin)}
+#suivi .pvChoice[aria-checked=true]::before{content:"✓ "}
+
+#participantRead .pvTop .pvVersion{margin:0 auto;padding:0 clamp(16px,4vw,42px) 8px;max-width:1040px;text-align:start;font-size:.86rem;line-height:1.35;color:#82401c;white-space:normal}
+#participantRead:has(.pvVersion){scroll-padding-top:11rem}
+@media(max-height:550px){#participantRead .pvTop:has(.pvVersion){position:static}#participantRead:has(.pvVersion){scroll-padding-top:0}}
 #coachBody section{padding:12px 0;border-top:1px solid #dfe6e1}
 #coachBody p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}
 #coachBody .coach-profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:center;gap:12px}
@@ -1348,7 +1317,8 @@ response:['Pas du tout d’accord','Plutôt pas d’accord','Ni d’accord ni en
 <script>
 (function(){
   'use strict';
-  const host = document.getElementById('suivi');
+  function installTracker(host,reading=null){
+  const editOnly=(event,fn)=>{if(!reading)host.addEventListener(event,fn)};
   let data, weekIndex, dayIndex, mode, saving, sequence = 0, changed = false;
 function defiPlan_(previous,today,duration) {
   const unit=86400000;
@@ -1468,7 +1438,7 @@ function defiPlan_(previous,today,duration) {
   }
 
   function startView(){
-    const last=data.weeks[0],prior=last&&['keep','adjust','pause'].includes(last.review.next)?last:lifeReady()?{who:life().m01,why:life().m21}:{};
+    const last=data.weeks[0],prior=reading?{}:last&&['keep','adjust','pause'].includes(last.review.next)?last:lifeReady()?{who:life().m01,why:life().m21}:{};
     const plan=planFor('7'), tomorrow=plan.start>data.today;
     return `<div class="split">
       <div class="scene"><div>
@@ -1619,87 +1589,7 @@ function defiPlan_(previous,today,duration) {
     if(j.firstMatrix)rows.push(['Ma première matrice',[j.firstMatrix.subject,...questions3.flatMap(([q],i)=>[0,1].map(c=>q+(c?' souhaité':' actuel')+' | '+(j.firstMatrix['m'+i+c]||'Non renseigné')))].join('\n')]);journal.forEach(d=>{rows.push([d.n+'. '+d.title+' (note libre)',j['f'+d.n]]);const v=j[jk(d)];if(v?.v===2&&v.body?.v===2)rows.push([d.n+'. '+d.title,jrFormat(d,v.body)])});
     return rows.filter(r=>r[1]);
   };
-  // Vue de consultation. N'utilise ni le modèle modifiable ni la session du participant.
-  window.otvParcoursLecture=function(root,snapshot){
-    const j=snapshot.journey||{}, weeks=snapshot.weeks||[], first=weeks.at(-1), more=weeks.slice(0,-1);
-    const tests=snapshot.personality||[], seed=j.firstMatrix, versions=snapshot.versions||[];
-    const sections={discover:{personality:'Ma personnalité',seed:'Ma première matrice',firstDay:'Mon premier défi',firstReview:'Mon premier bilan'},life:sectionsAp};
-    const line=(label,value)=>value||value===0?'<p><strong>'+esc(label)+'</strong><br>'+esc(value)+'</p>':'';
-    const fold=(label,body)=>'<details><summary>'+esc(label)+'</summary>'+body+'</details>';
-    const card=body=>'<article class="pvCard">'+body+'</article>';
-    const msg=s=>'<p class="quiet">'+esc(s)+'</p>';
-    const saved=journal.filter(d=>j['f'+d.n]||j[jk(d)]?.body?.v===2);
-    const profile=()=>{
-      const caution=new Set(tests.map(x=>P.versionFor(x)).filter(Boolean)).size>1?msg(P.caution):'';
-      return caution+tests.map(t=>{
-        const f=t.reflection||{},ids=P.forProfile(t),valid=ids.length&&P.dimensions.every(([key])=>Number.isFinite(t.scores?.[key])&&t.scores[key]>=1&&t.scores[key]<=5);
-        const scores=valid?'<div class="coach-profile"><div>'+P.dimensions.map(([key,name])=>line(name,scoreText(t.scores[key]))).join('')+'</div><div class="profile-radar">'+P.radar(t.scores)+'</div></div>':msg('Résultat indisponible pour ce profil.');
-        const answers=ids.length?fold('Relire les réponses enregistrées',msg(P.answerKey)+ids.map((n,i)=>line((i+1)+'. '+P.questions[n-1],P.rawAnswer(t.answers,n))).join('')):'';
-        return card('<h4>'+esc(pdate(t))+' | '+esc(P.label(t))+'</h4>'+scores+line('Ce qui me ressemble',f.similar)+line('Ce qui me surprend',f.surprise)+line('Aspect à développer',f.develop)+answers);
-      }).join('');
-    };
-    const hours=x=>{
-      const exists=v=>v!=null&&v!=='';
-      const rows=[...activities.map((label,i)=>[label,x['a'+i],x['b'+i]]),...(x.extras||[]).map(v=>[v.label,v.a,v.b])].filter(([label,a,b])=>exists(a)||exists(b)||(x.extras||[]).some(v=>v.label===label));
-      const render=v=>exists(v)?minutesText(+v):'À estimer';
-      const pair=(label,a,b)=>'<div class="pvTime"><strong>'+esc(label)+'</strong><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>';
-      const total=k=>{const entries=rows.map(r=>r[k]).filter(exists);return entries.length?minutesText(entries.reduce((s,v)=>s+Number(v),0)):'À estimer'};
-      return (rows.length?pair('Activité','Actuel','Souhaité')+rows.map(([l,a,b])=>pair(l,render(a),render(b))).join('')+pair('Total renseigné',total(1),total(2)):'')+line('À préserver',x.protect)+line('Compromis',x.trade)+line('Accords à trouver',x.agreement);
-    };
-    const sheets=key=>saved.filter(d=>familyAp(d.n)===key).map(d=>{
-      const v=j[jk(d)],b=v?.body;
-      const fields=(labels,values)=>labels.map((label,i)=>line(label,values[i]||'Non renseigné')).join('');
-      return fold(String(d.n).padStart(2,'0')+' | '+d.title,line('Note libre enregistrée',j['f'+d.n])+(b?.v===2?
-        fields(d.meta,b.meta)+b.rows.map((r,i)=>card(fields(d.cols,jrShow(d,r,i)))).join('')+fields(d.qs,b.answers)+
-        (v.history||[]).filter(h=>h.body?.v===2).map(h=>fold('Version du '+jrWhen(h.at),'<p>'+esc(jrFormat(d,h.body))+'</p>')).join(''):''));
-    }).join('');
-    const review=w=>{
-      const r=w.review||{};
-      return line('Ce qui a changé',r.change)+line('Ce qui a aidé ou freiné',r.obstacle)+line('Suite choisie',decisions[r.next])+line('Quand y revenir ?',r.revisit);
-    };
-    const challenge=(w,bilan=true)=>{
-      const entries=w.days.map((d,i)=>{
-        const status=stamp(w.start)+i*oneDay>stamp(snapshot.today)?'À venir':states[d.status]||'Non renseigné';
-        return line(full(w,i),status+(d.note?' — '+d.note:''));
-      }).join('');
-      const counts=Object.entries(states).map(([k,v])=>'<div><strong>'+w.days.filter(d=>d.status===k).length+'</strong>'+esc(v)+'</div>').join('');
-      return card('<h4>'+esc(w.what)+'</h4>'+msg(range(w))+line('Qui ?',w.who)+line('Pourquoi ?',w.why)+line('Quand ?',w.when)+line('Temps à dégager',w.source)+line('Signe attendu',w.sign)+line('En cas d’imprévu',w.backup)+
-        '<div class="pvCounts">'+counts+'</div>'+fold('Mes journées, dans l’ordre',entries)+
-        (w.baseline?fold('Au début du défi',matrixRecord(w.baseline)):'')+
-        (bilan&&review(w)?'<h4>Point d’étape</h4>'+review(w):''));
-    };
-    const matrix=x=>hasMatrix(x)?matrixTable(x):'';
-    const history=(x,title)=>{const output=matrix(x)+hours(x);return output?fold(title+' | '+dated(x.copiedAt||x.matrixAt,x.updated),output):''};
-    const report=()=>history(j,'Ma matrice et mes heures')+(seed?history(seed,'Ma première matrice'):'')+
-      (seed?.history||[]).map(x=>history(x,'Découverte')).join('')+versions.map(x=>history(x,'Copie')).join('')+
-      weeks.map(w=>fold(w.what+' | '+range(w),challenge(w))).join('');
-    const views={personality:profile,seed:()=>matrix(seed),firstDay:()=>first?challenge(first,false):'',
-      firstReview:()=>first&&review(first)?msg(first.what+' | '+range(first))+review(first):'',
-      know:()=>hours(j)+sheets('know'),map3:()=>matrix(j)+sheets('map3'),try3:()=>more.map(w=>challenge(w)).join('')+sheets('try3'),reflect:()=>sheets('reflect'),report};
-    const menu=(items,active,label)=>'<nav class="jnav" aria-label="'+label+'">'+Object.entries(items).map(([id,name])=>'<button type="button" data-pv="'+id+'" '+(id===active?'aria-current="page"':'')+'>'+esc(name)+'</button>').join('')+'</nav>';
-    function renderRead(group,tab){
-      const sub=sections[group],heading=sub?sub[tab]:navItems[group];
-      let body='';
-      if(group==='home'){
-        const links=[];
-        const link=(k,n,display)=>{if(display)links.push('<button type="button" data-pv="'+k+'" data-child="'+n+'">'+sections[k][n]+'<span aria-hidden="true"> →</span></button>')};
-        link('discover','personality',tests.length);link('discover','seed',hasMatrix(seed));link('discover','firstDay',first);link('discover','firstReview',first&&review(first));
-        for(const k of Object.keys(sectionsAp))link('life',k,saved.some(d=>familyAp(d.n)===k)||(k==='know'&&hours(j))||(k==='map3'&&hasMatrix(j))||(k==='try3'&&more.length));
-        if(versions.length||seed?.history?.length)links.push('<button type="button" data-pv="report" data-child="report">Mon bilan et mes copies <span aria-hidden="true"> →</span></button>');
-        body=(weeks[0]?card(line('Dernier défi enregistré',weeks[0].what)+msg(range(weeks[0]))):'')+(links.length?'<h4>Rubriques renseignées</h4><div class="pvLinks">'+links.join('')+'</div>':'');
-      }else body=views[sub?tab:group]();
-      root.innerHTML=menu(navItems,group,'Mon parcours')+(sub?menu(sub,tab,navItems[group]):'')+'<h3 tabindex="-1">'+esc(heading)+'</h3>'+(body||msg('Aucune réponse enregistrée dans cette rubrique.'));
-      root.querySelectorAll('button[data-pv]').forEach(b=>b.onclick=()=>{
-        const main=b.closest('nav')===root.firstElementChild||!!b.dataset.child;
-        const g=main?b.dataset.pv:group;
-        renderRead(g,main?b.dataset.child||Object.keys(sections[g]||{})[0]:b.dataset.pv);
-        root.querySelector('h3').focus({preventScroll:true});root.closest('dialog').scrollTop=0;
-      });
-    }
-    renderRead('home');
-  };
-
-  window.otvJourneyRows=journeyRows;
+  if(!reading)window.otvJourneyRows=journeyRows;
   const recordView=j=>journeyRows(j).map(([k,v])=>`<p class="jtext"><strong>${esc(k)}</strong><br>${esc(v)}</p>`).join('');
   // Les sections ne possèdent ni réponses ni historique. Elles filtrent le journal existant.
   const sectionsAp={know:'Explorer ma vie',map3:'Ma matrice 3?',try3:'Mes expériences',reflect:'Prendre du recul'};
@@ -1806,6 +1696,7 @@ function defiPlan_(previous,today,duration) {
       if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'})}
       return;
     }
+    if(reading)return;
     const b=e.target.closest('button[data-append-ap]');
     if(!b||!participating()||!lifeReady()||saving||b.disabled||!b.form||b.form.conflict)return;
     const dest=b.dataset.destAp,matrix=dest!=='why',f=b.form;
@@ -2295,8 +2186,8 @@ function defiPlan_(previous,today,duration) {
       rest.classList.toggle('jwarn',t>10080||!Number.isFinite(t));
     });
   }
-  host.addEventListener('input',e=>{if(e.target.closest('#m168'))measureHours()});
-  host.addEventListener('change',e=>{
+  editOnly('input',e=>{if(e.target.closest('#m168'))measureHours()});
+  editOnly('change',e=>{
     const el=e.target;
     if(el.matches('#m168 .jbudget input:not(.extra-label)')&&el.value.trim()&&Number.isFinite(fromClock(el.value))){
       el.value=clockText(fromClock(el.value));measureHours();
@@ -2307,7 +2198,7 @@ function defiPlan_(previous,today,duration) {
     const tab=profileTab;profileTab=null;
     try{if(tab&&!tab.closed&&tab.location.href==='about:blank'){tab.document.body.replaceChildren();tab.close()}}catch(_){}
   }
-  window.addEventListener('pagehide',closeProfileTab);
+  if(!reading)window.addEventListener('pagehide',closeProfileTab);
   function sheetResult(){
     const r=profiles()[0];
     return lifeReady()&&r&&P.complete(r)&&P.dimensions.every(([key])=>Number.isFinite(r.scores?.[key])&&r.scores[key]>=1&&r.scores[key]<=5)?r:null;
@@ -2412,14 +2303,14 @@ function defiPlan_(previous,today,duration) {
       t=document.createElement('details');t.className='treeEditor jexample';
       t.innerHTML='<summary>'+(d.n===2?'Modifier l’arbre de mes rôles':'Modifier mon arbre des raisons')+'</summary><p>Les deux vues reprennent les mêmes réponses. Utilise « Enregistrer la fiche » pour les conserver.</p><section class="tree26"></section>';
       f.querySelector('.row').before(t);
-      t.addEventListener('input',e=>{
+  if(!reading)    t.addEventListener('input',e=>{
         const k=e.target.dataset.mirror;if(!k||f.conflict||saving)return;
         const field=f.elements.namedItem(k);field.value=e.target.value;
         const label=e.target.closest('details').querySelector('summary');
         if(k.endsWith('c0'))label.textContent=field.value.trim()||'Rôle à préciser';
         field.dispatchEvent(new Event('input',{bubbles:true}));e.stopPropagation()
       });
-      t.addEventListener('click',e=>{
+  if(!reading)    t.addEventListener('click',e=>{
         const b=e.target.closest('[data-tree]');if(!b||saving||f.conflict)return;
         const act=b.dataset.tree;
         if(act==='add'){
@@ -2481,8 +2372,8 @@ function defiPlan_(previous,today,duration) {
     if(JSON.stringify(v).length>14000){say('Fiche trop longue pour être enregistrée. Garde ton brouillon et raccourcis tes réponses.',true);return}
     save('journey',{patch:{[jk(d)]:v},snapshot:false});
   }
-  host.addEventListener('input',e=>{const f=e.target.closest('form[data-journal]');if(f)jrMeasure(f)});
-  host.addEventListener('click',e=>{
+  editOnly('input',e=>{const f=e.target.closest('form[data-journal]');if(f)jrMeasure(f)});
+  editOnly('click',e=>{
     const b=e.target.closest('[data-jr]');if(!b||saving||!lifeReady()||mode!=='sheets')return;
     const d=journal[+b.closest('.jsheet').dataset.n-1],act=b.dataset.jr;
     if(act==='export'){jrExport(d);return}
@@ -2843,7 +2734,7 @@ function defiPlan_(previous,today,duration) {
     if(reminderKey)try{localStorage.setItem(reminderKey,'1')}catch(_){}
   }
   const sharingInfo=()=>'<div class="sharing-summary">'+document.getElementById('sharingInfo').innerHTML+'</div>';
-  const participating=()=>data?.coachingConsent?.granted===true;
+  const participating=()=>!!reading||data?.coachingConsent?.granted===true;
   function coachingConsentView(){
     const active=participating();
     const info='<details><summary>Que devient mon suivi si je me retire ?</summary><p>Ton retrait interrompt ta participation et coupe l’accès du responsable à ton suivi dans l’espace. Tu peux toujours consulter tes informations et demander leur rectification ou leur suppression au <a href="/contact/" target="_blank" rel="noopener noreferrer">responsable du programme</a>.</p></details>';
@@ -2923,7 +2814,66 @@ function defiPlan_(previous,today,duration) {
     '<button type="submit" class="main">Enregistrer</button></form><details><summary>Relire les réponses enregistrées</summary><p>Tu retrouves ici les notes que tu as choisies. Pour calculer une dimension, certaines réponses se lisent en sens inverse. Par exemple, un 5 compte alors pour 1.</p><p class="quiet"><small>'+esc(P.answerKey)+'</small></p>'+P.forProfile(r).map(n=>'<p><strong>'+esc(P.questions[n-1])+'</strong><br>'+esc(P.rawAnswer(r.answers,n))+'</p>').join('')+'</details>'+questionnaireButton('link','Refaire le questionnaire (50 affirmations)')+'</div>';
   }
 
+  // Une seconde instance du même parcours, sans coffre, jeton, minuteur ou transport.
+  // Les seules commandes admises consultent des données déjà fournies par coaching.
+  const readLink=b=>{
+    const go=b.dataset.go||'';
+    if(b.hasAttribute('data-day'))return /^\d+$/.test(b.dataset.day);
+    if(['returnTracking','personality','day','review','previous','back'].includes(go))return true;
+    if(!go.startsWith('j-'))return false;
+    const dest=go.slice(2);
+    if(Object.hasOwn(sectionsAp,dest)||['home','discover','deepen','personality','seed','firstDay','firstReview','life','report','challenges','hours','matrixEdit','matrixRead','myGestures','trial','first','new'].includes(dest))return true;
+    const match=/^(days|week|sheet)(\d+)$/.exec(dest);
+    return !!match&&(match[1]==='sheet'?!!journal[+match[2]-1]:!!data.weeks[+match[2]]);
+  };
+  function paintReader(){
+    if(!reading.current())return;
+    host.innerHTML=journeyView();
+    for(const form of host.querySelectorAll('form[data-journal]'))jrMeasure(form);
+    measureHours();
+    host.querySelectorAll('.jfoot,.apTransfer,input[type=hidden],a,button[type=submit]').forEach(el=>el.remove());
+    for(const el of host.querySelectorAll('button')){
+      if(el.dataset.go==='sheetProfile'){
+        el.dataset.go='j-personality';el.textContent='Relire mon profil de personnalité';
+      }
+      if(el.dataset.go==='personalityForm'&&el.closest('.dashFocus')){
+        el.dataset.go='j-personality';el.textContent='Voir Ma personnalité';
+      }
+      if(!readLink(el)&&!el.matches('[data-syn],[data-section-ap]'))el.remove();
+    }
+    for(const tree of host.querySelectorAll('.treeEditor')){
+      tree.querySelector('summary').textContent=tree.closest('[data-journal="2"]')?'L’arbre de mes rôles':'Mon arbre des raisons';
+      tree.querySelector('p')?.remove();
+    }
+    for(const el of host.querySelectorAll('input,textarea,select')){
+      if(el.matches('#personality-history,#otv-week,.comparePick'))continue;
+      if(el.type==='radio'||el.type==='checkbox'){
+        const label=el.closest('label');
+        if(label){
+          label.setAttribute('role',el.type);
+          label.setAttribute('aria-checked',String(el.checked));
+          label.setAttribute('aria-disabled','true');label.classList.add('pvChoice');
+        }
+        el.remove();continue;
+      }
+      const answer=document.createElement('span'),v=el.value;
+      answer.className='pvAnswer'+(v.trim()?'':' pvMissing');
+      answer.textContent=v.trim()?v:el.closest('.jbudget')?'—':'Non renseigné';
+      if(el.ariaLabel)answer.setAttribute('title',el.ariaLabel);
+      el.replaceWith(answer);
+    }
+    // Aucun formulaire n’est conservé, même dans les panneaux repliés.
+    for(const f of host.querySelectorAll('form')){
+      const block=document.createElement('div');
+      block.className=f.className+' pvBlock';
+      if(f.id)block.id=f.id;
+      block.append(...f.childNodes);f.replaceWith(block);
+    }
+    host.querySelectorAll('.life-preview button').forEach(b=>b.disabled=true);
+  }
+
   function render(message=''){
+    if(reading)return paintReader();
     changed=false;
     host.hidden=false;
     host.innerHTML=`<div class="row head"><div class="brand">Optimise ta vie<svg aria-hidden="true" focusable="false" viewBox="0 0 104 80" width="1.04em" height=".8em" class="otv-mark" fill="none" stroke-width="18" stroke-linecap="round"> <path d="M43 67C43 42 65 22 94 10" stroke="#2B8058"/> <path d="M10 25C29 30 43 45 43 65V70" stroke="#153D31"/> </svg></div><div class="row"><span class="email" title="${esc(data.email)}">${esc(data.name || data.email)}</span>
@@ -2972,6 +2922,7 @@ function defiPlan_(previous,today,duration) {
     });
   }
   async function save(task,payload,after){
+    if(reading)return;
     if(task==='journey'&&!lifeReady()&&!(mode==='seed'&&participating()&&payload.patch?.firstMatrix))return;
     if(saving)return;
     const sid=sequence;
@@ -3057,8 +3008,9 @@ function defiPlan_(previous,today,duration) {
       if(sequence===sid)disable(false);
     }
   }
-  host.addEventListener('input',e=>{if(e.target.id!=='gestureChoice'&&e.target.closest('form'))markDraft(e.target.closest('form'))});
+  editOnly('input',e=>{if(e.target.id!=='gestureChoice'&&e.target.closest('form'))markDraft(e.target.closest('form'))});
   host.addEventListener('change',e=>{
+    if(reading&&(!reading.current()||!e.target.matches('#personality-history,#otv-week,.comparePick')))return;
     if(e.target.matches('.comparePick')&&lifeReady()){host.querySelector('#comparison').innerHTML=compareTable(+host.querySelector('#fromMatrix').value,+host.querySelector('#toMatrix').value);return}
     if(e.target.id==='gestureChoice'&&!saving){applyStep(e.target);return}
     if(e.target.id==='personality-history'&&!saving){if(!allowChange()){e.target.value=String(profileIndex);return}profileIndex=Number(e.target.value);render();return}
@@ -3074,6 +3026,7 @@ function defiPlan_(previous,today,duration) {
   host.addEventListener('click',e=>{
     const b=e.target.closest('[data-go],[data-day]');
     if(!b||b.disabled||saving)return;
+    if(reading&&!readLink(b))return;
     if(b.closest('.life-preview'))return;
     const go=b.dataset.go, w=data.weeks[weekIndex];
     if(go==='sheetProfile'){openProfileTab(b);return}
@@ -3134,7 +3087,7 @@ function defiPlan_(previous,today,duration) {
         const section=host.querySelector('.gestures')?.closest('section');
         if(section){const h=section.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});section.scrollIntoView({block:'start'});return}
       }
-      host.scrollIntoView({block:'start'});host.querySelector('h1[tabindex],form[data-task=start] h2[tabindex]')?.focus({preventScroll:true});return
+      if(reading)host.getRootNode().host.closest('dialog').scrollTop=0;else host.scrollIntoView({block:'start'});host.querySelector('h1[tabindex],form[data-task=start] h2[tabindex]')?.focus({preventScroll:true});return
     }
     if(go==='logout'){if(!atRisk()||confirm('Un brouillon n’a pas pu être conservé sur cet appareil. Quitter et perdre les modifications non enregistrées ?'))window.signOut();return}
     if(go==='refresh'){save('read',{});return}
@@ -3153,6 +3106,12 @@ function defiPlan_(previous,today,duration) {
     if(go==='start'||go==='back'||go==='previous')host.scrollIntoView({block:'start'});
     else if(go==='review'||go==='day')target?.scrollIntoView({block:'nearest'});
   });
+  if(reading){
+    data=reading.snapshot;
+    openWeek(0);mode='home';
+    render();
+    return;
+  }
   host.addEventListener('submit',e=>{
     e.preventDefault();
     if(saving)return;
@@ -3249,6 +3208,22 @@ function defiPlan_(previous,today,duration) {
     window.clearTracker();data=state;reminderKey=key;sharingReminder=review;
     const sid=sequence;await openVault(state);if(sid!==sequence)return;
     openWeek(0);if(participating())mode="home";render(noticeText);scheduleDateCheck();
+  };
+  }
+  installTracker(document.getElementById('suivi'));
+  window.otvParcoursLecture=function(root,s,current){
+    if(!current?.()||s?.fullAccess!==true||!Array.isArray(s.weeks)||!/^\d{4}-\d\d-\d\d$/.test(s.today))throw Error('Vue indisponible');
+    const snapshot=structuredClone({today:s.today,journey:s.journey||{},weeks:s.weeks,
+      personality:s.personality||[],versions:s.versions||[],discoveryVersion:s.discoveryVersion});
+    // Les sélecteurs, identifiants et événements restent isolés du compte administrateur.
+    const shadow=root.attachShadow({mode:'open'}),host=document.createElement('div');
+    for(const style of document.querySelectorAll('style'))shadow.append(style.cloneNode(true));
+    host.id='suivi';shadow.append(host);
+    const guard=e=>{if(!current()){e.preventDefault();e.stopImmediatePropagation();host.replaceChildren()}};
+    for(const event of ['click','change','keydown','toggle'])host.addEventListener(event,guard,true);
+    host.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true);
+    installTracker(host,{snapshot,current});
+    return ()=>shadow.replaceChildren();
   };
 })();
 </script>
@@ -4142,6 +4117,8 @@ function carnetPrive(target,r,dialog,request){
 
 let coachRequest=0;
 function clearCoach(){
+  const view=$('participantRead');
+  if(view){view.close();view.remove()}
   coachRequest++;$('coachName').textContent='';$('coachStatus').textContent='';$('coachBody').replaceChildren();
 }
 function quitterCarnet(){
@@ -4452,7 +4429,7 @@ function canOpenCoach(r){
 function offerParticipantView(target,r,dialog,request){
   const button=elem('button','pvOpen','Voir comme le participant');
   button.type='button';button.setAttribute('aria-haspopup','dialog');target.append(button);
-  const current=()=>request===coachRequest&&dialog.open&&button.isConnected&&canOpenCoach(r)&&adminData.rows.includes(r);
+  const current=()=>adminSession()&&request===coachRequest&&dialog.open&&button.isConnected&&canOpenCoach(r)&&adminData.rows.includes(r);
   button.onclick=async()=>{
     if(!current()||button.disabled||$('participantRead'))return;
     button.disabled=true;
@@ -4464,15 +4441,22 @@ function offerParticipantView(target,r,dialog,request){
         clearCoach();status.textContent='Suivi personnalisé inactif.';return;
       }
       status.textContent='';
-      const view=elem('dialog','',''),head=elem('div','line',''),content=elem('div','','');
+      const view=elem('dialog','',''),head=elem('div','pvTop',''),content=elem('div','','');
       view.id='participantRead';view.setAttribute('aria-label','Vue participant en lecture seule');
       const quit=elem('button','plain','Retour au suivi');quit.type='button';
       const id=elem('div','','');id.append(elem('small','','VUE PARTICIPANT | LECTURE SEULE'),elem('strong','',r.name||'Profil individuel'));
-      head.append(id,quit);view.append(head,elem('p','quiet','Tu consultes les réponses enregistrées et partagées. Les brouillons et les notes privées restent hors de cette vue.'),content);
+      const bar=elem('div','','');bar.append(id,quit);head.append(bar);view.append(head,elem('p','quiet','Seules les réponses enregistrées et partagées sont visibles. Les brouillons et les notes privées restent exclus.'),content);
       quit.onclick=()=>view.close();
-      view.onclose=()=>{view.remove();if(current())button.focus()};
-      window.otvParcoursLecture(content,fresh);
-      target.append(view);view.showModal();
+      // Une absence dans coaching ne prouve ni la date du compte ni sa progression.
+      // Appliquer la règle commune sans attribuer de version au participant.
+      if(![1,2].includes(fresh.discoveryVersion)&&!fresh.journey?.firstMatrix?.matrixAt){
+        const warning=elem('p','pvVersion','Version du parcours non transmise. Cette vue applique la règle historique. Pour les comptes récents, la première matrice reste obligatoire.');
+        warning.setAttribute('role','note');head.append(warning);
+      }
+      target.append(view);
+      const dispose=window.otvParcoursLecture(content,fresh,()=>current()&&view.isConnected);
+      view.onclose=()=>{dispose();view.remove();if(current())button.focus()};
+      view.showModal();
     }catch(e){
       if(current()){
         $('participantRead')?.remove();
