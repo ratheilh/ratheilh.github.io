@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-khZb6nkDq0Sq159VtUACrjGRO6VpnxNWxUTNSxLM31Q=' 'sha256-7eixAHVxT1a7C6G0gZBR8N2CthRkLVsrXdEAbMo5Wgw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x3bUWVDD1vJ7+eJF6WMLN0HSqIMyywQHaVlRO8QV7aQ=' 'sha256-EMdNdANX0f9z40Kg3sALMY5mv/mjvQcnklqQLK2v+Xs=' 'sha256-ITIT54DzS1S/MxwEZ0ETeGr1TLDBm8ioc8DHV2eYgf0=' 'sha256-7eixAHVxT1a7C6G0gZBR8N2CthRkLVsrXdEAbMo5Wgw='; connect-src https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Optimise ta vie – Mon espace</title>
 <style>
@@ -2106,7 +2106,7 @@ function diagram3(s,locked){
  return '<div class="plates3" aria-hidden="true">'+(!locked&&s.pivot===0?[names[s.choice[0]],...names.filter((x,i)=>i!==s.choice[0])]:names).slice(0,3).map((x,i)=>'<div style="--i:'+i+'"><b>'+esc(x)+'</b><span>Actuelle</span><span>Souhaitée</span>'+triQs.map(q=>'<strong class="'+(!locked&&s.pivot===1&&triQs[s.choice[1]]===q?'actived3':'')+'">'+q+'</strong>'+[0,1].map(j=>'<i class="'+(!locked&&(s.pivot===1&&triQs[s.choice[1]]===q||s.pivot===2&&s.choice[2]===j)?'actived3':'')+'"></i>').join('')).join('')+'</div>').reverse().join('')+'</div>';
 }
 function guide3(s,locked){
- return '<div class="hero3">'+diagram3(s,locked)+'<div><p class="kicker">3 questions × 2 états × tes domaines</p><h2>Une matrice par domaine</h2><p>Dans chaque domaine, rapproche ce que tu vis de ce que tu souhaites. Change ensuite de lecture pour retrouver les mêmes réponses sous un autre angle.</p>'+(locked?'<p>Un cycle dans une même situation suffit, même si l’essai a été empêché. Douze semaines sont un repère pour apprendre à ton rythme.</p>':'')+'</div></div>';
+ return '<div class="hero3">'+diagram3(s,locked)+'<div><p class="kicker">3 questions × 2 états × tes domaines</p><h2>Une matrice par domaine</h2><p>Dans chaque domaine, rapproche ce que tu vis de ce que tu souhaites. Change ensuite de lecture pour retrouver les mêmes réponses sous un autre angle.</p>'+(locked?'<p>Pour accéder à Ma vie en 3D, réalise un premier cycle complet d’Approfondissement dans un domaine de ta vie. L’essentiel est de tirer des enseignements de ton expérience, même si tu n’as pas atteint ton objectif.</p>':'')+'</div></div>';
 }
 function summary3(history){
  const s=ws3();if(!s||locked3(s)||!s.saved.domains.length)return '';
