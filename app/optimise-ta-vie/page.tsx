@@ -80,6 +80,31 @@ export default function OptimiseTaVie() {
           </div>
         </div>
 
+        <section className={styles.journey} aria-labelledby="titre-parcours">
+          <h2 id="titre-parcours">De la découverte à l’autonomie</h2>
+          <p>Compte environ douze semaines pour t’approprier la méthode 3?, puis continue à la faire vivre à ton rythme.</p>
+          <ol className={styles.stages}>
+            <li>
+              <span>Premier mois</span>
+              <h3>Découverte</h3>
+              <p>Lis la brochure pour comprendre la philosophie de la méthode. Dans « Ma personnalité », réponds aux 50 affirmations et enregistre ton profil. Avec « Ma première matrice », compare ce que tu vis à ce que tu souhaites.</p>
+              <p>Choisis un seul geste à essayer pendant sept jours. Dès le septième jour, fais ton premier bilan et choisis la suite, même si certains jours sont restés vides.</p>
+            </li>
+            <li>
+              <span>Deuxième mois</span>
+              <h3>Approfondissement</h3>
+              <p>Dans l’édition pilote, le livre t’est offert dès la fin de Découverte. Tu peux commencer à le lire sans attendre le deuxième mois.</p>
+              <p>Choisis un domaine de ta vie. Avec ta matrice 3?, repère un écart qui compte pour toi. Essaie un geste, observe ce qui change et décide de la suite.</p>
+            </li>
+            <li>
+              <span>Troisième mois et au-delà</span>
+              <h3>Autonomie</h3>
+              <p>Applique les trois questions à une autre situation. Comment faire une place à tes proches tout en préservant ton temps de repos ? Repère ce qui fonctionne déjà et choisis ce que tu veux ajuster.</p>
+              <p>Reviens à tes défis et à « Mon bilan » aussi souvent que tu en as besoin.</p>
+            </li>
+          </ol>
+        </section>
+
         <section id="questionnaire" className={styles.questionnaire} aria-labelledby="titre-questionnaire">
           <h2 id="titre-questionnaire">Questionnaire de découverte et de candidature</h2>
           <p>
@@ -88,20 +113,11 @@ export default function OptimiseTaVie() {
           </p>
           <p>
             <strong>Pour demander à participer</strong>, laisse ton adresse e-mail dans la rubrique « Faisons connaissance » du formulaire ci‑dessous.
-            Si ta candidature est retenue, tu recevras la brochure et une invitation à créer ton compte.
+            À ton entrée dans l’édition pilote, tu recevras la brochure et une invitation à créer ton compte par e-mail.
           </p>
           <a href={formUrl} target="_blank" rel="noopener noreferrer">
             Ouvrir le questionnaire dans Google Forms <span aria-hidden="true">↗</span>
           </a>
-          <details className={styles.steps}>
-            <summary>Comment se déroule le parcours après l’inscription ?</summary>
-            <p>
-              Dans ton espace personnel, je te conseille de commencer par les 50 affirmations de « Ma personnalité ».
-              Tu peux aussi commencer par « Mon premier défi » et essayer un geste pendant sept jours.
-              Pour ouvrir « Ma vie » et construire ta matrice 3?, valide tes réponses, termine ton premier défi et enregistre son point d’étape.
-              Tu peux faire ce bilan même si tu n’as pas réalisé tous les gestes prévus.
-            </p>
-          </details>
           <iframe
             loading="lazy"
             className={styles.form}
